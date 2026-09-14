@@ -4,8 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useNotification } from '../../../contexts/NotificationContext';
-import { OPCOES_GENERO, getRotuloProfissao } from '../../../utils/titulo';
-import { ESPECIALIDADES_MEDICAS } from '../../Registrar/utils/constantes';
+import { OPCOES_GENERO, getEspecialidadeExibicao, getRotuloProfissao } from '../../../utils/titulo';
+import { AREAS_ATUACAO_PSI, ESPECIALIDADES_MEDICAS } from '../../Registrar/utils/constantes';
 import { excluirConta, excluirPerfilProfissional, updateInformacoes } from '../api';
 
 const StickyFooter = styled.div`
@@ -98,6 +98,7 @@ const ModalIcon = ({ type, active }) => {
 
 const EditarInformacoes = ({
   editTipoProfissional,
+  editEspecialidades,
   editNumeroConselho,
   editDescricao, setEditDescricao,
   editPublicoAtendido, setEditPublicoAtendido,
@@ -121,10 +122,17 @@ const EditarInformacoes = ({
 
   const tipoProfissionalAtual = editTipoProfissional || user?.tipoProfissional || '';
   const isMedico = ESPECIALIDADES_MEDICAS.includes(tipoProfissionalAtual);
+  const isPsicologo = tipoProfissionalAtual === 'psicologo';
 
   // ── Local state ───────────────────────────────────────────
   const [nomeCompleto, setNomeCompleto] = useState(`${user?.nome || ''} ${user?.sobrenome || ''}`.trim());
-  const [especialidade, setEspecialidade] = useState(tipoProfissionalAtual);
+  const [especialidades, setEspecialidades] = useState(() => {
+    if (Array.isArray(user?.especialidades) && user.especialidades.length > 0) return user.especialidades;
+    if (isMedico && tipoProfissionalAtual) return [tipoProfissionalAtual];
+    return [];
+  });
+  const toggleEspecialidade = (valor) =>
+    setEspecialidades(prev => prev.includes(valor) ? prev.filter(v => v !== valor) : [...prev, valor]);
   const [registro, setRegistro] = useState(user?.registroProfissional || '');
   const [genero, setGenero] = useState(user?.genero || '');
   const [sobre, setSobre] = useState(editDescricao || '');
@@ -141,12 +149,17 @@ const EditarInformacoes = ({
     };
   });
 
-  // Formações (local only)
   const [formacoes, setFormacoes] = useState([
     { id: 1, titulo: '', instituicao: '', periodo: '', editing: false },
   ]);
 
-  useEffect(() => { if (editTipoProfissional) setEspecialidade(editTipoProfissional); }, [editTipoProfissional]);
+  useEffect(() => {
+    if (Array.isArray(editEspecialidades) && editEspecialidades.length > 0) {
+      setEspecialidades(editEspecialidades);
+    } else if (editTipoProfissional && ESPECIALIDADES_MEDICAS.includes(editTipoProfissional)) {
+      setEspecialidades([editTipoProfissional]);
+    }
+  }, [editTipoProfissional, editEspecialidades]);
   useEffect(() => { setSobre(editDescricao || ''); }, [editDescricao]);
 
   const togglePublico = (p) =>
@@ -159,6 +172,9 @@ const EditarInformacoes = ({
     setModalidades(prev => ({ ...prev, [key]: { ...prev[key], valor: val } }));
 
   const handleSalvar = async () => {
+    if (isMedico && especialidades.length === 0) { showError('Selecione ao menos uma especialidade médica.'); return; }
+    if (isPsicologo && especialidades.length === 0) { showError('Selecione ao menos uma área de atuação.'); return; }
+
     const activeMods = Object.entries(modalidades).filter(([, v]) => v.active).map(([k]) => k);
     const modalStr = activeMods.join(',');
     const valorPresencial = modalidades.presencial.active ? modalidades.presencial.valor : '';
@@ -173,7 +189,8 @@ const EditarInformacoes = ({
 
     try {
       await updateInformacoes(user?.id, {
-        ...(isMedico ? { tipoProfissional: especialidade } : {}),
+        ...(isMedico ? { tipoProfissional: especialidades[0] } : {}),
+        ...((isMedico || isPsicologo) ? { especialidades } : {}),
         genero: genero || null,
         descricao: sobre,
         publicoAtendido: publicoSel.join(','),
@@ -183,6 +200,9 @@ const EditarInformacoes = ({
         diasAtendimento: editDiasAtendimento,
         horariosAtendimento: editHorariosAtendimento,
       });
+      if (isMedico || isPsicologo) {
+        updateAuthUser({ ...(isMedico ? { tipoProfissional: especialidades[0] } : {}), especialidades });
+      }
       success('Informações salvas com sucesso!');
     } catch (e) { showError(e?.response?.data?.error || 'Erro ao salvar informações.'); }
   };
@@ -190,7 +210,9 @@ const EditarInformacoes = ({
   const handleDescartar = () => {
     setSobre(editDescricao || '');
     setNomeCompleto(`${user?.nome || ''} ${user?.sobrenome || ''}`.trim());
-    setEspecialidade(user?.tipoProfissional || '');
+    setEspecialidades(Array.isArray(editEspecialidades) && editEspecialidades.length > 0
+      ? editEspecialidades
+      : (isMedico && editTipoProfissional ? [editTipoProfissional] : []));
     setRegistro(user?.registroProfissional || '');
     setGenero(user?.genero || '');
     setPublicoSel(editPublicoAtendido ? editPublicoAtendido.split(',').map(s => s.trim()).filter(Boolean) : []);
@@ -255,7 +277,9 @@ const EditarInformacoes = ({
               </div>
               <div>
                 <p style={{ margin: 0, fontWeight: '700', fontSize: '15px', color: '#1a1a1a' }}>{nomeCompleto || 'Profissional'}</p>
-                <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888' }}>{especialidade || 'Especialidade'}</p>
+                <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888' }}>
+                  {getEspecialidadeExibicao({ tipoProfissional: tipoProfissionalAtual, genero, especialidades }) || 'Especialidade'}
+                </p>
               </div>
             </div>
 
@@ -265,35 +289,60 @@ const EditarInformacoes = ({
               <input type="text" value={nomeCompleto} onChange={e => setNomeCompleto(e.target.value)} style={inputS} placeholder="Seu nome" />
             </div>
 
-            {/* Especialidade + Registro */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+            {(isMedico || isPsicologo) ? (
+              <div>
+                <label style={labelS}>{isMedico ? 'Especialidades médicas (uma ou mais)' : 'Áreas de atuação (uma ou mais)'}</label>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                  {(isMedico ? ESPECIALIDADES_MEDICAS : AREAS_ATUACAO_PSI).map(e => {
+                    const ativo = especialidades.includes(e);
+                    return (
+                      <button
+                        key={e}
+                        type="button"
+                        onClick={() => toggleEspecialidade(e)}
+                        style={{
+                          padding: '7px 14px',
+                          borderRadius: '20px',
+                          fontSize: '13px',
+                          fontWeight: '600',
+                          cursor: 'pointer',
+                          fontFamily: 'Figtree, sans-serif',
+                          border: ativo ? '1.5px solid #1B4D3E' : '1.5px solid #E0DFD9',
+                          background: ativo ? '#1B4D3E' : 'white',
+                          color: ativo ? 'white' : '#555',
+                          transition: 'all 0.12s',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {e}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
               <div>
                 <label style={labelS}>Especialidade</label>
-                {isMedico ? (
-                  <select value={especialidade} onChange={e => setEspecialidade(e.target.value)} style={{ ...inputS, cursor: 'pointer' }}>
-                    <option value="">Selecione...</option>
-                    {ESPECIALIDADES_MEDICAS.map(e => <option key={e} value={e}>{e}</option>)}
-                  </select>
-                ) : (
-                  <div style={{ padding: '10px 14px', background: '#F7F7F4', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '14px', color: '#1a1a1a' }}>
-                    {getRotuloProfissao(tipoProfissionalAtual, genero) || 'Não informado'}
-                  </div>
-                )}
+                <div style={{ padding: '10px 14px', background: '#F7F7F4', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '14px', color: '#1a1a1a' }}>
+                  {getRotuloProfissao(tipoProfissionalAtual, genero) || 'Não informado'}
+                </div>
               </div>
-              <div>
-                <label style={labelS}>Número do conselho</label>
-                {editNumeroConselho ? (
-                  <div style={{ padding: '10px 14px', background: '#F7F7F4', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '14px', color: '#1a1a1a', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ color: '#1B4D3E', fontSize: '13px' }}>✓</span>
-                    {editNumeroConselho}
-                    <span style={{ marginLeft: 'auto', fontSize: '11px', color: '#aaa', fontWeight: '400' }}>cadastrado no registro</span>
-                  </div>
-                ) : (
-                  <div style={{ padding: '10px 14px', background: '#F7F7F4', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '13px', color: '#aaa' }}>
-                    Não informado no cadastro
-                  </div>
-                )}
-              </div>
+            )}
+
+            {/* Registro */}
+            <div>
+              <label style={labelS}>Número do conselho</label>
+              {editNumeroConselho ? (
+                <div style={{ padding: '10px 14px', background: '#F7F7F4', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '14px', color: '#1a1a1a', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ color: '#1B4D3E', fontSize: '13px' }}>✓</span>
+                  {editNumeroConselho}
+                  <span style={{ marginLeft: 'auto', fontSize: '11px', color: '#aaa', fontWeight: '400' }}>cadastrado no registro</span>
+                </div>
+              ) : (
+                <div style={{ padding: '10px 14px', background: '#F7F7F4', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '13px', color: '#aaa' }}>
+                  Não informado no cadastro
+                </div>
+              )}
             </div>
 
             {/* Gênero */}
@@ -317,7 +366,6 @@ const EditarInformacoes = ({
               />
             </div>
 
-            {/* Público atendido */}
             <div>
               <label style={labelS}>Público atendido</label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -342,9 +390,7 @@ const EditarInformacoes = ({
           </div>
         </div>
 
-        {/* ── Right column ── */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {/* Modalidades & valores */}
           <div style={CARD}>
             <div style={{ padding: '18px 20px 14px', borderBottom: '1px solid #F0EFE9' }}>
               <h2 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: '#1a1a1a' }}>Modalidades & valores</h2>

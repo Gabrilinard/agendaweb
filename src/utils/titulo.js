@@ -34,3 +34,14 @@ export const getRotuloProfissao = (tipoProfissional, genero) => {
   if (!opcoes) return tipoProfissional;
   return genero === 'feminino' ? opcoes.feminino : opcoes.masculino;
 };
+
+// Médicos e psicólogos podem ter mais de uma especialidade/área de atuação
+// (ex: "Neurologista/Cardiologista") — quando existem, mostramos a lista completa
+// no lugar do rótulo genérico da categoria.
+export const getEspecialidadeExibicao = (user) => {
+  if (!user) return '';
+  if (Array.isArray(user.especialidades) && user.especialidades.length > 0) {
+    return user.especialidades.join('/');
+  }
+  return getRotuloProfissao(user.tipoProfissional, user.genero);
+};

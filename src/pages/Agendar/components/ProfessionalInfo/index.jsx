@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { getAvaliacoesByProfissional, getMediaByProfissional } from '../../api';
 import { useEffect, useState } from 'react';
-import { getRotuloProfissao } from '../../../../utils/titulo';
+import { getEspecialidadeExibicao } from '../../../../utils/titulo';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, Marker, TileLayer } from 'react-leaflet';
@@ -165,7 +165,7 @@ const ProfessionalInfo = ({ profissionalInfo, location, endereco }) => {
           </div>
           {profissionalInfo.tipoProfissional && (
             <p style={{ color: '#444', fontSize: '13px', margin: '4px 0 0', fontWeight: '500' }}>
-              {getRotuloProfissao(profissionalInfo.tipoProfissional, profissionalInfo.genero)}
+              {getEspecialidadeExibicao(profissionalInfo)}
             </p>
           )}
           <p style={{ color: '#555', fontSize: '12px', margin: '6px 0 0', display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -180,6 +180,17 @@ const ProfessionalInfo = ({ profissionalInfo, location, endereco }) => {
       <div style={{ padding: '20px 24px 24px' }}>
 
       <div style={divider} />
+
+      {/* Sobre */}
+      {profissionalInfo.descricao && (
+        <>
+          <p style={sectionLabel}>Sobre</p>
+          <p style={{ color: '#444', fontSize: '13px', lineHeight: '1.6', margin: 0 }}>
+            {profissionalInfo.descricao}
+          </p>
+          <div style={divider} />
+        </>
+      )}
 
       {/* Modalidades + Valores separados */}
       {modalidades.length > 0 && (
@@ -251,17 +262,6 @@ const ProfessionalInfo = ({ profissionalInfo, location, endereco }) => {
             ))}
           </div>
         </div>
-      )}
-
-      {/* Sobre */}
-      {profissionalInfo.descricao && (
-        <>
-          <div style={divider} />
-          <p style={sectionLabel}>Sobre</p>
-          <p style={{ color: '#444', fontSize: '13px', lineHeight: '1.6', margin: 0 }}>
-            {profissionalInfo.descricao}
-          </p>
-        </>
       )}
 
       {/* Localização */}
