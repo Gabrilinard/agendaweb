@@ -256,6 +256,7 @@ const AdminDashboard = () => {
         return (
           <EditarInformacoes
             editTipoProfissional={informacoes.editTipoProfissional}
+            editEspecialidades={informacoes.editEspecialidades}
             editNumeroConselho={informacoes.editNumeroConselho}
             editDescricao={informacoes.editDescricao} setEditDescricao={informacoes.setEditDescricao}
             editPublicoAtendido={informacoes.editPublicoAtendido} setEditPublicoAtendido={informacoes.setEditPublicoAtendido}

@@ -9,3 +9,10 @@ export const ESPECIALIDADES_MEDICAS = [
   'Mastologista', 'Proctologista', 'Angiologista', 'Cirurgião Geral', 'Cirurgião Plástico',
   'Cirurgião Cardiovascular', 'Neurocirurgião', 'Cirurgião Pediátrico',
 ];
+
+export const AREAS_ATUACAO_PSI = [
+  'Clínica Geral', 'Ansiedade e Depressão', 'Transtornos Alimentares', 'Dependência Química',
+  'Relacionamentos e Família', 'Trauma e TEPT', 'Psicologia Infantil e Adolescente',
+  'Neuropsicologia', 'Psicologia do Trabalho', 'Psicologia Escolar', 'Saúde da Mulher',
+  'LGBTQIA+', 'Luto e Perdas',
+];

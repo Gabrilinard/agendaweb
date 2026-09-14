@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { agendarService } from '../services/api';
+import { buscarDetalhesPorCoordenadas } from '../../../utils/geocoding';
 
 export const useProfissional = (nomeProfissional, profissionalIdSugerido) => {
   const [profissionalInfo, setProfissionalInfo] = useState(null);
@@ -59,6 +60,7 @@ export const useProfissional = (nomeProfissional, profissionalIdSugerido) => {
           id: profissionalId,
           tipoProfissional: tipoProfissionalLista || profData.tipoProfissional,
           genero: profData.genero,
+          especialidades: profData.especialidades,
           nome: profData.nome,
           sobrenome: profData.sobrenome,
           descricao: profData.descricao,
@@ -95,10 +97,7 @@ export const useProfissional = (nomeProfissional, profissionalIdSugerido) => {
           });
 
           try {
-            const geoRaw = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&addressdetails=1&accept-language=pt-BR`
-            );
-            const data = geoRaw.ok ? await geoRaw.json() : null;
+            const data = await buscarDetalhesPorCoordenadas(lat, lng);
             if (data && data.address) {
               const endereco = [];
               if (data.address.road) endereco.push(data.address.road);

@@ -278,7 +278,7 @@ const ReservationForm = ({
       {/* Footer */}
       <div style={{
         borderTop: '1px solid #F0EFE9',
-        margin: '20px 0 0',
+        marginTop: 'auto',
         padding: '16px 28px',
         display: 'flex',
         alignItems: 'center',

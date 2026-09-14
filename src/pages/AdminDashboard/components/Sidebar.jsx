@@ -1,6 +1,6 @@
 import { Calendar, CalendarDays, CalendarPlus, ClipboardList, Clock, Home, LogOut, MapPin, Unlock, User, UserCircle, X, Zap } from 'lucide-react';
 import styled from 'styled-components';
-import { getNomeComTitulo, getRotuloProfissao } from '../../../utils/titulo';
+import { getEspecialidadeExibicao, getNomeComTitulo } from '../../../utils/titulo';
 
 const SidebarAside = styled.aside`
   width: 260px;
@@ -82,8 +82,8 @@ const Sidebar = ({ user, av, initials, activeScreen, irPara, navigate, logout, s
             <p style={{ fontWeight: '600', fontSize: '13px', color: '#1a1a1a', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {user?.nome ? getNomeComTitulo(user.genero, `${user.nome} ${user.sobrenome || ''}`) : 'Profissional'}
             </p>
-            <p style={{ fontSize: '11px', color: '#888', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {getRotuloProfissao(user?.tipoProfissional, user?.genero) || 'Especialidade'}
+            <p style={{ fontSize: '11px', color: '#888', margin: 0 }}>
+              {getEspecialidadeExibicao(user) || 'Especialidade'}
             </p>
           </div>
         </div>
