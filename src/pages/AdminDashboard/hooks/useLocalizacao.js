@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { updateLocalizacao } from '../api';
+import { buscarDetalhesPorCoordenadas } from '../../../utils/geocoding';
 
 const ESTADOS = {
   acre:'AC', alagoas:'AL', 'amapá':'AP', amazonas:'AM', bahia:'BA', 'ceará':'CE',
@@ -35,9 +36,7 @@ const useLocalizacao = ({ success, warning, showError }) => {
 
   const buscarLocalizacao = async (lat, lng) => {
     try {
-      const { address } = await fetch(
-        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&addressdetails=1&accept-language=pt-BR`
-      ).then(r => r.json());
+      const { address } = (await buscarDetalhesPorCoordenadas(lat, lng)) || {};
       if (address) {
         let uf = address.state_code || address.state;
         if (uf) {

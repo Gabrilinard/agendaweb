@@ -18,6 +18,7 @@ const parseHorarios = (raw) => {
 const useInformacoes = (user, { success, warning, showError }) => {
   const [editingUserId, setEditingUserId] = useState(null);
   const [editTipoProfissional, setEditTipoProfissional] = useState('');
+  const [editEspecialidades, setEditEspecialidades] = useState([]);
   const [editNumeroConselho, setEditNumeroConselho] = useState('');
   const [editDescricao, setEditDescricao] = useState('');
   const [editPublicoAtendido, setEditPublicoAtendido] = useState('');
@@ -33,6 +34,7 @@ const useInformacoes = (user, { success, warning, showError }) => {
     setEditingUserId(userId);
     if (screen === 'informacoes') {
       setEditTipoProfissional(data.tipoProfissional || '');
+      setEditEspecialidades(Array.isArray(data.especialidades) ? data.especialidades : []);
       setEditNumeroConselho(data.numeroConselho || '');
       setEditDescricao(data.descricao || '');
       setEditPublicoAtendido(data.publicoAtendido || '');
@@ -102,7 +104,7 @@ const useInformacoes = (user, { success, warning, showError }) => {
   };
 
   return {
-    editTipoProfissional, editNumeroConselho,
+    editTipoProfissional, editEspecialidades, editNumeroConselho,
     editDescricao, setEditDescricao,
     editPublicoAtendido, setEditPublicoAtendido,
     editModalidade, setEditModalidade,

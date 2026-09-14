@@ -1,10 +1,11 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaChevronDown, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import Footer from '../../components/Footer';
 import Header from '../../components/Header';
-import { DIAS_SEMANA, ESPECIALIDADES_MEDICAS } from './utils/constantes';
+import { AREAS_ATUACAO_PSI, DIAS_SEMANA, ESPECIALIDADES_MEDICAS } from './utils/constantes';
 import { OPCOES_GENERO } from '../../utils/titulo';
 import HorariosSetup from './components/HorariosSetup';
 import LocationPicker from './components/LocationPicker';
@@ -25,6 +26,8 @@ L.Icon.Default.mergeOptions({
 const Registro = () => {
   const navigate = useNavigate();
   const r = useRegistro();
+  const [especialidadesAberto, setEspecialidadesAberto] = useState(false);
+  const [areasAberto, setAreasAberto] = useState(false);
 
   return (
     <Container>
@@ -107,7 +110,6 @@ const Registro = () => {
                 <label style={{ display: 'block', marginBottom: '16px', textAlign: 'left', fontWeight: 'bold' }}>Tipo de Profissional:</label>
                 <Select value={r.tipoProfissional} required onChange={e => {
                   r.setTipoProfissional(e.target.value);
-                  if (e.target.value !== 'medico') r.setEspecialidadeMedica('');
                 }}>
                   <option value="">Selecione...</option>
                   <option value="medico">Médico</option>
@@ -121,11 +123,49 @@ const Registro = () => {
 
               {r.tipoProfissional === 'medico' && (
                 <div>
-                  <label style={{ fontWeight: 'bold' }}>Especialidade Médica:</label>
-                  <Select value={r.especialidadeMedica} onChange={e => r.setEspecialidadeMedica(e.target.value)} required>
-                    <option value="">Selecione sua especialidade...</option>
-                    {ESPECIALIDADES_MEDICAS.map(e => <option key={e} value={e}>{e}</option>)}
-                  </Select>
+                  <label style={{ display: 'block', marginBottom: '6px', textAlign: 'left', fontWeight: 'bold' }}>
+                    Especialidades médicas (selecione uma ou mais):
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setEspecialidadesAberto(o => !o)}
+                    style={{
+                      width: '100%', padding: '10px 14px', border: '1px solid #ccc', borderRadius: '4px',
+                      background: 'white', fontFamily: 'Figtree, sans-serif', fontSize: '14px', color: '#333',
+                      cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px',
+                    }}
+                  >
+                    <span>
+                      {r.especialidadesMedicas.length > 0
+                        ? r.especialidadesMedicas.join(' / ')
+                        : 'Selecionar especialidades...'}
+                    </span>
+                    <FaChevronDown size={12} style={{ transform: especialidadesAberto ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s', flexShrink: 0 }} />
+                  </button>
+                  {especialidadesAberto && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px', padding: '12px', border: '1px solid #E0DFD9', borderRadius: '4px', background: '#FAFAF8' }}>
+                      {ESPECIALIDADES_MEDICAS.map(e => {
+                        const ativo = r.especialidadesMedicas.includes(e);
+                        return (
+                          <button
+                            key={e}
+                            type="button"
+                            onClick={() => r.toggleEspecialidadeMedica(e)}
+                            style={{
+                              padding: '7px 14px', borderRadius: '20px', fontSize: '13px', fontWeight: '600',
+                              cursor: 'pointer', fontFamily: 'Figtree, sans-serif',
+                              border: ativo ? '1.5px solid #1B4D3E' : '1.5px solid #ccc',
+                              background: ativo ? '#1B4D3E' : 'white',
+                              color: ativo ? 'white' : '#333',
+                              transition: 'all 0.12s', whiteSpace: 'nowrap',
+                            }}
+                          >
+                            {e}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -149,23 +189,49 @@ const Registro = () => {
                     </Select>
                   </div>
                   <div>
-                    <label style={{ display: 'block', marginBottom: '6px', textAlign: 'left', fontWeight: 'bold' }}>Área de Atuação:</label>
-                    <Select value={r.areaAtuacaoPsi} onChange={e => r.setAreaAtuacaoPsi(e.target.value)} required>
-                      <option value="">Selecione a área principal...</option>
-                      <option value="Clínica Geral">Clínica Geral</option>
-                      <option value="Ansiedade e Depressão">Ansiedade e Depressão</option>
-                      <option value="Transtornos Alimentares">Transtornos Alimentares</option>
-                      <option value="Dependência Química">Dependência Química</option>
-                      <option value="Relacionamentos e Família">Relacionamentos e Família</option>
-                      <option value="Trauma e TEPT">Trauma e TEPT</option>
-                      <option value="Psicologia Infantil e Adolescente">Psicologia Infantil e Adolescente</option>
-                      <option value="Neuropsicologia">Neuropsicologia</option>
-                      <option value="Psicologia do Trabalho">Psicologia do Trabalho</option>
-                      <option value="Psicologia Escolar">Psicologia Escolar</option>
-                      <option value="Saúde da Mulher">Saúde da Mulher</option>
-                      <option value="LGBTQIA+">LGBTQIA+</option>
-                      <option value="Luto e Perdas">Luto e Perdas</option>
-                    </Select>
+                    <label style={{ display: 'block', marginBottom: '6px', textAlign: 'left', fontWeight: 'bold' }}>
+                      Áreas de atuação (selecione uma ou mais):
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setAreasAberto(o => !o)}
+                      style={{
+                        width: '100%', padding: '10px 14px', border: '1px solid #ccc', borderRadius: '4px',
+                        background: 'white', fontFamily: 'Figtree, sans-serif', fontSize: '14px', color: '#333',
+                        cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px',
+                      }}
+                    >
+                      <span>
+                        {r.areasAtuacaoPsi.length > 0
+                          ? r.areasAtuacaoPsi.join(' / ')
+                          : 'Selecionar áreas de atuação...'}
+                      </span>
+                      <FaChevronDown size={12} style={{ transform: areasAberto ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s', flexShrink: 0 }} />
+                    </button>
+                    {areasAberto && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px', padding: '12px', border: '1px solid #E0DFD9', borderRadius: '4px', background: '#FAFAF8' }}>
+                        {AREAS_ATUACAO_PSI.map(a => {
+                          const ativo = r.areasAtuacaoPsi.includes(a);
+                          return (
+                            <button
+                              key={a}
+                              type="button"
+                              onClick={() => r.toggleAreaAtuacaoPsi(a)}
+                              style={{
+                                padding: '7px 14px', borderRadius: '20px', fontSize: '13px', fontWeight: '600',
+                                cursor: 'pointer', fontFamily: 'Figtree, sans-serif',
+                                border: ativo ? '1.5px solid #1B4D3E' : '1.5px solid #ccc',
+                                background: ativo ? '#1B4D3E' : 'white',
+                                color: ativo ? 'white' : '#333',
+                                transition: 'all 0.12s', whiteSpace: 'nowrap',
+                              }}
+                            >
+                              {a}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 </>
               )}

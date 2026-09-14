@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useNotification } from '../../../contexts/NotificationContext';
 import { register } from '../api';
+import { buscarDetalhesPorCoordenadas } from '../../../utils/geocoding';
 import { DIAS_SEMANA } from '../utils/constantes';
 import {
   converterEstadoParaSigla, formatarCPF, formatarHorarioInput,
@@ -31,7 +32,7 @@ const useRegistro = () => {
   const [passwordsMatch, setPasswordsMatch] = useState(true);
   const [tipoUsuario, setTipoUsuario] = useState(searchParams.get('tipo') === 'profissional' ? 'profissional' : 'paciente');
   const [tipoProfissional, setTipoProfissional] = useState('');
-  const [especialidadeMedica, setEspecialidadeMedica] = useState('');
+  const [especialidadesMedicas, setEspecialidadesMedicas] = useState([]);
   const [numeroConselho, setNumeroConselho] = useState('');
   const [ufRegiao, setUfRegiao] = useState('');
   const [latitude, setLatitude] = useState(null);
@@ -47,7 +48,7 @@ const useRegistro = () => {
   const [horariosAtendimento, setHorariosAtendimento] = useState({});
   const [cpf, setCpf] = useState(user?.cpf ? formatarCPF(user.cpf) : '');
   const [abordagemTerapeutica, setAbordagemTerapeutica] = useState('');
-  const [areaAtuacaoPsi, setAreaAtuacaoPsi] = useState('');
+  const [areasAtuacaoPsi, setAreasAtuacaoPsi] = useState([]);
   const [fieldErrors, setFieldErrors] = useState({ cpf: '', email: '', senha: '', numeroConselho: '' });
 
   const setFieldError = (field, msg) => setFieldErrors(prev => ({ ...prev, [field]: msg }));
@@ -62,9 +63,7 @@ const useRegistro = () => {
 
   const buscarLocalizacao = async (lat, lng) => {
     try {
-      const data = await fetch(
-        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&addressdetails=1&accept-language=pt-BR`
-      ).then(r => r.json());
+      const data = await buscarDetalhesPorCoordenadas(lat, lng);
       if (data?.address) {
         let uf = data.address.state_code || data.address.state;
         if (uf) {
@@ -85,6 +84,12 @@ const useRegistro = () => {
     clearFieldError('numeroConselho');
     setNumeroConselho(formatarNumeroConselho(e.target.value, tipoProfissional));
   };
+
+  const toggleEspecialidadeMedica = (valor) =>
+    setEspecialidadesMedicas(prev => prev.includes(valor) ? prev.filter(v => v !== valor) : [...prev, valor]);
+
+  const toggleAreaAtuacaoPsi = (valor) =>
+    setAreasAtuacaoPsi(prev => prev.includes(valor) ? prev.filter(v => v !== valor) : [...prev, valor]);
 
   const toggleModalidade = (key) => {
     const atuais = modalidade ? modalidade.split(',').map(s => s.trim()).filter(Boolean) : [];
@@ -161,7 +166,8 @@ const useRegistro = () => {
 
     if (tipoUsuario === 'profissional') {
       if (!tipoProfissional) { showError('Por favor, selecione o tipo de profissional.'); return; }
-      if (tipoProfissional === 'medico' && !especialidadeMedica) { showError('Por favor, selecione sua especialidade médica.'); return; }
+      if (tipoProfissional === 'medico' && especialidadesMedicas.length === 0) { showError('Por favor, selecione ao menos uma especialidade médica.'); return; }
+      if (tipoProfissional === 'psicologo' && areasAtuacaoPsi.length === 0) { showError('Por favor, selecione ao menos uma área de atuação.'); return; }
       if (!numeroConselho?.trim()) { showError('Por favor, informe o número do conselho.'); return; }
       if (!validarNumeroConselho(numeroConselho, tipoProfissional)) {
         const msgs = {
@@ -191,8 +197,10 @@ const useRegistro = () => {
         tipoUsuario: tipoUsuario || 'paciente',
         ...(tipoUsuario === 'profissional' && {
           tipoProfissional,
-          ...(tipoProfissional === 'psicologo' && { abordagemTerapeutica: abordagemTerapeutica.trim(), areaAtuacaoPsi: areaAtuacaoPsi.trim() }),
-          especialidadeMedica: tipoProfissional === 'medico' ? especialidadeMedica : null,
+          ...(tipoProfissional === 'psicologo' && { abordagemTerapeutica: abordagemTerapeutica.trim() }),
+          especialidades:
+            tipoProfissional === 'medico' ? especialidadesMedicas :
+            tipoProfissional === 'psicologo' ? areasAtuacaoPsi : undefined,
           numeroConselho: numeroConselho.trim(), ufRegiao: ufRegiao.trim(),
           latitude, longitude, cidade: cidade.trim(),
           descricao: descricao.trim(), publicoAtendido: publicoAtendido.trim(),
@@ -220,13 +228,13 @@ const useRegistro = () => {
     genero, setGenero, dadosBloqueados, cpfBloqueado, generoBloqueado,
     senha, setSenha, confirmarSenha, showPassword, showConfirmPassword,
     passwordsMatch, tipoUsuario, setTipoUsuario, tipoProfissional, setTipoProfissional,
-    especialidadeMedica, setEspecialidadeMedica,
+    especialidadesMedicas, toggleEspecialidadeMedica,
     numeroConselho, ufRegiao, latitude, longitude, cidade, descricao, setDescricao,
     publicoAtendido, setPublicoAtendido, modalidade, setModalidade, toggleModalidade,
     valorPresencial, setValorPresencial, valorOnline, setValorOnline,
     valorDomiciliar, setValorDomiciliar, diasAtendimento, setDiasAtendimento,
     horariosAtendimento, setHorariosAtendimento, cpf, abordagemTerapeutica, setAbordagemTerapeutica,
-    areaAtuacaoPsi, setAreaAtuacaoPsi, fieldErrors,
+    areasAtuacaoPsi, toggleAreaAtuacaoPsi, fieldErrors,
     getSenhaForca, clearFieldError, handleMapClick,
     handleCPFChange, handleNumeroConselhoChange, handleDiaChange,
     handleAddHorario, handleRemoveHorario, handleHorarioChange, ordenarHorariosDia,
