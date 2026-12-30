@@ -9,7 +9,6 @@ import ProfessionalInfo from './components/ProfessionalInfo';
 import ReservationForm from './components/ReservationForm';
 import ReservationList from './components/ReservationList';
 import { useAgendamento } from './hooks/useAgendamento';
-import { useEmailNotification } from './hooks/useEmailNotification';
 import { useEmergencia } from './hooks/useEmergencia';
 import { useProfissional } from './hooks/useProfissional';
 import { useReservaActions } from './hooks/useReservaActions';
@@ -54,7 +53,6 @@ const Agendar = () => {
         horarioSugerido,
         modalidadeSugerida,
     } = estadoNavegacao;
-    const emailNotification = useEmailNotification(user);
 
     const {
         profissionalInfo,
@@ -74,7 +72,7 @@ const Agendar = () => {
         getValorModalidade,
         isDateAvailable,
         enviarReservasEmLote,
-    } = useAgendamento(user, profissionalInfo, reservasProfissional, nomeProfissional, emailNotification, {
+    } = useAgendamento(user, profissionalInfo, reservasProfissional, nomeProfissional, {
         dia: diaSugerido,
         horario: horarioSugerido,
         modalidade: modalidadeSugerida,
@@ -86,7 +84,7 @@ const Agendar = () => {
         loading: reservasLoading
     } = useReservas(user, profissionalInfo?.id);
 
-    const reservaActions = useReservaActions(user, fetchReservas, emailNotification, profissionalInfo, reservasProfissional);
+    const reservaActions = useReservaActions(user, fetchReservas, profissionalInfo, reservasProfissional);
 
     const {
         showEmergencyModal,
