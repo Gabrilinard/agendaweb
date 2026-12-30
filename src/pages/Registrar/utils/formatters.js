@@ -116,7 +116,7 @@ export const validarNumeroConselho = (valor, tipo) => {
     case 'fisioterapeuta': return /^CREFITO-\d{1,2}\/\d{4,6}-[FT]$/i.test(v);
     case 'fonoaudiologo':  return /^CRFa\/[A-Z]{2} \d{4,5}$/i.test(v);
     case 'psicologo':      return /^CRP \d{2}\/\d{4,6}$/.test(v);
-    default:               return /^[A-Za-z0-9 /\-]{3,20}$/.test(v);
+    default:               return /^[A-Za-z0-9 /-]{3,20}$/.test(v);
   }
 };
 
