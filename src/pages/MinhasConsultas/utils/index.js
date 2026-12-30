@@ -26,6 +26,8 @@ export const statusStyle = (status) => {
     case 'confirmado':                      return { bg: '#D4F0DE', color: '#1A5C3C', label: 'Confirmada' };
     case 'pendente':                        return { bg: '#FEF0CC', color: '#A05800', label: 'Aguardando confirmação' };
     case 'aguardando_confirmacao_paciente': return { bg: '#FEE2CC', color: '#C2410C', label: 'Novo horário proposto' };
+    case 'atendido':                        return { bg: '#D4F0DE', color: '#1A5C3C', label: 'Realizada' };
+    case 'cancelado':
     case 'negado':                          return { bg: '#FDDEDE', color: '#C53030', label: 'Cancelada' };
     case 'ausente':                         return { bg: '#FDDEDE', color: '#C53030', label: 'Não compareceu' };
     default:                                return { bg: '#EDEAE4', color: MUTED, label: status };

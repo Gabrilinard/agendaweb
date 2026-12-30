@@ -157,6 +157,8 @@ const STATUS_COLORS = {
   negado:     { bg: '#FEE2E2', color: '#991B1B', border: '#FECACA' },
   aguardando_confirmacao_paciente: { bg: '#DBEAFE', color: '#1D4ED8', border: '#BFDBFE' },
   liberado:   { bg: '#FFE8CC', color: '#92400E', border: '#FBD0A0' },
+  atendido:   { bg: '#E5E7EB', color: '#374151', border: '#D1D5DB' },
+  ausente:    { bg: '#FEE2E2', color: '#991B1B', border: '#FECACA' },
 };
 const STATUS_LABELS = {
   confirmado: 'Confirmado',
@@ -164,7 +166,11 @@ const STATUS_LABELS = {
   negado: 'Negado',
   aguardando_confirmacao_paciente: 'Aguardando confirmação',
   liberado: 'Aguardando horário',
+  atendido: 'Atendido',
+  ausente: 'Ausente',
 };
+const FORA_DA_AGENDA = new Set(['transferido', 'cancelado', 'expirado']);
+const CONFIRMADAS = new Set(['confirmado', 'atendido']);
 const getColor = (r) => STATUS_COLORS[r.status] || STATUS_COLORS.confirmado;
 
 const DIAS_SEMANA_COMPLETO = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -253,7 +259,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
   const byDay = {};
   reservas.forEach(r => {
     if (!r.dia) return;
-    if (r.status === 'transferido') return;
+    if (FORA_DA_AGENDA.has(r.status)) return;
     const raw = String(r.dia).includes('T') ? String(r.dia).split('T')[0] : String(r.dia);
     if (!byDay[raw]) byDay[raw] = [];
     byDay[raw].push(r);
@@ -610,7 +616,7 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const hojeKey = toDayKey(hoje);
 
-  const confirmadas = reservas.filter(r => r.status === 'confirmado');
+  const confirmadas = reservas.filter(r => CONFIRMADAS.has(r.status));
   const pendentes = reservas.filter(r => r.status === 'pendente' && !r.is_urgente && (() => {
     if (!r.dia) return false;
     const raw = String(r.dia).includes('T') ? String(r.dia).split('T')[0] : String(r.dia);
@@ -619,7 +625,7 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
     d.setHours(0, 0, 0, 0); return d >= hoje;
   })());
   const urgentes = reservas.filter(r => r.is_urgente && (r.status === 'pendente' || r.status === 'aguardando_confirmacao_paciente'));
-  const hojeConfirmadas = (reservasPorData[hojeKey] || []).filter(r => r.status === 'confirmado');
+  const hojeConfirmadas = (reservasPorData[hojeKey] || []).filter(r => CONFIRMADAS.has(r.status));
 
   const statCards = [
     { label: 'Consultas hoje', value: hojeConfirmadas.length, icon: <CalendarDays size={16} color="#1B4D3E" />, color: '#1B4D3E', bg: '#E8F5EF' },

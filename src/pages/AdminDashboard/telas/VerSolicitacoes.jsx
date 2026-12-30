@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Download, FileText, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
+import { estaAberta, podeReabrir } from '../../../utils/statusReserva';
 
 const PageLayout = styled.div`
   padding: 28px 32px;
@@ -87,7 +88,12 @@ const STATUS_MAP = {
   pendente:                         { label: 'Pendente',            bg: '#FEF3C7', color: '#92400E' },
   negado:                           { label: 'Negado',              bg: '#FEE2E2', color: '#991B1B' },
   aguardando_confirmacao_paciente:  { label: 'Aguard. paciente',    bg: '#DBEAFE', color: '#1D4ED8' },
+  atendido:                         { label: 'Atendido',            bg: '#E5E7EB', color: '#374151' },
+  ausente:                          { label: 'Ausente',             bg: '#FEE2E2', color: '#991B1B' },
+  cancelado:                        { label: 'Cancelado',           bg: '#F3F1EC', color: '#666' },
 };
+const FORA_DA_LISTA = new Set(['liberado', 'transferido', 'expirado']);
+const REAGENDAMENTO_ACEITO = new Set(['confirmado', 'atendido', 'ausente']);
 const getStatus = s => STATUS_MAP[s] || { label: s || 'Pendente', bg: '#F3F4F6', color: '#374151' };
 
 const DIAS_SEMANA = [
@@ -105,6 +111,7 @@ const STATUS_FILTERS = [
   { key: 'pendente',                        label: 'Pendentes' },
   { key: 'aguardando_confirmacao_paciente', label: 'Aguard. paciente' },
   { key: 'negado',                          label: 'Negados' },
+  { key: 'cancelado',                       label: 'Cancelados' },
   { key: 'urgente',                         label: '⚡ Urgentes' },
 ];
 
@@ -265,7 +272,8 @@ const VerSolicitacoes = ({
   };
 
   const listaFiltrada = useMemo(() => {
-    let lista = reservas.filter(r => r.dia && r.status !== 'liberado' && r.status !== 'transferido');
+    // Canceladas só aparecem quando o filtro pede, para não ocupar a lista do dia a dia.
+    let lista = reservas.filter(r => r.dia && !FORA_DA_LISTA.has(r.status) && (r.status !== 'cancelado' || statusFiltros.has('cancelado')));
 
     if (busca.trim()) {
       const q = busca.trim().toLowerCase();
@@ -415,7 +423,7 @@ const VerSolicitacoes = ({
                     </div>
                     <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexShrink: 0, flexWrap: 'wrap' }}>
                       {r.reagendado_em && (
-                        r.status === 'confirmado' ? (
+                        REAGENDAMENTO_ACEITO.has(r.status) ? (
                           <span
                             title="Você confirmou o novo horário desta consulta reagendada."
                             style={{ background: '#D1FAE5', color: '#065F46', borderRadius: '20px', padding: '3px 10px', fontSize: '11px', fontWeight: '700' }}
@@ -467,7 +475,7 @@ const VerSolicitacoes = ({
                         Aguardando resposta do paciente
                       </span>
                     )}
-                    {r.status !== 'confirmado' && r.status !== 'aguardando_confirmacao_paciente' && (
+                    {(r.status === 'pendente' || r.status === 'negado') && (
                       <button onClick={() => toggleStatus(r)} style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', background: '#D1FAE5', color: '#065F46', border: 'none', fontFamily: 'Figtree, sans-serif' }}>
                         Confirmar
                       </button>
@@ -477,18 +485,18 @@ const VerSolicitacoes = ({
                         Tirar confirmação
                       </button>
                     )}
-                    <button onClick={() => setMostrarMotivo(mostrarMotivo === r.id ? null : r.id)} style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#FEE2E2', color: '#991B1B', border: 'none', fontFamily: 'Figtree, sans-serif' }}>
+                    {estaAberta(r.status) && <button onClick={() => setMostrarMotivo(mostrarMotivo === r.id ? null : r.id)} style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#FEE2E2', color: '#991B1B', border: 'none', fontFamily: 'Figtree, sans-serif' }}>
                       Negar
-                    </button>
-                    <button onClick={() => onEditarReserva(r)} style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#F7F7F4', color: '#555', border: '1px solid #E0DFD9', fontFamily: 'Figtree, sans-serif' }}>
+                    </button>}
+                    {podeReabrir(r.status) && <button onClick={() => onEditarReserva(r)} style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#F7F7F4', color: '#555', border: '1px solid #E0DFD9', fontFamily: 'Figtree, sans-serif' }}>
                       Editar
-                    </button>
+                    </button>}
                     <button onClick={() => selecionarReservaParaFormulario(r)} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#F7F7F4', color: '#555', border: '1px solid #E0DFD9', fontFamily: 'Figtree, sans-serif' }}>
                       <FileText size={12} /> Ver formulário
                     </button>
-                    <button onClick={() => removerReserva(r.id)} style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: 'none', color: '#EF4444', border: '1px solid #FECACA', fontFamily: 'Figtree, sans-serif' }}>
-                      Remover
-                    </button>
+                    {estaAberta(r.status) && <button onClick={() => removerReserva(r.id)} style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: 'none', color: '#EF4444', border: '1px solid #FECACA', fontFamily: 'Figtree, sans-serif' }}>
+                      Cancelar
+                    </button>}
                   </div>
 
                   {mostrarMotivo === r.id && (
