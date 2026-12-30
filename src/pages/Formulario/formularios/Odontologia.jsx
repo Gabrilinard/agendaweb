@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useNotification } from '../../../contexts/NotificationContext';
+import { formatarDataBrasil } from '../../../utils/formatters';
 import {
   Actions,
   AttachmentBox,
@@ -36,8 +37,8 @@ const REQUIRED_FIELDS = [
 ];
 
 const hoje = new Date();
-const DATA_MIN = new Date(hoje.getFullYear() - 120, hoje.getMonth(), hoje.getDate()).toISOString().slice(0, 10);
-const DATA_MAX = hoje.toISOString().slice(0, 10);
+const DATA_MIN = formatarDataBrasil(new Date(hoje.getFullYear() - 120, hoje.getMonth(), hoje.getDate()));
+const DATA_MAX = formatarDataBrasil(hoje);
 
 const Odontologia = ({ nomeProfissional, profissionalId, reservaIds, pendingReservas }) => {
   const { user } = useAuth();
