@@ -16,6 +16,8 @@ import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useNotification } from '../../../contexts/NotificationContext';
+import useEscolherAnexo from '../../../hooks/useEscolherAnexo';
+import { ANEXO_ACEITO } from '../../../utils/anexo';
 import {
   Actions,
   AttachmentBox,
@@ -127,6 +129,7 @@ const Fonoaudiologia = ({ nomeProfissional, profissionalId, reservaIds, pendingR
   });
 
   const [examesArquivo, setExamesArquivo] = useState(null);
+  const escolherExame = useEscolherAnexo(setExamesArquivo);
   const fileInputRef = useRef();
 
   const updateField = (key) => (e) => setForm((prev) => ({ ...prev, [key]: e.target.value }));
@@ -144,7 +147,7 @@ const Fonoaudiologia = ({ nomeProfissional, profissionalId, reservaIds, pendingR
   const handleFileDrop = (e) => {
     e.preventDefault();
     const file = e.dataTransfer.files[0];
-    if (file) setExamesArquivo(file);
+    if (file) escolherExame(file);
   };
 
   const handleSubmit = async (e) => {
@@ -303,7 +306,7 @@ const Fonoaudiologia = ({ nomeProfissional, profissionalId, reservaIds, pendingR
       navigate('/minhas-consultas');
     } catch (err) {
       console.error(err);
-      showError('Erro ao enviar o formulário. Tente novamente.');
+      showError(err.response?.data?.error || 'Erro ao enviar o formulário. Tente novamente.');
     } finally {
       setIsSubmitting(false);
     }
@@ -663,13 +666,13 @@ const Fonoaudiologia = ({ nomeProfissional, profissionalId, reservaIds, pendingR
             <div style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a' }}>
               {examesArquivo ? examesArquivo.name : 'Clique para anexar ou arraste um arquivo'}
             </div>
-            <AttachmentHint>PNG, JPG ou PDF (opcional)</AttachmentHint>
+            <AttachmentHint>PNG, JPG ou PDF até 10 MB (opcional)</AttachmentHint>
           </AttachmentBox>
           <input
             ref={fileInputRef}
             type="file"
-            accept="image/*,.pdf"
-            onChange={(e) => setExamesArquivo(e.target.files[0])}
+            accept={ANEXO_ACEITO}
+            onChange={(e) => escolherExame(e.target.files[0])}
             style={{ display: 'none' }}
           />
         </Field>

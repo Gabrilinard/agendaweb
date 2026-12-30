@@ -110,7 +110,7 @@ export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
       navigate('/minhas-consultas');
     } catch (error) {
       console.error('Erro ao enviar emergência:', error);
-      showError('Erro ao enviar solicitação de emergência.');
+      showError(error.response?.data?.error || 'Erro ao enviar solicitação de emergência.');
     }
   };
 
