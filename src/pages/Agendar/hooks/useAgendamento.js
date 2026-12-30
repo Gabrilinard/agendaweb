@@ -4,7 +4,7 @@ import { parseDia } from '../../../utils/formatters';
 import { agendarService } from '../services/api';
 import { formatarDataBrasil, formatarHorarioBrasil } from '../utils/formatters';
 
-export const useAgendamento = (user, profissionalInfo, reservasProfissional, nomeProfissional, emailNotification, sugestaoInicial) => {
+export const useAgendamento = (user, profissionalInfo, reservasProfissional, nomeProfissional, sugestaoInicial) => {
   const { success, error: showError, warning } = useNotification();
   const [dataSelecionada, setDataSelecionada] = useState(() => {
     const sugerida = sugestaoInicial?.dia ? parseDia(sugestaoInicial.dia) : null;
@@ -14,8 +14,6 @@ export const useAgendamento = (user, profissionalInfo, reservasProfissional, nom
   const [horarioFinal, setHorarioFinal] = useState('');
   const [horariosDisponiveis, setHorariosDisponiveis] = useState([]);
   const [modalidadeSelecionada, setModalidadeSelecionada] = useState(sugestaoInicial?.modalidade || '');
-
-  const { setSolicitCount } = emailNotification;
 
   const normalizarDiaSemana = (dia) => {
     if (!dia) return '';
@@ -195,7 +193,7 @@ export const useAgendamento = (user, profissionalInfo, reservasProfissional, nom
     const dataFormatada = formatarDataBrasil(dataSelecionada);
 
     try {
-      const response = await agendarService.createReserva({
+      await agendarService.createReserva({
         nome: user.nome,
         sobrenome: user.sobrenome,
         email: user.email,
@@ -214,8 +212,6 @@ export const useAgendamento = (user, profissionalInfo, reservasProfissional, nom
       setDataSelecionada(new Date());
       setHorario('');
   
-      setSolicitCount((prevCount) => prevCount + 1);
-      
       if (onSuccess) onSuccess();
       
     } catch (error) {
@@ -264,7 +260,6 @@ export const useAgendamento = (user, profissionalInfo, reservasProfissional, nom
       setDataSelecionada(new Date());
       setHorario('');
 
-      setSolicitCount((prevCount) => prevCount + 1);
       success('Solicitação Enviada!');
 
       if (onSuccess) {

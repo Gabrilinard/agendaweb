@@ -23,16 +23,8 @@ const normalizarDataISO = (data) => {
   return raw;
 };
 
-export const useReservaActions = (user, fetchReservas, emailNotification, profissionalInfo, reservasProfissional = []) => {
+export const useReservaActions = (user, fetchReservas, profissionalInfo, reservasProfissional = []) => {
   const { success, error: showError } = useNotification();
-  const {
-    setFaltasCount,
-    setEdicoesCount,
-    sendEmailNotification,
-    solicitCount,
-    faltasCount,
-    edicoesCount
-  } = emailNotification;
 
   const [reservaEditando, setReservaEditando] = useState(null);
   const [novaData, setNovaData] = useState(new Date());
@@ -83,7 +75,6 @@ export const useReservaActions = (user, fetchReservas, emailNotification, profis
 
     try {
       await agendarService.solicitarFalta(id, tempo);
-      setFaltasCount(prevCount => prevCount + 1);
       success("Falta registrada com sucesso!");
       
       fetchReservas();
@@ -178,7 +169,6 @@ export const useReservaActions = (user, fetchReservas, emailNotification, profis
 
       success("Edição enviada! Aguardando confirmação do profissional.");
       
-      setEdicoesCount((prevCount) => prevCount + 1);
       setReservaEditando(null);
       fetchReservas();
     } catch (error) {
