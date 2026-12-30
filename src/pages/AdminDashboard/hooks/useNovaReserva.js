@@ -22,7 +22,7 @@ const useNovaReserva = (user, { success, warning, showError }, onSuccess) => {
       setEmailReserva(data.email); setTelefoneReserva(data.telefone); setUserId(data.id);
     } catch (e) {
       if (e.response?.status === 404) showError('Usuário não encontrado.');
-      else showError('Erro ao buscar usuário.');
+      else showError(e.response?.data?.error || 'Erro ao buscar usuário.');
       resetPaciente();
     }
   }, [showError, resetPaciente]);

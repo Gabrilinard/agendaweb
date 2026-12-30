@@ -1,4 +1,6 @@
 import React, { useRef } from 'react';
+import useEscolherAnexo from '../../../../hooks/useEscolherAnexo';
+import { ANEXO_ACEITO } from '../../../../utils/anexo';
 import { formatarDataBrasil } from '../../../../utils/formatters';
 
 const OptionCard = ({ selected, onClick, icon, title, description }) => (
@@ -94,6 +96,7 @@ const EmergencyModal = ({
   toggleDia,
 }) => {
   const fileInputRef = useRef();
+  const escolherArquivo = useEscolherAnexo(setUrgenciaArquivo);
 
   if (!show) return null;
 
@@ -102,7 +105,7 @@ const EmergencyModal = ({
   const handleDrop = (e) => {
     e.preventDefault();
     const file = e.dataTransfer.files[0];
-    if (file) setUrgenciaArquivo(file);
+    if (file) escolherArquivo(file);
   };
 
   const pacienteEscolhe = urgenciaModalidade === 'paciente_escolhe';
@@ -325,7 +328,7 @@ const EmergencyModal = ({
             </p>
             <p style={{ color: '#4CAF50', fontSize: '12px', margin: 0 }}>PNG, JPG, PDF até 10MB</p>
           </div>
-          <input ref={fileInputRef} type="file" onChange={(e) => setUrgenciaArquivo(e.target.files[0])} accept="image/*,.pdf" style={{ display: 'none' }} />
+          <input ref={fileInputRef} type="file" onChange={(e) => escolherArquivo(e.target.files[0])} accept={ANEXO_ACEITO} style={{ display: 'none' }} />
           <p style={{ color: '#999', fontSize: '12px', margin: '4px 0 0' }}>
             Exames, fotos do sintoma, receitas, prontuário...
           </p>
