@@ -63,6 +63,7 @@ const getDesfecho = (r) => {
   if (r.status === 'confirmado') return 'Falta marcar';
   if (r.status === 'ausente') return 'Ausente';
   if (foiCancelada(r.status)) return 'Cancelado';
+  if (r.status === 'expirado') return 'Vaga expirada';
   if (r.is_urgente) return 'Aguardando';
   return '—';
 };
@@ -72,6 +73,7 @@ const DESFECHO_STYLE = {
   'Falta marcar': { bg: '#FEF3C7', color: '#92400E' },
   Ausente: { bg: '#FEE2E2', color: '#991B1B' },
   Cancelado: { bg: '#F3F1EC', color: '#888' },
+  'Vaga expirada': { bg: '#F3F1EC', color: '#666' },
   Aguardando: { bg: '#FFF3EE', color: '#E8611A' },
   '—': { bg: 'transparent', color: '#888' },
 };

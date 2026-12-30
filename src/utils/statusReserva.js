@@ -7,4 +7,4 @@ export const foiCancelada = (status) => status === 'negado' || status === 'cance
 export const podeReabrir = (status) => estaAberta(status) || status === 'negado';
 export const podeCancelar = (status) => estaAberta(status) || status === 'liberado';
 export const podeMarcarPresenca = (status) =>
-  podeCancelar(status) || status === 'atendido' || status === 'ausente';
+  podeCancelar(status) || status === 'expirado' || status === 'atendido' || status === 'ausente';
