@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { formatarDataBrasil } from '../../../../utils/formatters';
 
 const OptionCard = ({ selected, onClick, icon, title, description }) => (
   <div
@@ -255,7 +256,7 @@ const EmergencyModal = ({
                 type="date"
                 value={urgenciaDia}
                 onChange={(e) => setUrgenciaDia(e.target.value)}
-                min={new Date().toISOString().split('T')[0]}
+                min={formatarDataBrasil(new Date())}
                 required={pacienteEscolhe}
                 style={{
                   width: '100%', padding: '11px 12px', borderRadius: '8px',
