@@ -115,7 +115,7 @@ const ConsultaCard = ({
   const isActive = c.status === 'pendente' || c.status === 'confirmado' || c.status === 'aguardando_confirmacao_paciente';
   const isRescheduled = c.status === 'aguardando_confirmacao_paciente';
   const isUrgente = Number(c.is_urgente) === 1;
-  const isPast = c.status === 'confirmado' && dia && dia < today;
+  const isPast = c.status === 'atendido' || (c.status === 'confirmado' && dia && dia < today);
 
   const dataHoraConsulta = (() => {
     if (!dia || !c.horario) return null;

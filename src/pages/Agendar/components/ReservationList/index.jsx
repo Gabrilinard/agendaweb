@@ -10,11 +10,18 @@ import {
   Button,
 } from '../../style';
 import { formatarDataExibicao, formatarHorarioBrasil } from '../../utils/formatters';
+import { podeCancelar, podeReabrir } from '../../../../utils/statusReserva';
 
 const STATUS_CONFIG = {
   confirmado:                    { label: 'Confirmado',            bg: '#D1FAE5', color: '#065F46' },
   negado:                        { label: 'Negado',                bg: '#FEE2E2', color: '#991B1B' },
   aguardando_confirmacao_paciente: { label: 'Alteração solicitada', bg: '#DBEAFE', color: '#1D4ED8' },
+  liberado:                      { label: 'Horário liberado',      bg: '#FFE8CC', color: '#92400E' },
+  transferido:                   { label: 'Horário liberado',      bg: '#F3F1EC', color: '#666' },
+  atendido:                      { label: 'Realizada',             bg: '#D1FAE5', color: '#065F46' },
+  ausente:                       { label: 'Não compareceu',        bg: '#FEE2E2', color: '#991B1B' },
+  cancelado:                     { label: 'Cancelado',             bg: '#F3F1EC', color: '#666' },
+  expirado:                      { label: 'Expirado',              bg: '#F3F1EC', color: '#666' },
 };
 
 const getStatus = (status) =>
@@ -98,18 +105,18 @@ const ReservationItem = ({ reserva, actions }) => {
 
         {reserva.status !== 'confirmado' && (
           <>
-            <button
+            {(podeReabrir(reserva.status) || reserva.status === 'liberado') && <button
               onClick={() => handleEditar(reserva)}
               style={{ padding: '5px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#F7F7F4', color: '#555', border: '1px solid #E0DFD9' }}
             >
               Editar
-            </button>
-            <button
+            </button>}
+            {podeCancelar(reserva.status) && <button
               onClick={() => desistirReserva(reserva)}
               style={{ padding: '5px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#FEF2F2', color: '#dc3545', border: '1px solid #FECACA' }}
             >
               Cancelar
-            </button>
+            </button>}
           </>
         )}
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Clock, Download, Search } from 'lucide-react';
 import styled from 'styled-components';
 import { marcarAtendido, marcarAusente } from '../api';
+import { foiCancelada, podeMarcarPresenca } from '../../../utils/statusReserva';
 
 const PagePad = styled.div`
   padding: 28px 32px;
@@ -53,20 +54,22 @@ const toDate = (v) => {
 
 const getTipo = (r) => {
   if (r.is_urgente) return { label: 'Urgência', bg: '#FFF3EE', color: '#E8611A' };
-  if (r.status === 'negado') return { label: 'Cancelado', bg: '#FEE2E2', color: '#991B1B' };
+  if (foiCancelada(r.status)) return { label: 'Cancelado', bg: '#FEE2E2', color: '#991B1B' };
   return { label: 'Consulta', bg: '#E8F5EF', color: '#1B4D3E' };
 };
 
 const getDesfecho = (r) => {
-  if (r.status === 'confirmado') return 'Atendido';
+  if (r.status === 'atendido') return 'Atendido';
+  if (r.status === 'confirmado') return 'Falta marcar';
   if (r.status === 'ausente') return 'Ausente';
-  if (r.status === 'negado') return 'Cancelado';
+  if (foiCancelada(r.status)) return 'Cancelado';
   if (r.is_urgente) return 'Aguardando';
   return '—';
 };
 
 const DESFECHO_STYLE = {
   Atendido: { bg: '#E8F5EF', color: '#1B4D3E' },
+  'Falta marcar': { bg: '#FEF3C7', color: '#92400E' },
   Ausente: { bg: '#FEE2E2', color: '#991B1B' },
   Cancelado: { bg: '#F3F1EC', color: '#888' },
   Aguardando: { bg: '#FFF3EE', color: '#E8611A' },
@@ -175,8 +178,8 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
       if (d >= hoje) return false;
       if (cutoff && d < cutoff) return false;
       if (tipoFilter === 'urgencia' && !r.is_urgente) return false;
-      if (tipoFilter === 'cancelado' && r.status !== 'negado') return false;
-      if (tipoFilter === 'consulta' && (r.is_urgente || r.status === 'negado')) return false;
+      if (tipoFilter === 'cancelado' && !foiCancelada(r.status)) return false;
+      if (tipoFilter === 'consulta' && (r.is_urgente || foiCancelada(r.status))) return false;
       if (searchHistory) {
         const q = searchHistory.toLowerCase();
         const nome = `${r.nome || ''} ${r.sobrenome || ''}`.toLowerCase();
@@ -318,10 +321,10 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
 
                 {/* Actions */}
                 <div style={{ display: 'flex', gap: '6px' }}>
-                  {r.status !== 'negado' && (
+                  {podeMarcarPresenca(r.status) && (
                     <>
                       <ActionBtn
-                        disabled={salvandoId === r.id || r.status === 'confirmado'}
+                        disabled={salvandoId === r.id || r.status === 'atendido'}
                         onClick={() => handleAtendido(r)}
                         title="Confirmar presença"
                       >
