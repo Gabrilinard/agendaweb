@@ -81,8 +81,6 @@ const StarRating = ({ media }) => {
 };
 
 const ProfessionalInfo = ({ profissionalInfo, location, endereco }) => {
-  if (!profissionalInfo) return null;
-
   const [avalMedia, setAvalMedia] = useState({ media: 0, total: 0 });
   const [avaliacoes, setAvaliacoes] = useState([]);
 
@@ -93,6 +91,8 @@ const ProfessionalInfo = ({ profissionalInfo, location, endereco }) => {
     getAvaliacoesByProfissional(profissionalInfo.id)
       .then(r => setAvaliacoes(r.data || [])).catch(() => {});
   }, [profissionalInfo?.id]);
+
+  if (!profissionalInfo) return null;
 
   const nomeCompleto = `${profissionalInfo.nome || ''} ${profissionalInfo.sobrenome || ''}`.trim();
   const av = getAvatarColor(nomeCompleto);
