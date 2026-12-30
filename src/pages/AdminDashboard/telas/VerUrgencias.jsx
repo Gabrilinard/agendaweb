@@ -2,6 +2,7 @@ import { updateReserva } from '../api';
 import { CalendarClock, CalendarDays, ChevronDown, ChevronUp, Clock, Download, Mail, MessageCircle, Search, Smartphone, Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
+import { formatarDataBrasil } from '../../../utils/formatters';
 
 const PagePad = styled.div`
   padding: 28px 32px;
@@ -89,12 +90,12 @@ const getSuggestedSlots = () => {
     const h = Math.floor(t);
     const min = t % 1 === 0.5 ? '30' : '00';
     if (h >= 8 && h < 18) {
-      const today = new Date().toISOString().split('T')[0];
+      const today = formatarDataBrasil(new Date());
       slots.push({ label: `Hoje ${String(h).padStart(2, '0')}:${min}`, dia: today, horario: `${String(h).padStart(2, '0')}:${min}` });
     }
   }
   const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
-  slots.push({ label: 'Amanhã 09:00', dia: tomorrow.toISOString().split('T')[0], horario: '09:00' });
+  slots.push({ label: 'Amanhã 09:00', dia: formatarDataBrasil(tomorrow), horario: '09:00' });
   return slots.slice(0, 3);
 };
 
@@ -570,7 +571,7 @@ const VerUrgencias = ({
                           type="date"
                           value={ajusteDia}
                           onChange={e => setAjusteDia(e.target.value)}
-                          min={new Date().toISOString().split('T')[0]}
+                          min={formatarDataBrasil(new Date())}
                           style={{ padding: '8px 10px', borderRadius: '7px', border: '1.5px solid #9DD8CC', fontSize: '13px', fontFamily: 'Figtree, sans-serif', outline: 'none' }}
                         />
                       </div>
