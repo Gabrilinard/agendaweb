@@ -19,7 +19,7 @@ export const useAvaliacao = () => {
     today.setHours(0, 0, 0, 0);
 
     const passadas = lista.filter(c =>
-      c.status === 'confirmado' && parseDia(c.dia) < today && c.profissional_id
+      c.profissional_id && (c.status === 'atendido' || (c.status === 'confirmado' && parseDia(c.dia) < today))
     );
     const results = await Promise.all(passadas.map(async c => {
       try {

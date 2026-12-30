@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { deleteReserva, getFormularioByReserva, negarReserva, updateReserva } from '../api';
 import { parseDia } from '../../../utils/formatters';
 
+const mensagemDeErro = (e) => e?.response?.data?.error || 'Não foi possível atualizar a consulta.';
+
 const useEditarReserva = (reservas, setReservas, buscarReservas, { success, warning, showError }) => {
   const [showReservaEdit, setShowReservaEdit] = useState(false);
   const [editReservaId, setEditReservaId] = useState(null);
@@ -19,16 +21,16 @@ const useEditarReserva = (reservas, setReservas, buscarReservas, { success, warn
   const atualizarStatus = (id, status) => {
     updateReserva(id, { status })
       .then(() => { setReservas(prev => prev.map(r => r.id === id ? { ...r, status } : r)); buscarReservas(); })
-      .catch(e => console.error(e));
+      .catch(e => showError(mensagemDeErro(e)));
   };
 
   const toggleStatus = (reserva) => atualizarStatus(reserva.id, reserva.status === 'confirmado' ? 'pendente' : 'confirmado');
 
   const removerReserva = (id) => {
-    if (!window.confirm('Remover esta consulta?')) return;
+    if (!window.confirm('Cancelar esta consulta?')) return;
     deleteReserva(id)
-      .then(() => { setReservas(prev => prev.filter(r => r.id !== id)); success('Consulta removida!'); buscarReservas(); })
-      .catch(e => console.error(e));
+      .then(() => { setReservas(prev => prev.filter(r => r.id !== id)); success('Consulta cancelada!'); buscarReservas(); })
+      .catch(e => showError(mensagemDeErro(e)));
   };
 
   const handleNegarReserva = (reserva) => {
@@ -38,7 +40,7 @@ const useEditarReserva = (reservas, setReservas, buscarReservas, { success, warn
         setReservas(prev => prev.map(r => r.id === reserva.id ? { ...r, status: 'negado', motivoNegacao: motivo } : r));
         success('Consulta negada!'); setMotivo(''); setMostrarMotivo(null);
       })
-      .catch(e => console.error(e));
+      .catch(e => showError(mensagemDeErro(e)));
   };
 
   const abrirEdicaoReserva = (reserva) => {
@@ -64,7 +66,7 @@ const useEditarReserva = (reservas, setReservas, buscarReservas, { success, warn
       });
       success('Horário sugerido ao paciente.');
       setShowReservaEdit(false); setEditReservaId(null); buscarReservas();
-    } catch { showError('Erro ao atualizar.'); }
+    } catch (e) { showError(mensagemDeErro(e)); }
   };
 
   const selecionarReservaParaFormulario = async (reserva) => {

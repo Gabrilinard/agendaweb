@@ -196,7 +196,7 @@ export const useReservaActions = (user, fetchReservas, profissionalInfo, reserva
         fetchReservas();
       } catch (error) {
         console.error('Erro ao cancelar consulta:', error);
-        showError('Erro ao cancelar consulta.');
+        showError(error?.response?.data?.error || 'Erro ao cancelar consulta.');
       }
     }
   };

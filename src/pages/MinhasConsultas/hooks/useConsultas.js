@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useNotification } from '../../../contexts/NotificationContext';
 import { parseDia } from '../../../utils/formatters';
+import { estaAberta, foiCancelada } from '../../../utils/statusReserva';
 import {
     aceitarVaga,
     confirmarPresenca,
@@ -170,12 +171,9 @@ export const useConsultas = ({ onLoaded, isPacienteView = true } = {}) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  const ocultos = new Set(['liberado', 'transferido']);
-  const ativas  = new Set(['pendente', 'confirmado', 'aguardando_confirmacao_paciente']);
-
-  const proximas   = consultas.filter(c => ativas.has(c.status) && parseDia(c.dia) >= today);
-  const concluidas = consultas.filter(c => ativas.has(c.status) && parseDia(c.dia) < today);
-  const canceladas = consultas.filter(c => (c.status === 'negado' || c.status === 'ausente') && !ocultos.has(c.status));
+  const proximas   = consultas.filter(c => estaAberta(c.status) && parseDia(c.dia) >= today);
+  const concluidas = consultas.filter(c => c.status === 'atendido' || (estaAberta(c.status) && parseDia(c.dia) < today));
+  const canceladas = consultas.filter(c => foiCancelada(c.status) || c.status === 'ausente');
 
   return {
     user,
