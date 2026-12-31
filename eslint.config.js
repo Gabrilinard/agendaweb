@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', 'e2e/.tmp'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -40,5 +40,14 @@ export default [
         { allowConstantExport: true },
       ],
     },
+  },
+  {
+    files: ['e2e/**/*.js', 'playwright.config.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['e2e/**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs', globals: globals.node },
+    rules: js.configs.recommended.rules,
   },
 ]

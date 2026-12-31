@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useNotification } from '../../../contexts/NotificationContext';
 import { agendarService } from '../services/api';
+import { respostasSemSintomas } from '../../../utils/sintomasAlerta';
 import { formatarDataBrasil } from '../utils/formatters';
 
 export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
   const { success, error: showError } = useNotification();
   const navigate = useNavigate();
   const [showEmergencyModal, setShowEmergencyModal] = useState(false);
+  const [sintomaMarcado, setSintomaMarcado] = useState(null);
+  const [semSintomas, setSemSintomas] = useState(false);
   const [urgenciaDescricao, setUrgenciaDescricao] = useState('');
   const [urgenciaHorario, setUrgenciaHorario] = useState('');
   const [urgenciaArquivo, setUrgenciaArquivo] = useState(null);
@@ -16,6 +19,13 @@ export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
   const [urgenciaTurno, setUrgenciaTurno] = useState([]);
   const [urgenciaDias, setUrgenciaDias] = useState([]);
   const [urgenciaConsultaModalidade, setUrgenciaConsultaModalidade] = useState('');
+
+  // Os sintomas podem mudar: a cada abertura, a pessoa responde de novo.
+  const abrirUrgencia = () => {
+    setSintomaMarcado(null);
+    setSemSintomas(false);
+    setShowEmergencyModal(true);
+  };
 
   const getValorModalidade = (key) => {
     if (!profissionalInfo || !key) return '';
@@ -31,7 +41,7 @@ export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
 
   const handleEmergencySubmit = async (e) => {
     e.preventDefault();
-    if (!user) return;
+    if (!user || !semSintomas) return;
 
     if (!urgenciaDescricao) {
       showError('Por favor, descreva o motivo da urgência.');
@@ -85,6 +95,7 @@ export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
     formData.append('nomeProfissional', nomeProfissional || null);
     formData.append('status', 'pendente');
     formData.append('is_urgente', true);
+    formData.append('alertas_triagem', JSON.stringify(respostasSemSintomas()));
     formData.append('descricao_urgencia', descricaoFinal);
     formData.append('modalidade_urgencia', urgenciaModalidade);
     if (turnoStr) formData.append('turno_urgencia', turnoStr);
@@ -117,6 +128,11 @@ export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
   return {
     showEmergencyModal,
     setShowEmergencyModal,
+    abrirUrgencia,
+    sintomaMarcado,
+    setSintomaMarcado,
+    semSintomas,
+    setSemSintomas,
     urgenciaDescricao,
     setUrgenciaDescricao,
     urgenciaHorario,

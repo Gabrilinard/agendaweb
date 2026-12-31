@@ -23,3 +23,65 @@ jobs:
       # Roda mesmo se o lint falhar, para mostrar os dois resultados de uma vez.
       - run: npm run build
         if: ${{ !cancelled() }}
+
+  e2e:
+    name: Testes no navegador
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: senha-so-do-ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -psenha-so-do-ci"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      API_DIR: ${{ github.workspace }}/api
+      DB_HOST: 127.0.0.1
+      DB_USER: root
+      DB_PASSWORD: senha-so-do-ci
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      # Se a API tiver uma branch com o mesmo nome desta, testa as duas juntas.
+      - name: Escolher a branch da API
+        id: api
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/Gabrilinard/apis-agenda-web.git "refs/heads/$BRANCH" > /dev/null; then
+            echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: Gabrilinard/apis-agenda-web
+          ref: ${{ steps.api.outputs.ref }}
+          path: api
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            site/package-lock.json
+            api/package-lock.json
+      - run: npm ci --omit=dev
+        working-directory: api
+      - run: npm ci
+        working-directory: site
+      - run: npx playwright install --with-deps chromium
+        working-directory: site
+      - run: npm run test:e2e
+        working-directory: site
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: relatorio-dos-testes
+          path: site/e2e/.tmp/relatorio
+          include-hidden-files: true
+          retention-days: 7
