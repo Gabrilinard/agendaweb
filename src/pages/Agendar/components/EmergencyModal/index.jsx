@@ -2,52 +2,9 @@ import React, { useRef } from 'react';
 import useEscolherAnexo from '../../../../hooks/useEscolherAnexo';
 import { ANEXO_ACEITO } from '../../../../utils/anexo';
 import { formatarDataBrasil } from '../../../../utils/formatters';
-
-const OptionCard = ({ selected, onClick, icon, title, description }) => (
-  <div
-    onClick={onClick}
-    style={{
-      flex: 1,
-      border: selected ? '2px solid #E8611A' : '2px solid #E5E0DA',
-      borderRadius: '10px',
-      padding: '14px',
-      cursor: 'pointer',
-      background: selected ? '#FFF7F0' : '#FAFAF8',
-      transition: 'all 0.15s',
-    }}
-  >
-    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-      <span style={{ fontSize: '18px' }}>{icon}</span>
-      <span style={{ fontWeight: '700', fontSize: '13px', color: selected ? '#C2410C' : '#333', fontFamily: 'Figtree, sans-serif' }}>
-        {title}
-      </span>
-    </div>
-    <p style={{ fontSize: '12px', color: '#666', margin: 0, lineHeight: '1.45', fontFamily: 'Figtree, sans-serif' }}>
-      {description}
-    </p>
-  </div>
-);
-
-const Chip = ({ label, selected, onClick }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    style={{
-      padding: '6px 13px',
-      borderRadius: '99px',
-      border: selected ? '1.5px solid #E8611A' : '1.5px solid #E0DFD9',
-      background: selected ? '#FFF7F0' : 'white',
-      color: selected ? '#C2410C' : '#555',
-      fontSize: '12px',
-      fontWeight: selected ? '600' : '400',
-      cursor: 'pointer',
-      fontFamily: 'Figtree, sans-serif',
-      transition: 'all 0.12s',
-    }}
-  >
-    {label}
-  </button>
-);
+import AvisoEmergencia from './AvisoEmergencia';
+import ChecklistSintomas from './ChecklistSintomas';
+import { Chip, OptionCard } from './Opcoes';
 
 const TURNOS = [
   { key: 'manha', label: 'Manhã (6h–12h)' },
@@ -78,6 +35,10 @@ const EmergencyModal = ({
   onClose,
   onSubmit,
   profissionalInfo,
+  sintomaMarcado,
+  setSintomaMarcado,
+  semSintomas,
+  setSemSintomas,
   urgenciaConsultaModalidade,
   setUrgenciaConsultaModalidade,
   urgenciaDescricao,
@@ -162,16 +123,23 @@ const EmergencyModal = ({
               CONSULTA URGENTE
             </span>
           </div>
-          <h2 style={{ color: 'white', fontSize: '22px', fontWeight: '700', margin: '0 0 8px', fontFamily: 'Figtree, sans-serif' }}>
-            Conte o que está acontecendo
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '13px', margin: 0, lineHeight: '1.55' }}>
-            Profissionais disponíveis vão receber sua solicitação. Você recebe retorno em até 1 hora.
-          </p>
+          {!sintomaMarcado && <>
+            <h2 style={{ color: 'white', fontSize: '22px', fontWeight: '700', margin: '0 0 8px', fontFamily: 'Figtree, sans-serif' }}>
+              Conte o que está acontecendo
+            </h2>
+            <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '13px', margin: 0, lineHeight: '1.55' }}>
+              Profissionais disponíveis vão receber sua solicitação. Você recebe retorno em até 1 hora.
+            </p>
+          </>}
         </div>
 
+        {sintomaMarcado && <AvisoEmergencia sintoma={sintomaMarcado} onCorrigir={() => setSintomaMarcado(null)} />}
+        {!sintomaMarcado && !semSintomas && (
+          <ChecklistSintomas onMarcar={setSintomaMarcado} onNenhum={() => setSemSintomas(true)} onFechar={onClose} />
+        )}
+
         {/* Body */}
-        <form onSubmit={onSubmit} style={{ padding: '24px' }}>
+        {semSintomas && <form onSubmit={onSubmit} style={{ padding: '24px' }}>
 
           {/* Modalidade */}
           {modalidadesDisponiveis.length > 0 && (
@@ -289,6 +257,7 @@ const EmergencyModal = ({
           </h3>
           <p style={{ color: '#666', fontSize: '13px', margin: '0 0 12px', lineHeight: '1.5' }}>
             Quanto mais detalhes, mais rápido um profissional pode avaliar e responder.
+            Aqui atendemos casos como dor de dente, entorse, dor crônica e corte pequeno com pouco sangramento.
           </p>
           <label style={{ fontSize: '14px', fontWeight: '500', display: 'block', marginBottom: '8px', color: '#1a1a1a' }}>
             O que você está sentindo? <span style={{ color: '#E8611A' }}>*</span>
@@ -296,7 +265,7 @@ const EmergencyModal = ({
           <textarea
             value={urgenciaDescricao}
             onChange={(e) => setUrgenciaDescricao(e.target.value)}
-            placeholder="Ex: tenho febre alta há 24h, com dor no peito ao respirar fundo. Já tomei dipirona, alívio momentâneo."
+            placeholder="Ex: torci o tornozelo ontem, está inchado e dói ao pisar. Já coloquei gelo e tomei dipirona."
             required
             style={{
               width: '100%', padding: '12px', borderRadius: '8px',
@@ -340,7 +309,7 @@ const EmergencyModal = ({
           }}>
             <span style={{ color: '#3B82F6', fontSize: '15px', marginTop: '1px', flexShrink: 0 }}>ℹ</span>
             <p style={{ color: '#1D4ED8', fontSize: '13px', margin: 0, lineHeight: '1.55' }}>
-              Em emergências com risco de vida, ligue <strong>192 (SAMU)</strong>. Esta funcionalidade é para casos urgentes mas não imediatos.
+              Em emergências com risco de vida, ligue <strong>192 (SAMU)</strong>. Se piorar ou surgir um sintoma da lista anterior, não espere a resposta.
             </p>
           </div>
 
@@ -368,7 +337,7 @@ const EmergencyModal = ({
               ⚡ Enviar urgência
             </button>
           </div>
-        </form>
+        </form>}
       </div>
     </div>
   );

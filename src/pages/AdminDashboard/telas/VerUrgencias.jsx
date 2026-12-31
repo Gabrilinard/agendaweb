@@ -3,6 +3,7 @@ import { CalendarClock, CalendarDays, ChevronDown, ChevronUp, Clock, Download, M
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { formatarDataBrasil } from '../../../utils/formatters';
+import RespostasTriagem from '../components/RespostasTriagem';
 
 const PagePad = styled.div`
   padding: 28px 32px;
@@ -437,6 +438,8 @@ const VerUrgencias = ({
                     {detalhes.descricao_urgencia || 'Sem descrição'}
                   </p>
                 </div>
+
+                <RespostasTriagem alertas={detalhes.alertas_triagem} />
 
                 {/* Data/hora preferida */}
                 {detalhes.status === 'pendente' && detalhes.modalidade_urgencia === 'profissional_escolhe' ? (
