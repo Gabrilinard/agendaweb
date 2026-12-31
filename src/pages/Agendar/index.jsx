@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
+import AvisoAgendaFechada from '../../components/AvisoAgendaFechada';
 import Footer from '../../components/Footer';
 import Header from '../../components/Header';
 import { useAuth } from '../../contexts/AuthContext';
@@ -279,6 +280,8 @@ const Agendar = () => {
                             </div>
                         </div>
                     )}
+
+                    <AvisoAgendaFechada periodos={profissionalInfo?.agendaFechada} />
 
                     <Container_Important>
                         {profissionalInfo && (

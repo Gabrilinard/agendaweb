@@ -39,6 +39,7 @@ const ReservationItem = ({ reserva, actions }) => {
     novoHorario,
     setNovoHorario,
     horariosDisponiveis,
+    diaAberto,
   } = actions;
 
   const isEditing = reservaEditando?.id === reserva.id;
@@ -135,6 +136,7 @@ const ReservationItem = ({ reserva, actions }) => {
               selected={novaData}
               onChange={(date) => date && setNovaData(date)}
               minDate={new Date()}
+              filterDate={diaAberto}
               dateFormat="dd/MM/yyyy"
               locale="pt-BR"
               showPopperArrow={false}

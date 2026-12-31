@@ -193,6 +193,7 @@ const AdminDashboard = () => {
             dias={informacoes.editDiasAtendimento}
             horarios={informacoes.editHorariosAtendimento}
             onSalvar={informacoes.handleSalvarHorarios}
+            onVerSolicitacoes={() => irPara('solicitacoes')}
             warning={warning}
           />
         );

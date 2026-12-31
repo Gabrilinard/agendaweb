@@ -159,3 +159,33 @@ export const Rodape = styled.div`
   gap: 12px;
   padding: 16px 24px;
 `;
+
+export const FormularioBloqueio = styled.form`
+  display: grid;
+  gap: 16px;
+  padding: 20px 24px;
+`;
+
+export const Periodo = styled.li`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #F0EFE9;
+  font-size: 14px;
+  color: #1a1a1a;
+`;
+
+export const AvisoConsultas = styled.div`
+  flex-basis: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #FBD9A5;
+  border-radius: 10px;
+  background: #FFF7F0;
+  color: #7A4100;
+  font-size: 13px;
+  p { margin: 4px 0 8px; }
+  ul { margin: 0 0 12px; padding-left: 18px; }
+`;

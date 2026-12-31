@@ -15,6 +15,10 @@ export const updateInformacoes = (id, data) => client.patch(`/usuarios/${id}/inf
 export const excluirPerfilProfissional = (id) => client.delete(`/usuarios/${id}/perfil-profissional`);
 export const excluirConta = (id) => client.delete(`/usuarios/${id}`);
 
+export const getBloqueios = () => client.get('/bloqueios-agenda');
+export const criarBloqueio = (periodo) => client.post('/bloqueios-agenda', periodo);
+export const removerBloqueio = (id) => client.delete(`/bloqueios-agenda/${id}`);
+
 export const getFormularioByReserva = (reservaId) => client.get(`/formularios/reserva/${reservaId}`);
 
 export const getCandidatos = (profissional_id, dia, excluir_usuario_id, reserva_liberada_id) =>

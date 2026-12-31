@@ -10,7 +10,7 @@ const ABAS = [
   { chave: 'bloquear', rotulo: 'Bloquear período' },
 ];
 
-const EditarHorarios = ({ dias, horarios, onSalvar, warning }) => {
+const EditarHorarios = ({ dias, horarios, onSalvar, onVerSolicitacoes, warning }) => {
   const [aba, setAba] = useState('semana');
   const { semana, restaurar, alternarDia, mudarConfig, removerHorario, adicionarHorario, copiarParaOutrosDias } = useSemana(dias, horarios);
 
@@ -35,7 +35,7 @@ const EditarHorarios = ({ dias, horarios, onSalvar, warning }) => {
           ))}
         </Abas>
 
-        {aba === 'bloquear' ? <BloquearPeriodo /> : (
+        {aba === 'bloquear' ? <BloquearPeriodo onVerSolicitacoes={onVerSolicitacoes} /> : (
           <>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
               {semana.map((linha) => (
