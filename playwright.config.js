@@ -12,7 +12,7 @@ export default defineConfig({
   globalTeardown: './e2e/servidor/limpar.js',
   fullyParallel: true,
   forbidOnly: emCI,
-  retries: emCI ? 1 : 0,
+  retries: 1,
   workers: 2,
   timeout: 40_000,
   expect: { timeout: 10_000 },
