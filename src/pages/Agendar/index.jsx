@@ -89,6 +89,11 @@ const Agendar = () => {
     const {
         showEmergencyModal,
         setShowEmergencyModal,
+        abrirUrgencia,
+        sintomaMarcado,
+        setSintomaMarcado,
+        semSintomas,
+        setSemSintomas,
         urgenciaDescricao,
         setUrgenciaDescricao,
         urgenciaHorario,
@@ -297,7 +302,7 @@ const Agendar = () => {
                             setModalidadeSelecionada={setModalidadeSelecionada}
                             isDateAvailable={isDateAvailable}
                             enviarReservas={handleSolicitarConsulta}
-                            onEmergencyClick={() => setShowEmergencyModal(true)}
+                            onEmergencyClick={abrirUrgencia}
                         />
                     </Container_Important>
 
@@ -317,6 +322,10 @@ const Agendar = () => {
                 onSubmit={handleEmergencySubmit}
                 user={user}
                 profissionalInfo={profissionalInfo}
+                sintomaMarcado={sintomaMarcado}
+                setSintomaMarcado={setSintomaMarcado}
+                semSintomas={semSintomas}
+                setSemSintomas={setSemSintomas}
                 urgenciaConsultaModalidade={urgenciaConsultaModalidade}
                 setUrgenciaConsultaModalidade={setUrgenciaConsultaModalidade}
                 urgenciaDescricao={urgenciaDescricao}
