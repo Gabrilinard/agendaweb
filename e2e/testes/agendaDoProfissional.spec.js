@@ -27,11 +27,13 @@ test('horários novos do profissional aparecem para o paciente', async ({ cenari
   const paula = await cenario.criarProfissional();
   const painel = await entrarComo(paula);
   await abrirNoPainel(painel, 'Editar Horários');
-  await painel.getByText('Horários específicos').click();
-  await painel.locator('input[type=time]').fill('11:15');
-  await painel.getByRole('button', { name: '+ Adicionar' }).click();
+  const segunda = painel.getByRole('listitem', { name: 'Segunda' });
+  await segunda.getByLabel('Fim').fill('11:00');
+  await segunda.getByLabel('Horário extra').fill('11:15');
+  await segunda.getByRole('button', { name: '+ Adicionar' }).click();
+  await segunda.getByRole('button', { name: 'Copiar para os outros dias ligados' }).click();
   await painel.getByRole('button', { name: /Salvar horários/ }).click();
-  await expect(painel.getByText('✓ Horários salvos com sucesso!')).toBeVisible();
+  await expect(painel.getByText(/^Horários salvos!/)).toBeVisible();
 
   const pagina = await entrarComo(await cenario.criarPaciente());
   await abrirAgendaDe(pagina, paula);
