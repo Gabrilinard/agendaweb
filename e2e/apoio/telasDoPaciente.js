@@ -25,6 +25,8 @@ export const abrirAgendaDe = async (pagina, profissional) => {
   await expect(pagina.getByText('1 profissional encontrado')).toBeVisible();
   await pagina.getByRole('button', { name: 'Ver agenda →' }).click();
   await expect(pagina.getByRole('heading', { name: 'Agendar consulta' })).toBeVisible();
+  // Só com a agenda carregada o calendário para de trocar de mês sozinho.
+  await expect(pagina.getByRole('button', { name: /^Online/ })).toBeVisible();
 };
 
 export const pedirConsulta = async (pagina, { dia, horario }) => {

@@ -3,6 +3,7 @@ import { agendarService } from '../../Agendar/services/api';
 import { useNotification } from '../../../contexts/NotificationContext';
 import { periodoFechadoEm } from '../../../utils/agendaFechada';
 import { formatarDataBrasil, formatarHorarioBrasil, parseDia } from '../../../utils/formatters';
+import { comHorariosOcupados } from '../../../utils/horariosOcupados';
 import { editReserva } from '../api';
 
 const DIAS_SEMANA = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -65,7 +66,7 @@ export const useEditConsulta = ({ onSaved }) => {
       } catch { horarios = {}; }
 
       setHorariosAtendimento(horarios);
-      setReservasProfissional(reservas || []);
+      setReservasProfissional(comHorariosOcupados(reservas, prof?.horariosOcupados));
       setAgendaFechada(prof?.agendaFechada || []);
     } catch {
       setHorariosAtendimento({});
