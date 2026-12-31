@@ -1,0 +1,32 @@
+import { Paperclip } from 'lucide-react';
+import { useRef } from 'react';
+import useEscolherAnexo from '../../../hooks/useEscolherAnexo';
+import { ANEXO_ACEITO } from '../../../utils/anexo';
+import { AttachmentBox, AttachmentHint, Field, Label } from '../style';
+
+const AnexoExame = ({ arquivo, onEscolher }) => {
+  const campo = useRef();
+  const escolher = useEscolherAnexo(onEscolher);
+
+  const soltar = (evento) => {
+    evento.preventDefault();
+    const [solto] = evento.dataTransfer.files;
+    if (solto) escolher(solto);
+  };
+
+  return (
+    <Field style={{ marginTop: '14px' }}>
+      <Label>Anexar exame recente (opcional)</Label>
+      <AttachmentBox onClick={() => campo.current?.click()} onDrop={soltar} onDragOver={(evento) => evento.preventDefault()}>
+        <Paperclip size={16} style={{ marginBottom: 4 }} />
+        <div style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a' }}>
+          {arquivo ? arquivo.name : 'Clique para anexar ou arraste um arquivo'}
+        </div>
+        <AttachmentHint>PNG, JPG ou PDF até 10 MB (opcional)</AttachmentHint>
+      </AttachmentBox>
+      <input ref={campo} type="file" accept={ANEXO_ACEITO} onChange={({ target }) => escolher(target.files[0])} style={{ display: 'none' }} />
+    </Field>
+  );
+};
+
+export default AnexoExame;
