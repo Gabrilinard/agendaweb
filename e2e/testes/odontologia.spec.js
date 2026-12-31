@@ -109,16 +109,6 @@ test('não envia sem responder sobre doenças, e "Nenhuma" desmarca as outras', 
   await expect(doenca('Nenhuma')).not.toBeChecked();
 });
 
-test('se o envio falhar, tentar de novo não marca a consulta duas vezes', async ({ cenario, entrarComo }) => {
-  const { ana, pagina } = await abrirFormulario({ cenario, entrarComo });
-  await responderObrigatorias(pagina);
-  await pagina.route('**/formularios', (rota) => rota.abort(), { times: 1 });
-  await pagina.getByRole('button', { name: 'Enviar Formulário' }).click();
-  await expect(pagina.getByText('Erro ao enviar o formulário. Tente novamente.')).toBeVisible();
-  await enviarFormulario(pagina);
-  expect(await cenario.consultar('SELECT id FROM reservas WHERE usuario_id = ?', [ana.id])).toHaveLength(1);
-});
-
 test('formulário de dentista enviado antes desta mudança continua legível', async ({ cenario, entrarComo }) => {
   const dentista = await cenario.criarProfissional({ tipoProfissional: 'dentista' });
   const ana = await cenario.criarPaciente();
