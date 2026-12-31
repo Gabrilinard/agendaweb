@@ -49,6 +49,7 @@ export const preencherFormulario = async (pagina) => {
     const opcoes = await lista.locator('option').evaluateAll((itens) => itens.map(({ value }) => value).filter(Boolean));
     await lista.selectOption(opcoes.at(-1));
   }
+  for (const grupo of await formulario.locator('fieldset').all()) await grupo.getByRole('checkbox').first().check();
   for (const campo of await formulario.locator('textarea:enabled, input:enabled:not([type=file]):not([type=checkbox]):not([type=radio])').all()) {
     await campo.fill(await respostaPara(campo));
   }
