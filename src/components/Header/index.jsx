@@ -107,7 +107,9 @@ const Header = () => {
                     ))}
                     {user ? (
                         <>
-                            <MobileNavLink onClick={() => go('/urgencia')}>Consulta Urgente</MobileNavLink>
+                            {tipoLabel === 'Paciente' && (
+                                <MobileNavLink onClick={() => go('/profissionais')}>Consulta Urgente</MobileNavLink>
+                            )}
                             <MobileNavLink onClick={() => go('/Conta')}>Minha Conta</MobileNavLink>
                         </>
                     ) : (
