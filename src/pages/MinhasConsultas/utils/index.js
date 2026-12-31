@@ -1,3 +1,5 @@
+import { formatarDataExibicao } from '../../../utils/formatters';
+import { ordenarRespostas, rotuloDaPergunta, rotuloDaResposta, tituloDoGrupo } from '../../../utils/perguntas';
 import { MUTED } from '../styles';
 
 export const humanize = (key) =>
@@ -5,17 +7,24 @@ export const humanize = (key) =>
 
 const SKIP_KEYS = new Set(['createdAt', 'profissional', 'tipoProfissional', 'tipoAtendimento', 'reservaIds', 'paciente']);
 
-export const flattenConteudo = (obj, prefix = '') => {
+const respostaLegivel = (grupo, id, valor) => {
+  if (Array.isArray(valor)) return valor.join(', ');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return formatarDataExibicao(valor);
+  return String(rotuloDaResposta(grupo, id, valor));
+};
+
+export const flattenConteudo = (obj, grupo) => {
   const entries = [];
-  for (const [key, val] of Object.entries(obj || {})) {
+  for (const [key, val] of ordenarRespostas(grupo, Object.entries(obj || {}))) {
     if (SKIP_KEYS.has(key)) continue;
-    const label = prefix ? `${prefix} › ${humanize(key)}` : humanize(key);
+    const pergunta = rotuloDaPergunta(grupo, key) || humanize(key);
+    const label = grupo ? `${tituloDoGrupo(grupo) || humanize(grupo)} › ${pergunta}` : pergunta;
     if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-      entries.push(...flattenConteudo(val, humanize(key)));
+      entries.push(...flattenConteudo(val, key));
     } else if (typeof val === 'boolean') {
       if (val) entries.push({ label, value: 'Sim' });
     } else if (val !== '' && val !== null && val !== undefined) {
-      entries.push({ label, value: String(val) });
+      entries.push({ label, value: respostaLegivel(grupo, key, val) });
     }
   }
   return entries;
