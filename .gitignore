@@ -5,6 +5,9 @@ node_modules/
 dist/
 dist-ssr/
 
+# Testes automáticos (Playwright)
+e2e/.tmp/
+
 # Variáveis de ambiente
 .env
 .env.local
