@@ -1,25 +1,11 @@
 import { useEffect, useState } from 'react';
+import { DIAS_SEMANA, gerarHorarios } from '../../../utils/horariosSemana';
 import { Input, Select } from '../style';
 
-const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-const toTime = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
-
 const DURACOES = [{ v: 30, l: '30 min' }, { v: 45, l: '45 min' }, { v: 60, l: '1 hora' }];
-const DIAS_CHIPS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
 
-const gerarSlots = (inicio, fim, duracao, pausaAtiva, pausaInicio, pausaFim) => {
-  const slots = [];
-  let cur = toMin(inicio);
-  const end = toMin(fim);
-  const pI = pausaAtiva ? toMin(pausaInicio) : null;
-  const pF = pausaAtiva ? toMin(pausaFim) : null;
-  while (cur + duracao <= end) {
-    if (pI !== null && cur >= pI && cur < pF) { cur = pF; continue; }
-    slots.push(toTime(cur));
-    cur += duracao;
-  }
-  return slots;
-};
+const gerarSlots = (inicio, fim, duracao, almoco, almocoInicio, almocoFim) =>
+  gerarHorarios({ inicio, fim, duracao, almoco, almocoInicio, almocoFim });
 
 const chipStyle = (active) => ({
   padding: '6px 13px', borderRadius: '20px', fontSize: '13px', fontWeight: '600',
@@ -74,7 +60,7 @@ const HorariosSetup = ({
 
   useEffect(() => {
     if (modo !== 'rapido' || !diasRapido.length || !slotsEditaveis.length) return;
-    const dias = DIAS_CHIPS.filter(d => diasRapido.includes(d));
+    const dias = DIAS_SEMANA.filter(d => diasRapido.includes(d));
     setDiasAtendimento(dias);
     const horarios = {};
     dias.forEach(d => { horarios[d] = [...slotsEditaveis]; });
@@ -83,7 +69,7 @@ const HorariosSetup = ({
 
   const aplicarRapido = () => {
     if (!diasRapido.length || !slotsEditaveis.length) return;
-    const dias = DIAS_CHIPS.filter(d => diasRapido.includes(d));
+    const dias = DIAS_SEMANA.filter(d => diasRapido.includes(d));
     setDiasAtendimento(dias);
     const horarios = {};
     dias.forEach(d => { horarios[d] = [...slotsEditaveis]; });
@@ -116,7 +102,7 @@ const HorariosSetup = ({
           <div>
             <p style={{ margin: '0 0 8px', fontSize: '12px', fontWeight: '700', color: '#555' }}>DIAS DA SEMANA</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-              {DIAS_CHIPS.map(d => (
+              {DIAS_SEMANA.map(d => (
                 <button key={d} type="button" onClick={() => toggleDiaRapido(d)} style={chipStyle(diasRapido.includes(d))}>
                   {d.slice(0, 3)}
                 </button>

@@ -71,6 +71,7 @@ import useLocalizacao from './hooks/useLocalizacao';
 import useNovaReserva from './hooks/useNovaReserva';
 import useReservasDashboard from './hooks/useReservasDashboard';
 import CriarConsulta from './telas/CriarConsulta';
+import EditarHorarios from './telas/EditarHorarios';
 import EditarInformacoes from './telas/EditarInformacoes';
 import EditarMapa from './telas/EditarMapa';
 import Inicio from './telas/VerConsultas';
@@ -188,19 +189,16 @@ const AdminDashboard = () => {
         );
       case 'horarios':
         return (
-          <CriarConsulta
-            modo="horarios"
-            {...novaReserva}
-            formatarHorarioBrasil={formatarHorarioBrasil}
-            onSalvarHorarios={informacoes.handleSalvarHorarios}
-            horariosAtendimentoAtual={informacoes.editHorariosAtendimento}
-            diasAtendimentoAtual={informacoes.editDiasAtendimento}
+          <EditarHorarios
+            dias={informacoes.editDiasAtendimento}
+            horarios={informacoes.editHorariosAtendimento}
+            onSalvar={informacoes.handleSalvarHorarios}
+            warning={warning}
           />
         );
       case 'criar':
         return (
           <CriarConsulta
-            modo="paciente"
             {...novaReserva}
             formatarHorarioBrasil={formatarHorarioBrasil}
           />
