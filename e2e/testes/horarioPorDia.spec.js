@@ -107,13 +107,6 @@ test('não salva dia ligado sem horário, e desfazer volta ao que estava', async
   await expect(linhaDe(painel, 'Segunda').getByLabel('Fim')).toHaveValue('11:00');
 });
 
-test('bloquear período ainda não existe e não mexe nos horários', async ({ cenario, entrarComo }) => {
-  const painel = await entrarComo(await criarProfissional(cenario));
-  await abrirEditarHorarios(painel);
-  await painel.getByRole('button', { name: 'Bloquear período' }).click();
-  await expect(painel.getByRole('button', { name: 'Em breve' })).toBeDisabled();
-});
-
 test('horários diferentes escolhidos no cadastro continuam iguais depois de editar', async ({ page, cenario }) => {
   await page.route(/nominatim.*reverse/, (rota) => rota.fulfill({ json: { address: { state_code: 'SP', city: 'Cidade Teste' } } }));
   const sufixo = sufixoUnico();

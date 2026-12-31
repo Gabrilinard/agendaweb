@@ -147,6 +147,7 @@ const MinhasConsultas = () => {
         novoHorario={edit.novoHorario}
         setNovoHorario={edit.setNovoHorario}
         horariosDisponiveis={edit.horariosDisponiveis}
+        agendaFechada={edit.agendaFechada}
         carregandoHorarios={edit.carregandoHorarios}
         onSalvar={edit.handleSalvar}
       />

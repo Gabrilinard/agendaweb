@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNotification } from '../../../contexts/NotificationContext';
+import { periodoFechadoEm } from '../../../utils/agendaFechada';
 import { parseDia } from '../../../utils/formatters';
 import { agendarService } from '../services/api';
 import { formatarDataBrasil, formatarHorarioBrasil } from '../utils/formatters';
+
+// Passa de 1 ano, o maior período em que a agenda pode ficar fechada.
+const DIAS_DE_BUSCA = 400;
 
 export const useAgendamento = (user, profissionalInfo, reservasProfissional, nomeProfissional, sugestaoInicial) => {
   const { success, error: showError, warning } = useNotification();
@@ -13,6 +17,7 @@ export const useAgendamento = (user, profissionalInfo, reservasProfissional, nom
   const [horario, setHorario] = useState(sugestaoInicial?.horario || '');
   const [horarioFinal, setHorarioFinal] = useState('');
   const [horariosDisponiveis, setHorariosDisponiveis] = useState([]);
+  const agendaFechadaEm = (date) => Boolean(periodoFechadoEm(date, profissionalInfo?.agendaFechada));
   const [modalidadeSelecionada, setModalidadeSelecionada] = useState(sugestaoInicial?.modalidade || '');
 
   const normalizarDiaSemana = (dia) => {
@@ -81,6 +86,8 @@ export const useAgendamento = (user, profissionalInfo, reservasProfissional, nom
   };
 
   const getHorariosDoDiaFormatados = (date) => {
+    if (agendaFechadaEm(date)) return [];
+
     const diasSemana = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
     const diaSemana = diasSemana[date.getDay()];
 
@@ -139,7 +146,7 @@ export const useAgendamento = (user, profissionalInfo, reservasProfissional, nom
   };
 
   const isDateAvailable = (date) => {
-    if (!diaNaAgendaDoProfissional(date)) return false;
+    if (!diaNaAgendaDoProfissional(date) || agendaFechadaEm(date)) return false;
 
     // Se for hoje e todos os horários de hoje já passaram, o dia deixa de ser selecionável.
     const hoje = new Date();
@@ -151,7 +158,7 @@ export const useAgendamento = (user, profissionalInfo, reservasProfissional, nom
   };
 
   const encontrarProximaDataDisponivel = (apartirDe) => {
-    for (let i = 1; i <= 60; i++) {
+    for (let i = 1; i <= DIAS_DE_BUSCA; i++) {
       const candidata = new Date(apartirDe);
       candidata.setDate(candidata.getDate() + i);
       if (diaNaAgendaDoProfissional(candidata) && getHorariosDoDiaFormatados(candidata).length > 0) {

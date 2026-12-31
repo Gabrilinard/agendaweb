@@ -73,7 +73,8 @@ export const useProfissional = (nomeProfissional, profissionalIdSugerido) => {
           valorOnline: profData.valorOnline,
           valorDomiciliar: profData.valorDomiciliar,
           diasAtendimento: diasAtendimento,
-          horariosAtendimento: horariosAtendimento
+          horariosAtendimento: horariosAtendimento,
+          agendaFechada: profData.agendaFechada || []
         });
 
         // Fetch reservations
