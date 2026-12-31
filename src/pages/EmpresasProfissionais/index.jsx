@@ -9,6 +9,8 @@ import Header from '../../components/Header';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { getAvatarColor, getInitials } from '../../utils/avatar';
+import { periodoFechadoEm } from '../../utils/agendaFechada';
+import { formatarDataExibicao } from '../../utils/formatters';
 import { getRotuloProfissao } from '../../utils/titulo';
 import { getProfissionaisByCategoria, getStatusAusencia } from './api';
 
@@ -590,6 +592,7 @@ const EmpresasProfissionais = () => {
                 }
               })();
 
+              const fechadaHoje = periodoFechadoEm(new Date(), p.agendaFechada);
               const media = Number(p.mediaAvaliacao) || 0;
               const total = Number(p.totalAvaliacoes) || 0;
 
@@ -622,6 +625,7 @@ const EmpresasProfissionais = () => {
                     </ProfHeader>
 
                     <TagsRow>
+                      {fechadaHoje && <Tag $variant="orange">Agenda fechada até {formatarDataExibicao(fechadaHoje.fim)}</Tag>}
                       {modalTags.map(t => <Tag key={t.label} $variant={t.variant}>{t.label}</Tag>)}
                       {p.publicoAtendido && p.publicoAtendido.split(',').map(s => s.trim()).filter(Boolean).map(pub => (
                         <Tag key={pub} $variant="blue">{pub}</Tag>

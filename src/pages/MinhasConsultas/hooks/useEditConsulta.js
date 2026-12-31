@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { agendarService } from '../../Agendar/services/api';
 import { useNotification } from '../../../contexts/NotificationContext';
+import { periodoFechadoEm } from '../../../utils/agendaFechada';
 import { formatarDataBrasil, formatarHorarioBrasil, parseDia } from '../../../utils/formatters';
 import { editReserva } from '../api';
 
@@ -34,6 +35,7 @@ export const useEditConsulta = ({ onSaved }) => {
 
   const [horariosAtendimento, setHorariosAtendimento] = useState({});
   const [reservasProfissional, setReservasProfissional] = useState([]);
+  const [agendaFechada, setAgendaFechada] = useState([]);
   const [horariosDisponiveis, setHorariosDisponiveis] = useState([]);
   const [carregandoHorarios, setCarregandoHorarios] = useState(false);
 
@@ -43,6 +45,7 @@ export const useEditConsulta = ({ onSaved }) => {
     setNovoHorario(formatarHorarioBrasil(c.horario) || '');
     setHorariosAtendimento({});
     setReservasProfissional([]);
+    setAgendaFechada([]);
     setEditDrawerOpen(true);
 
     if (!c.profissional_id) return;
@@ -63,6 +66,7 @@ export const useEditConsulta = ({ onSaved }) => {
 
       setHorariosAtendimento(horarios);
       setReservasProfissional(reservas || []);
+      setAgendaFechada(prof?.agendaFechada || []);
     } catch {
       setHorariosAtendimento({});
       setReservasProfissional([]);
@@ -81,7 +85,8 @@ export const useEditConsulta = ({ onSaved }) => {
     const horariosDoDia = (chaveExata ? horariosAtendimento[chaveExata] : horariosAtendimento[diaSemana]) || [];
     const dataFormatada = formatarDataBrasil(novaData);
 
-    const formatados = (Array.isArray(horariosDoDia) ? horariosDoDia : [])
+    const aberta = !periodoFechadoEm(novaData, agendaFechada);
+    const formatados = (Array.isArray(horariosDoDia) && aberta ? horariosDoDia : [])
       .map((h) => formatarHorarioBrasil(h))
       .filter(Boolean);
 
@@ -104,7 +109,7 @@ export const useEditConsulta = ({ onSaved }) => {
     if (!carregandoHorarios && novoHorario && !livres.includes(novoHorario)) {
       setNovoHorario('');
     }
-  }, [novaData, horariosAtendimento, reservasProfissional, consultaEditando, carregandoHorarios]);
+  }, [novaData, horariosAtendimento, reservasProfissional, agendaFechada, consultaEditando, carregandoHorarios]);
 
   const handleSalvar = async () => {
     if (!novaData || !/^([01]?\d|2[0-3]):([0-5]\d)$/.test(novoHorario)) {
@@ -126,7 +131,7 @@ export const useEditConsulta = ({ onSaved }) => {
       success('Edição enviada! Aguardando confirmação.');
       setEditDrawerOpen(false);
       onSaved?.();
-    } catch { showError('Erro ao editar.'); }
+    } catch (erro) { showError(erro.response?.data?.error || 'Erro ao editar.'); }
   };
 
   return {
@@ -137,6 +142,7 @@ export const useEditConsulta = ({ onSaved }) => {
     novoHorario,
     setNovoHorario,
     horariosDisponiveis,
+    agendaFechada,
     carregandoHorarios,
     handleEditar,
     handleSalvar,

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNotification } from '../../../contexts/NotificationContext';
+import { periodoFechadoEm } from '../../../utils/agendaFechada';
 import { agendarService } from '../services/api';
 import { formatarDataBrasil, formatarHorarioBrasil } from '../utils/formatters';
 
@@ -31,6 +32,7 @@ export const useReservaActions = (user, fetchReservas, profissionalInfo, reserva
   const [novoHorario, setNovoHorario] = useState('');
   const [tempoFalta, setTempoFalta] = useState({});
   const [horariosDisponiveis, setHorariosDisponiveis] = useState([]);
+  const diaAberto = (data) => !periodoFechadoEm(data, profissionalInfo?.agendaFechada);
 
   useEffect(() => {
     if (!novaData || !reservaEditando || !profissionalInfo) { setHorariosDisponiveis([]); return; }
@@ -43,7 +45,7 @@ export const useReservaActions = (user, fetchReservas, profissionalInfo, reserva
     const horariosDoDia = (chaveExata ? horariosAtendimento[chaveExata] : horariosAtendimento[diaSemana]) || [];
     const dataFormatada = formatarDataBrasil(novaData);
 
-    const formatados = (Array.isArray(horariosDoDia) ? horariosDoDia : [])
+    const formatados = (Array.isArray(horariosDoDia) && diaAberto(novaData) ? horariosDoDia : [])
       .map((h) => formatarHorarioBrasil(h))
       .filter(Boolean);
 
@@ -173,7 +175,7 @@ export const useReservaActions = (user, fetchReservas, profissionalInfo, reserva
       fetchReservas();
     } catch (error) {
       console.error("Erro ao editar consulta:", error);
-      showError("Erro ao editar consulta. Tente novamente.");
+      showError(error.response?.data?.error || "Erro ao editar consulta. Tente novamente.");
     }
   };
 
@@ -211,6 +213,7 @@ export const useReservaActions = (user, fetchReservas, profissionalInfo, reserva
     tempoFalta,
     setTempoFalta,
     horariosDisponiveis,
+    diaAberto,
     handleFaltar,
     handleEditar,
     handleSalvarEdicao,

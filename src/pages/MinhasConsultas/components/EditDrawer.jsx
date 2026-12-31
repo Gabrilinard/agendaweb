@@ -1,6 +1,8 @@
 import { X } from 'lucide-react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import AvisoAgendaFechada from '../../../components/AvisoAgendaFechada';
+import { periodoFechadoEm } from '../../../utils/agendaFechada';
 import {
   CloseBtn,
   DPWrapper,
@@ -21,6 +23,7 @@ const EditDrawer = ({
   novoHorario,
   setNovoHorario,
   horariosDisponiveis = [],
+  agendaFechada = [],
   carregandoHorarios = false,
   onSalvar,
 }) => {
@@ -35,6 +38,8 @@ const EditDrawer = ({
           <CloseBtn onClick={onClose}><X size={20} /></CloseBtn>
         </DrawerHeader>
 
+        <AvisoAgendaFechada periodos={agendaFechada} />
+
         <div>
           <FieldLabel>Data</FieldLabel>
           <DPWrapper>
@@ -42,6 +47,7 @@ const EditDrawer = ({
               selected={novaData}
               onChange={d => d && setNovaData(d)}
               minDate={new Date()}
+              filterDate={(data) => !periodoFechadoEm(data, agendaFechada)}
               dateFormat="dd/MM/yyyy"
               locale="pt-BR"
               showPopperArrow={false}
