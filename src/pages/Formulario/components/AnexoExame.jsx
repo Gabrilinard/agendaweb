@@ -4,7 +4,7 @@ import useEscolherAnexo from '../../../hooks/useEscolherAnexo';
 import { ANEXO_ACEITO } from '../../../utils/anexo';
 import { AttachmentBox, AttachmentHint, Field, Label } from '../style';
 
-const AnexoExame = ({ arquivo, onEscolher }) => {
+const AnexoExame = ({ arquivo, onEscolher, rotulo = 'Anexar exame recente (opcional)', style }) => {
   const campo = useRef();
   const escolher = useEscolherAnexo(onEscolher);
 
@@ -15,8 +15,8 @@ const AnexoExame = ({ arquivo, onEscolher }) => {
   };
 
   return (
-    <Field style={{ marginTop: '14px' }}>
-      <Label>Anexar exame recente (opcional)</Label>
+    <Field style={{ marginTop: '14px', ...style }}>
+      <Label>{rotulo}</Label>
       <AttachmentBox onClick={() => campo.current?.click()} onDrop={soltar} onDragOver={(evento) => evento.preventDefault()}>
         <Paperclip size={16} style={{ marginBottom: 4 }} />
         <div style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a' }}>

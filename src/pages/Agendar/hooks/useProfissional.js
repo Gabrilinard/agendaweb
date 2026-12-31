@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { agendarService } from '../services/api';
 import { buscarDetalhesPorCoordenadas } from '../../../utils/geocoding';
+import { comHorariosOcupados } from '../../../utils/horariosOcupados';
 
 export const useProfissional = (nomeProfissional, profissionalIdSugerido) => {
   const [profissionalInfo, setProfissionalInfo] = useState(null);
@@ -79,10 +80,11 @@ export const useProfissional = (nomeProfissional, profissionalIdSugerido) => {
 
         // Fetch reservations
         try {
-          const resReservas = await agendarService.getReservasProfissional(profissionalId);
-          setReservasProfissional(resReservas.data);
+          const { data: minhasReservas } = await agendarService.getReservasProfissional(profissionalId);
+          setReservasProfissional(comHorariosOcupados(minhasReservas, profData.horariosOcupados));
         } catch (err) {
           console.error('Erro ao buscar reservas do profissional:', err);
+          setReservasProfissional(comHorariosOcupados([], profData.horariosOcupados));
         }
 
         // Handle Location

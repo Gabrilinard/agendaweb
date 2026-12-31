@@ -13,13 +13,17 @@ const comAnexo = ({ reservaIds, conteudo, ...dados }, anexo) => {
   return formData;
 };
 
-const useEnvioFormulario = ({ tipoFormulario, nomeProfissional, profissionalId, reservaIds, pendingReservas = [] }) => {
+const useEnvioFormulario = ({
+  tipoFormulario, tipoProfissional = tipoFormulario, tipoAtendimento,
+  nomeProfissional, profissionalId, reservaIds, pendingReservas = [],
+}) => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { success, error: showError } = useNotification();
   const [enviando, setEnviando] = useState(false);
   // Guarda as consultas já criadas: se só o formulário falhar, tentar de novo não marca outra vez.
   const consultas = useRef([reservaIds].flat().filter(Boolean));
+  const atendimento = tipoAtendimento ? { tipoAtendimento } : {};
 
   const marcarConsultas = async () => {
     const criadas = await Promise.all(pendingReservas.map(({ dia, horario, horarioFinal, modalidade, valor }) => createReserva({
@@ -43,10 +47,12 @@ const useEnvioFormulario = ({ tipoFormulario, nomeProfissional, profissionalId, 
       const dados = {
         reservaIds: consultas.current,
         tipoFormulario,
+        ...atendimento,
         usuarioId: user.id,
         conteudo: {
           profissional: nomeProfissional || null,
-          tipoProfissional: tipoFormulario,
+          tipoProfissional,
+          ...atendimento,
           reservaIds: consultas.current,
           paciente: { id: user.id, nome: user.nome, sobrenome: user.sobrenome, email: user.email, telefone: user.telefone },
           ...respostas,

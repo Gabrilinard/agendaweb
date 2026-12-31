@@ -1,25 +1,19 @@
-import { createFormulario, createReserva } from '../api';
 import {
   AlertTriangle,
   Brain,
   Building2,
   FileText,
   Heart,
-  Paperclip,
   Pill,
   Send,
   Stethoscope,
 } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../../contexts/AuthContext';
+import { useState } from 'react';
 import { useNotification } from '../../../contexts/NotificationContext';
-import useEscolherAnexo from '../../../hooks/useEscolherAnexo';
-import { ANEXO_ACEITO } from '../../../utils/anexo';
+import AnexoExame from '../components/AnexoExame';
+import useEnvioFormulario from '../hooks/useEnvioFormulario';
 import {
   Actions,
-  AttachmentBox,
-  AttachmentHint,
   Button,
   CheckboxGroup,
   CheckboxLabel,
@@ -61,18 +55,9 @@ const REQUIRED_FIELDS = [
   { key: 'observacoes', label: 'as observações' },
 ];
 
-const SaudeGeral = ({ nomeProfissional, profissionalId, reservaIds, pendingReservas }) => {
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const { success, error: showError } = useNotification();
-
-  const reservaIdsNormalizados = useMemo(() => {
-    if (Array.isArray(reservaIds)) return reservaIds.filter(Boolean);
-    if (typeof reservaIds === 'number') return [reservaIds];
-    return [];
-  }, [reservaIds]);
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
+const SaudeGeral = (consulta) => {
+  const { error: showError } = useNotification();
+  const { enviando, enviar } = useEnvioFormulario({ tipoFormulario: 'saude_geral', tipoProfissional: 'medico', tipoAtendimento: 'medico', ...consulta });
   const [form, setForm] = useState({
     motivoPrincipal: '',
     sintomas: '',
@@ -119,8 +104,6 @@ const SaudeGeral = ({ nomeProfissional, profissionalId, reservaIds, pendingReser
   });
 
   const [examesArquivo, setExamesArquivo] = useState(null);
-  const escolherExame = useEscolherAnexo(setExamesArquivo);
-  const fileInputRef = useRef();
 
   const updateField = (key) => (e) => setForm((prev) => ({ ...prev, [key]: e.target.value }));
 
@@ -132,22 +115,8 @@ const SaudeGeral = ({ nomeProfissional, profissionalId, reservaIds, pendingReser
     }));
   };
 
-  const handleFileClick = () => fileInputRef.current?.click();
-
-  const handleFileDrop = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    const file = e.dataTransfer.files[0];
-    if (file) escolherExame(file);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!user) {
-      showError('Você precisa estar logado.');
-      navigate('/Entrar');
-      return;
-    }
 
     for (const campo of REQUIRED_FIELDS) {
       if (!String(form[campo.key]).trim()) {
@@ -171,41 +140,8 @@ const SaudeGeral = ({ nomeProfissional, profissionalId, reservaIds, pendingReser
       return;
     }
 
-    setIsSubmitting(true);
-    try {
-      let idsParaUsar = [...reservaIdsNormalizados];
-
-      if (!idsParaUsar.length && pendingReservas?.length) {
-        const criadas = await Promise.all(
-          pendingReservas.map((r) =>
-            createReserva({
-              nome: user.nome, sobrenome: user.sobrenome,
-              email: user.email, telefone: user.telefone || '',
-              dia: r.dia, horario: r.horario, horarioFinal: r.horarioFinal,
-              qntd_pessoa: 1, usuario_id: user.id,
-              nomeProfissional: nomeProfissional || null,
-              profissional_id: profissionalId || null,
-              modalidade: r.modalidade, valor: r.valor,
-            })
-          )
-        );
-        idsParaUsar = criadas.map((r) => r.data?.id).filter(Boolean);
-      }
-
-      if (!idsParaUsar.length) {
-        showError('Não foi possível identificar a reserva vinculada a este formulário.');
-        return;
-      }
-
-      const payload = {
-        profissional: nomeProfissional || null,
-        tipoProfissional: 'medico',
-        tipoAtendimento: 'medico',
-        reservaIds: idsParaUsar,
-        paciente: {
-          id: user.id, nome: user.nome, sobrenome: user.sobrenome,
-          email: user.email, telefone: user.telefone,
-        },
+    enviar({
+      respostas: {
         geral: {
           motivoPrincipal: form.motivoPrincipal,
           sintomas: form.sintomas,
@@ -247,36 +183,10 @@ const SaudeGeral = ({ nomeProfissional, profissionalId, reservaIds, pendingReser
           doencasCronicas: form.medicoDoencasCronicas,
           vacinacaoEmDia: form.medicoVacinacaoEmDia,
         },
-        createdAt: new Date().toISOString(),
-      };
-
-      if (examesArquivo) {
-        const formData = new FormData();
-        formData.append('reservaIds', JSON.stringify(idsParaUsar));
-        formData.append('tipoFormulario', 'saude_geral');
-        formData.append('tipoAtendimento', 'medico');
-        formData.append('usuarioId', user.id);
-        formData.append('conteudo', JSON.stringify(payload));
-        formData.append('exame_anexo', examesArquivo);
-        await createFormulario(formData);
-      } else {
-        await createFormulario({
-          reservaIds: idsParaUsar,
-          tipoFormulario: 'saude_geral',
-          tipoAtendimento: 'medico',
-          usuarioId: user.id,
-          conteudo: payload,
-        });
-      }
-
-      success('Formulário enviado com sucesso!');
-      navigate('/minhas-consultas');
-    } catch (err) {
-      console.error(err);
-      showError(err.response?.data?.error || 'Erro ao enviar o formulário. Tente novamente.');
-    } finally {
-      setIsSubmitting(false);
-    }
+      },
+      anexo: examesArquivo,
+      mensagem: 'Formulário enviado com sucesso!',
+    });
   };
 
   return (
@@ -558,32 +468,12 @@ const SaudeGeral = ({ nomeProfissional, profissionalId, reservaIds, pendingReser
           <Label>Informações adicionais</Label>
           <TextArea value={form.observacoes} onChange={updateField('observacoes')} required />
         </Field>
-        <Field style={{ marginTop: 12 }}>
-          <Label>Anexar exame recente (opcional)</Label>
-          <AttachmentBox
-            onClick={handleFileClick}
-            onDrop={handleFileDrop}
-            onDragOver={(e) => e.preventDefault()}
-          >
-            <Paperclip size={16} style={{ marginBottom: 4 }} />
-            <div style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a' }}>
-              {examesArquivo ? examesArquivo.name : 'Clique para anexar ou arraste um arquivo'}
-            </div>
-            <AttachmentHint>PNG, JPG ou PDF até 10 MB (opcional)</AttachmentHint>
-          </AttachmentBox>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept={ANEXO_ACEITO}
-            onChange={(e) => escolherExame(e.target.files[0])}
-            style={{ display: 'none' }}
-          />
-        </Field>
+        <AnexoExame arquivo={examesArquivo} onEscolher={setExamesArquivo} />
       </SectionBlock>
 
       <Actions>
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? (
+        <Button type="submit" disabled={enviando}>
+          {enviando ? (
             'Enviando...'
           ) : (
             <>
