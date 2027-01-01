@@ -1,6 +1,6 @@
 import { SINTOMAS_ALERTA } from '../../../utils/sintomasAlerta';
 
-const ROTULO = { margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#888', textTransform: 'uppercase', letterSpacing: '0.6px' };
+const ROTULO = { margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#666', textTransform: 'uppercase', letterSpacing: '0.6px' };
 
 const RespostasTriagem = ({ alertas }) => (
   <div>

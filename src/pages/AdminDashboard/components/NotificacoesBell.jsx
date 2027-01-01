@@ -33,7 +33,8 @@ const NotificacoesBell = ({ notificacoes = [], count = 0, onAbrir }) => {
     <div ref={ref} style={{ position: 'relative' }}>
       <button
         onClick={handleAbrir}
-        aria-label="Notificações"
+        aria-label={count > 0 ? `Notificações, ${count} nova(s)` : 'Notificações'}
+        aria-expanded={aberto}
         style={{
           position: 'relative', width: '38px', height: '38px', borderRadius: '8px',
           border: '1px solid #E0DFD9', background: 'white', cursor: 'pointer',
@@ -64,7 +65,7 @@ const NotificacoesBell = ({ notificacoes = [], count = 0, onAbrir }) => {
           </div>
           <div style={{ maxHeight: '360px', overflowY: 'auto' }}>
             {notificacoes.length === 0 ? (
-              <p style={{ margin: 0, padding: '24px 16px', textAlign: 'center', fontSize: '13px', color: '#aaa' }}>
+              <p style={{ margin: 0, padding: '24px 16px', textAlign: 'center', fontSize: '13px', color: '#666' }}>
                 Nenhuma notificação por aqui ainda.
               </p>
             ) : notificacoes.map(n => (
@@ -76,7 +77,7 @@ const NotificacoesBell = ({ notificacoes = [], count = 0, onAbrir }) => {
                 }}
               >
                 <p style={{ margin: 0, fontSize: '13px', color: '#1a1a1a', lineHeight: '1.5' }}>{n.mensagem}</p>
-                <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#999' }}>{formatarQuando(n.created_at)}</p>
+                <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#666' }}>{formatarQuando(n.created_at)}</p>
               </div>
             ))}
           </div>

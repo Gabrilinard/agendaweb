@@ -15,7 +15,7 @@ import { getRotuloProfissao } from '../../utils/titulo';
 import { getProfissionaisByCategoria, getStatusAusencia } from './api';
 
 const DARK_GREEN = '#1C5C40';
-const MID_GREEN = '#2D8A62';
+const MID_GREEN = '#1F6F4D';
 const BG = '#F7F3EE';
 const BORDER = '#E5E0DA';
 const TEXT = '#111';
@@ -38,7 +38,7 @@ const PageWrapper = styled.div`
   font-family: 'Figtree', sans-serif;
 `;
 
-const Content = styled.div`
+const Content = styled.main`
   flex: 1;
   max-width: 1200px;
   margin: 0 auto;
@@ -136,7 +136,7 @@ const SearchWrap = styled.div`
 const SearchIcon = styled.div`
   position: absolute;
   left: 14px;
-  color: #aaa;
+  color: #666;
   display: flex;
   align-items: center;
 `;
@@ -152,7 +152,7 @@ const SearchInput = styled.input`
   outline: none;
   box-sizing: border-box;
   &:focus { border-color: ${MID_GREEN}; }
-  &::placeholder { color: #bbb; }
+  &::placeholder { color: #666; }
 `;
 
 const SelectWrap = styled.div`
@@ -503,6 +503,7 @@ const EmpresasProfissionais = () => {
             <SpecTab
               key={c.key}
               $active={categoriaAtiva === c.key}
+              aria-pressed={categoriaAtiva === c.key}
               onClick={() => { setCategoriaAtiva(c.key); setBusca(''); setFiltroModalidade(''); setFiltroPublico(''); setFiltroAvaliacao(0); }}
             >
               {c.icon}
@@ -515,7 +516,7 @@ const EmpresasProfissionais = () => {
         <FiltersRow>
           <SearchWrap>
             <SearchIcon><Search size={16} /></SearchIcon>
-            <SearchInput
+            <SearchInput aria-label="Buscar por nome ou subespecialidade"
               placeholder="Buscar por nome ou subespecialidade..."
               value={busca}
               onChange={e => setBusca(e.target.value)}
@@ -523,7 +524,7 @@ const EmpresasProfissionais = () => {
           </SearchWrap>
 
           <SelectWrap>
-            <StyledSelect value={filtroModalidade} onChange={e => setFiltroModalidade(e.target.value)}>
+            <StyledSelect aria-label="Modalidade" value={filtroModalidade} onChange={e => setFiltroModalidade(e.target.value)}>
               <option value="">Todas as modalidades</option>
               <option value="online">Online</option>
               <option value="presencial">Presencial</option>
@@ -533,7 +534,7 @@ const EmpresasProfissionais = () => {
           </SelectWrap>
 
           <SelectWrap>
-            <StyledSelect value={filtroAvaliacao} onChange={e => setFiltroAvaliacao(Number(e.target.value))}>
+            <StyledSelect aria-label="Avaliação" value={filtroAvaliacao} onChange={e => setFiltroAvaliacao(Number(e.target.value))}>
               <option value={0}>Qualquer avaliação</option>
               <option value={4}>★★★★ 4+ estrelas</option>
               <option value={3}>★★★ 3+ estrelas</option>
@@ -543,7 +544,7 @@ const EmpresasProfissionais = () => {
           </SelectWrap>
 
           <SelectWrap>
-            <StyledSelect value={filtroPublico} onChange={e => setFiltroPublico(e.target.value)}>
+            <StyledSelect aria-label="Público atendido" value={filtroPublico} onChange={e => setFiltroPublico(e.target.value)}>
               <option value="">Tipo de público</option>
               {PUBLICO_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
             </StyledSelect>
@@ -612,7 +613,7 @@ const EmpresasProfissionais = () => {
                             {[1,2,3,4,5].map(n => (
                               <span key={n} style={{ color: n <= Math.round(media) ? '#F59E0B' : '#D1D5DB', fontSize: '12px', lineHeight: 1 }}>★</span>
                             ))}
-                            <span style={{ fontSize: '11px', color: '#888', marginLeft: '2px' }}>{media.toFixed(1)} ({total})</span>
+                            <span style={{ fontSize: '11px', color: '#666', marginLeft: '2px' }}>{media.toFixed(1)} ({total})</span>
                           </div>
                         )}
                         {hasLocation && (

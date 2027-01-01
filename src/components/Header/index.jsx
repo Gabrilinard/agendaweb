@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import pngLogoAgende from '../../assets/pnglogoagende.png';
 import { useAuth } from '../../contexts/AuthContext';
+import OuvirPagina from '../Acessibilidade/OuvirPagina';
 import NotificacoesBell from './NotificacoesBell';
 import {
     Avatar,
@@ -54,9 +55,9 @@ const Header = () => {
     return (
         <HeaderWrapper>
             <HeaderContent>
-                <BrandArea onClick={() => go('/')}>
+                <BrandArea type="button" title="Agende Aqui, ir para o início" onClick={() => go('/')}>
                     <LogoCircle>
-                        <LogoImg src={pngLogoAgende} alt="Logo" />
+                        <LogoImg src={pngLogoAgende} alt="" />
                     </LogoCircle>
                     <BrandText>
                         <BrandName>Agende Aqui</BrandName>
@@ -64,11 +65,12 @@ const Header = () => {
                     </BrandText>
                 </BrandArea>
 
-                <NavArea>
+                <NavArea aria-label="Principal">
                     {NAV_LINKS.map(link => (
                         <NavLink
                             key={link.path}
                             $active={location.pathname === link.path}
+                            aria-current={location.pathname === link.path ? 'page' : undefined}
                             onClick={() => go(link.path)}
                         >
                             {link.label}
@@ -77,10 +79,11 @@ const Header = () => {
                 </NavArea>
 
                 <RightArea>
+                    <OuvirPagina />
                     {user ? (
                         <>
-                            <UserChip onClick={() => go('/Conta')}>
-                                <Avatar>{initials || 'U'}</Avatar>
+                            <UserChip type="button" title="Minha conta" onClick={() => go('/Conta')}>
+                                <Avatar aria-hidden>{initials || 'U'}</Avatar>
                                 <UserDetails>
                                     <UserNameText>{user.nome} {user.sobrenome}</UserNameText>
                                     <UserRoleText>{tipoLabel}</UserRoleText>
@@ -93,13 +96,14 @@ const Header = () => {
                     )}
                 </RightArea>
 
-                <MobileMenuBtn onClick={() => setMobileOpen(o => !o)}>
+                <MobileMenuBtn type="button" aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen(o => !o)}>
                     {mobileOpen ? <X size={22} /> : <Menu size={22} />}
                 </MobileMenuBtn>
             </HeaderContent>
 
             {mobileOpen && (
                 <MobileNav>
+                    <OuvirPagina style={{ alignSelf: 'flex-start', margin: '4px 12px' }} />
                     {NAV_LINKS.map(link => (
                         <MobileNavLink key={link.path} onClick={() => go(link.path)}>
                             {link.label}

@@ -13,3 +13,17 @@ body {
   padding: 0;
 }
 
+
+/* Anel de duas cores para aparecer em fundo claro e escuro. O !important vence os "outline: none" das telas. */
+:focus-visible {
+  outline: 3px solid #1D4ED8 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white !important;
+}
+
+[tabindex="-1"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.leaflet-control-attribution a { text-decoration: underline !important; }

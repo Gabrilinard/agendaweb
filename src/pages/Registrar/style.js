@@ -7,7 +7,7 @@ export const Container = styled.div`
   background-color: rgb(227, 228, 222);
 `;
 
-export const Content = styled.div`
+export const Content = styled.main`
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -85,7 +85,12 @@ export const RadioInput = styled.input`
   cursor: pointer;
 `;
 
-export const EyeIcon = styled.div`
+export const EyeIcon = styled.button`
+  border: none;
+  background: none;
+  padding: 4px;
+  display: flex;
+  color: #333;
   position: absolute;
   right: 10px;
   top: 50%;
@@ -94,7 +99,7 @@ export const EyeIcon = styled.div`
 `;
 
 export const FieldError = styled.p`
-  color: #dc3545;
+  color: #B91C1C;
   font-size: 12px;
   margin: 4px 0 0;
   text-align: left;
@@ -105,14 +110,14 @@ export const PasswordHint = styled.p`
   margin: 4px 0 0;
   text-align: left;
   color: ${({ $forca }) =>
-    $forca === 'forte' ? '#28a745' :
-    $forca === 'media' ? '#e67e22' :
-    '#dc3545'};
+    $forca === 'forte' ? '#1E7E34' :
+    $forca === 'media' ? '#A84300' :
+    '#B91C1C'};
 `;
 
 export const Button = styled.button`
   padding: 12px;
-  background-color: #28a745;
+  background-color: #1E7E34;
   color: white;
   border: none;
   border-radius: 4px;
@@ -122,7 +127,7 @@ export const Button = styled.button`
 
 export const LoginButton = styled.button`
   padding: 12px;
-  background-color: rgb(143, 142, 142);
+  background-color: #5F6368;
   color: white;
   border: none;
   border-radius: 4px;

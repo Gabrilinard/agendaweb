@@ -1,4 +1,5 @@
 import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import AcessoDaRota from "./components/Acessibilidade/AcessoDaRota";
 import { useAuth } from "./contexts/AuthContext";
 import AdminDashboard from "./pages/AdminDashboard";
 import Agendar from "./pages/Agendar";
@@ -20,6 +21,7 @@ const ProtectedRoute = ({ element }) => {
   const AppRoutes = () => {
     return (
       <Router>
+        <AcessoDaRota />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/entrar" element={<Entrar />} />

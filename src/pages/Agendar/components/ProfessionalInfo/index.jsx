@@ -58,7 +58,7 @@ const sectionLabel = {
   fontWeight: '700',
   letterSpacing: '0.8px',
   textTransform: 'uppercase',
-  color: '#888',
+  color: '#666',
   marginBottom: '10px',
   fontFamily: 'Figtree, sans-serif',
 };
@@ -171,7 +171,7 @@ const ProfessionalInfo = ({ profissionalInfo, location, endereco }) => {
           <p style={{ color: '#555', fontSize: '12px', margin: '6px 0 0', display: 'flex', alignItems: 'center', gap: '5px' }}>
             <StarRating media={avalMedia.media} />
             <span style={{ fontWeight: '600' }}>{avalMedia.media > 0 ? avalMedia.media.toFixed(1) : '—'}</span>
-            <span style={{ color: '#888' }}>· {avalMedia.total} avalia{avalMedia.total !== 1 ? 'ções' : 'ção'}</span>
+            <span style={{ color: '#666' }}>· {avalMedia.total} avalia{avalMedia.total !== 1 ? 'ções' : 'ção'}</span>
           </p>
         </div>
       </div>

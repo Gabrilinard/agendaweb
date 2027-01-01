@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const DARK_GREEN = '#1C5C40';
-export const MID_GREEN = '#2D8A62';
+export const MID_GREEN = '#1F6F4D';
 export const BG = '#F7F3EE';
 export const BORDER = '#E5E0DA';
 export const TEXT = '#111';
@@ -17,7 +17,7 @@ export const PageWrapper = styled.div`
   font-family: 'Figtree', sans-serif;
 `;
 
-export const Content = styled.div`
+export const Content = styled.main`
   flex: 1;
   max-width: 920px;
   margin: 0 auto;
@@ -433,7 +433,8 @@ export const Drawer = styled.div`
   flex-direction: column;
   gap: 16px;
   transform: ${({ $open }) => $open ? 'translateX(0)' : 'translateX(100%)'};
-  transition: transform 0.25s ease;
+  visibility: ${({ $open }) => $open ? 'visible' : 'hidden'};
+  transition: transform 0.25s ease, visibility 0.25s;
 
   @media (max-width: 480px) { width: 100%; }
 `;

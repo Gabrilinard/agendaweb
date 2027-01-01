@@ -52,14 +52,14 @@ const CriarConsulta = ({
       <div style={{ width: '100%', maxWidth: '520px' }}>
         <div style={{ marginBottom: '24px' }}>
           <h1 style={{ fontSize: '26px', fontWeight: '800', color: '#1a1a1a', margin: 0 }}>Criar consulta para paciente</h1>
-          <p style={{ color: '#888', fontSize: '14px', margin: '6px 0 0' }}>Agende uma consulta diretamente para um paciente pelo CPF.</p>
+          <p style={{ color: '#666', fontSize: '14px', margin: '6px 0 0' }}>Agende uma consulta diretamente para um paciente pelo CPF.</p>
         </div>
 
         <div style={CARD}>
           <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
             <div>
-              <label style={labelS}>CPF do paciente</label>
-              <input
+              <label htmlFor="cpf-do-paciente" style={labelS}>CPF do paciente</label>
+              <input id="cpf-do-paciente"
                 type="text" value={cpfUsuario}
                 onChange={e => setCpfUsuario(formatCPF(e.target.value))}
                 placeholder="000.000.000-00" maxLength={14}
@@ -75,7 +75,7 @@ const CriarConsulta = ({
                 </div>
                 <div>
                   <p style={{ margin: 0, fontWeight: '700', fontSize: '15px', color: '#1B4D3E' }}>{nomeReserva} {sobrenomeReserva}</p>
-                  <p style={{ margin: '2px 0 0', fontSize: '13px', color: '#1B4D3E', opacity: 0.8 }}>{emailReserva}{telefoneReserva ? ` · ${telefoneReserva}` : ''}</p>
+                  <p style={{ margin: '2px 0 0', fontSize: '13px', color: '#1B4D3E' }}>{emailReserva}{telefoneReserva ? ` · ${telefoneReserva}` : ''}</p>
                 </div>
               </div>
             ) : cpfUsuario.replace(/\D/g, '').length === 11 ? (
@@ -92,8 +92,8 @@ const CriarConsulta = ({
             </div>
 
             <div>
-              <label style={labelS}>Horário</label>
-              <input
+              <label htmlFor="horario" style={labelS}>Horário</label>
+              <input id="horario"
                 type="text" placeholder="HH:MM"
                 value={horarioReserva ? (formatarHorarioBrasil(horarioReserva) || horarioReserva) : ''}
                 onChange={handleHorarioChange} maxLength={5}
@@ -109,7 +109,7 @@ const CriarConsulta = ({
             <button
               onClick={handleCreateReserva}
               disabled={!userId}
-              style={{ padding: '10px 28px', background: userId ? '#1B4D3E' : '#ccc', color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: '700', cursor: userId ? 'pointer' : 'not-allowed', fontFamily: 'Figtree, sans-serif' }}
+              style={{ padding: '10px 28px', background: userId ? '#1B4D3E' : '#767676', color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: '700', cursor: userId ? 'pointer' : 'not-allowed', fontFamily: 'Figtree, sans-serif' }}
             >
               ✓ Criar consulta
             </button>

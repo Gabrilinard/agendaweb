@@ -22,7 +22,7 @@ const Footer = () => {
     <FooterContainer>
       <FooterContent>
         <LeftSection>
-          <LogoImage src={pngLogoAgende} alt="Logo Agende Aqui" />
+          <LogoImage src={pngLogoAgende} alt="" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1 }}>
             <BrandName>Agende Aqui</BrandName>
             <Description>
@@ -34,7 +34,7 @@ const Footer = () => {
         </LeftSection>
         <WhatsAppCircle>
           <ContactLabel>Contato:</ContactLabel>
-          <WhatsAppLink href={whatsappLink} target="_blank" rel="noopener noreferrer">
+          <WhatsAppLink href={whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="Falar com o Agende Aqui no WhatsApp">
             <WhatsAppIcon>
               <FaWhatsapp />
             </WhatsAppIcon>

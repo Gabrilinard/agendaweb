@@ -44,7 +44,7 @@ test('profissional lê o formulário, abre o exame e confirma a consulta', async
   const exame = await painel.request.get(await painel.getByRole('link', { name: 'Ver / baixar arquivo' }).getAttribute('href'));
   expect(exame.status()).toBe(200);
   expect(await exame.body()).toEqual(examePdf.buffer);
-  await painel.getByRole('button', { name: '✕' }).click();
+  await painel.getByRole('button', { name: 'Fechar formulário' }).click();
 
   await painel.getByRole('button', { name: 'Confirmar', exact: true }).click();
   await expect(painel.getByRole('button', { name: 'Tirar confirmação' })).toBeVisible();

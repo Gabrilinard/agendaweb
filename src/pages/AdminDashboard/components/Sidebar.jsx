@@ -1,5 +1,6 @@
 import { Calendar, CalendarDays, CalendarPlus, ClipboardList, Clock, Home, LogOut, MapPin, Unlock, User, UserCircle, X, Zap } from 'lucide-react';
 import styled from 'styled-components';
+import OuvirPagina from '../../../components/Acessibilidade/OuvirPagina';
 import { getEspecialidadeExibicao, getNomeComTitulo } from '../../../utils/titulo';
 
 const SidebarAside = styled.aside`
@@ -17,7 +18,8 @@ const SidebarAside = styled.aside`
 
   @media (max-width: 768px) {
     transform: ${({ $open }) => $open ? 'translateX(0)' : 'translateX(-100%)'};
-    transition: transform 0.28s ease;
+    visibility: ${({ $open }) => $open ? 'visible' : 'hidden'};
+    transition: transform 0.28s ease, visibility 0.28s;
   }
 `;
 
@@ -55,7 +57,7 @@ const Sidebar = ({ user, av, initials, activeScreen, irPara, navigate, logout, s
     { key: 'horarios',     icon: <CalendarDays size={16} />,  label: 'Editar Horários' },
     { key: 'criar',        icon: <CalendarPlus size={16} />,  label: 'Criar Consulta' },
     { key: 'solicitacoes', icon: <ClipboardList size={16} />, label: 'Solicitações', badge: pendentes || null, badgeColor: '#1B4D3E' },
-    { key: 'urgencias',    icon: <Zap size={16} />,           label: 'Urgências',    badge: urgentes || null,   badgeColor: '#E8611A', title: 'Pacientes com caso mais grave que preferem ser atendidos por você em vez de ir a uma emergência hospitalar' },
+    { key: 'urgencias',    icon: <Zap size={16} />,           label: 'Urgências',    badge: urgentes || null,   badgeColor: '#C2410C', title: 'Pacientes com caso mais grave que preferem ser atendidos por você em vez de ir a uma emergência hospitalar' },
     { key: 'vagas',        icon: <Unlock size={16} />,        label: 'Vagas',        badge: vagasCount || null, badgeColor: '#7C3AED', title: 'Horários liberados por pacientes, prontos para serem notificados a outros' },
     { key: 'historico',    icon: <Clock size={16} />,         label: 'Histórico' },
     { key: 'mapa',         icon: <MapPin size={16} />,        label: 'Editar Mapa' },
@@ -70,7 +72,7 @@ const Sidebar = ({ user, av, initials, activeScreen, irPara, navigate, logout, s
           <div style={{ width: '36px', height: '36px', background: '#1B4D3E', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: '700', fontSize: '13px', flexShrink: 0 }}>Aa</div>
           <div>
             <p style={{ fontWeight: '700', fontSize: '13px', color: '#1a1a1a', margin: 0 }}>Agende Aqui</p>
-            <p style={{ fontSize: '10px', color: '#888', margin: 0, letterSpacing: '0.5px', textTransform: 'uppercase' }}>Saúde sob demanda</p>
+            <p style={{ fontSize: '10px', color: '#666', margin: 0, letterSpacing: '0.5px', textTransform: 'uppercase' }}>Saúde sob demanda</p>
           </div>
         </div>
       </div>
@@ -82,7 +84,7 @@ const Sidebar = ({ user, av, initials, activeScreen, irPara, navigate, logout, s
             <p style={{ fontWeight: '600', fontSize: '13px', color: '#1a1a1a', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {user?.nome ? getNomeComTitulo(user.genero, `${user.nome} ${user.sobrenome || ''}`) : 'Profissional'}
             </p>
-            <p style={{ fontSize: '11px', color: '#888', margin: 0 }}>
+            <p style={{ fontSize: '11px', color: '#666', margin: 0 }}>
               {getEspecialidadeExibicao(user) || 'Especialidade'}
             </p>
           </div>
@@ -101,9 +103,9 @@ const Sidebar = ({ user, av, initials, activeScreen, irPara, navigate, logout, s
         </button>
       </div>
 
-      <nav style={{ flex: 1, padding: '8px 0', overflowY: 'auto' }}>
+      <nav aria-label="Painel" style={{ flex: 1, padding: '8px 0', overflowY: 'auto' }}>
         {navItems.map(item => (
-          <button key={item.key} onClick={() => irPara(item.key)} style={navBtn(activeScreen, item.key)} title={item.title}>
+          <button key={item.key} aria-current={activeScreen === item.key ? 'page' : undefined} onClick={() => irPara(item.key)} style={navBtn(activeScreen, item.key)} title={item.title}>
             <span style={{ width: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{item.icon}</span>
             <span style={{ flex: 1 }}>{item.label}</span>
             {item.badge ? (
@@ -114,11 +116,12 @@ const Sidebar = ({ user, av, initials, activeScreen, irPara, navigate, logout, s
       </nav>
 
       <div style={{ padding: '12px 8px', borderTop: '1px solid #F0EFE9', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+        <OuvirPagina style={{ margin: '0 8px 6px' }} />
         <button onClick={() => { setViewMode?.('paciente'); navigate('/'); }} style={{ ...navBtn(activeScreen, '_'), color: '#555' }}>
           <span style={{ width: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><UserCircle size={16} /></span>
           <span>Modo paciente</span>
         </button>
-        <button onClick={() => { logout(); navigate('/Entrar'); }} style={{ ...navBtn(activeScreen, '_'), color: '#EF4444' }}>
+        <button onClick={() => { logout(); navigate('/Entrar'); }} style={{ ...navBtn(activeScreen, '_'), color: '#B91C1C' }}>
           <span style={{ width: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><LogOut size={16} /></span>
           <span>Sair</span>
         </button>

@@ -113,11 +113,11 @@ const HorariosSetup = ({
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
             <div>
               <p style={{ margin: '0 0 5px', fontSize: '12px', fontWeight: '700', color: '#555' }}>ENTRADA</p>
-              <input type="time" value={entrada} onChange={e => handleEntrada(e.target.value)} style={timeInput} />
+              <input aria-label="Entrada" type="time" value={entrada} onChange={e => handleEntrada(e.target.value)} style={timeInput} />
             </div>
             <div>
               <p style={{ margin: '0 0 5px', fontSize: '12px', fontWeight: '700', color: '#555' }}>SAÍDA</p>
-              <input type="time" value={saida} onChange={e => handleSaida(e.target.value)} style={timeInput} />
+              <input aria-label="Saída" type="time" value={saida} onChange={e => handleSaida(e.target.value)} style={timeInput} />
             </div>
             <div>
               <p style={{ margin: '0 0 5px', fontSize: '12px', fontWeight: '700', color: '#555' }}>DURAÇÃO DA CONSULTA</p>
@@ -135,6 +135,7 @@ const HorariosSetup = ({
                     <input
                       type="text"
                       inputMode="numeric"
+                      aria-label="Duração da consulta em minutos"
                       autoFocus
                       value={duracao}
                       onChange={e => {
@@ -167,9 +168,9 @@ const HorariosSetup = ({
             </label>
             {pausaAtiva && (
               <div style={{ display: 'flex', gap: '12px', alignItems: 'center', paddingLeft: '23px' }}>
-                <input type="time" value={pausaInicio} onChange={e => handlePausaIni(e.target.value)} style={timeInput} />
-                <span style={{ fontSize: '13px', color: '#888' }}>até</span>
-                <input type="time" value={pausaFim} onChange={e => handlePausaFim(e.target.value)} style={timeInput} />
+                <input aria-label="Início da pausa" type="time" value={pausaInicio} onChange={e => handlePausaIni(e.target.value)} style={timeInput} />
+                <span style={{ fontSize: '13px', color: '#666' }}>até</span>
+                <input aria-label="Fim da pausa" type="time" value={pausaFim} onChange={e => handlePausaFim(e.target.value)} style={timeInput} />
               </div>
             )}
           </div>
@@ -183,8 +184,8 @@ const HorariosSetup = ({
                 {slotsEditaveis.map(s => (
                   <span key={s} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'white', border: '1px solid #ddd', borderRadius: '6px', padding: '3px 4px 3px 8px', fontSize: '12px', color: '#333' }}>
                     {s}
-                    <button type="button" onClick={() => removerSlot(s)}
-                      style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#999', fontSize: '14px', lineHeight: 1, padding: '0 2px' }}>×</button>
+                    <button type="button" aria-label={`Remover ${s}`} onClick={() => removerSlot(s)}
+                      style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#666', fontSize: '14px', lineHeight: 1, padding: '0 2px' }}>×</button>
                   </span>
                 ))}
               </div>
@@ -209,7 +210,7 @@ const HorariosSetup = ({
 
       {modo === 'manual' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <Select onChange={handleDiaChange} value="">
+          <Select aria-label="Adicionar dia" onChange={handleDiaChange} value="">
             <option value="" disabled>Adicionar dia...</option>
             <option value="Todos os dias">Todos os dias</option>
             {diasSemana.map(dia => (
@@ -222,8 +223,8 @@ const HorariosSetup = ({
               {diasAtendimento.map(dia => (
                 <span key={dia} style={{ background: '#e0e0e0', padding: '5px 10px', borderRadius: '15px', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '14px' }}>
                   {dia}
-                  <button type="button" onClick={() => handleDiaChange({ target: { value: dia } })}
-                    style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontWeight: 'bold', color: '#ff4444', padding: 0 }}>×</button>
+                  <button type="button" aria-label={`Remover ${dia}`} onClick={() => handleDiaChange({ target: { value: dia } })}
+                    style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontWeight: 'bold', color: '#B91C1C', padding: 0 }}>×</button>
                 </span>
               ))}
             </div>
@@ -238,18 +239,18 @@ const HorariosSetup = ({
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                     {horariosAtendimento[dia]?.map((horario, index) => (
                       <div key={index} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <Input type="text" value={horario} placeholder="HH:MM" inputMode="numeric" maxLength={5}
+                        <Input aria-label={`Horário ${index + 1} de ${dia}`} type="text" value={horario} placeholder="HH:MM" inputMode="numeric" maxLength={5}
                           onChange={e => handleHorarioChange(dia, index, formatarHorarioInput(e.target.value))}
                           onBlur={e => { handleHorarioChange(dia, index, normalizarHorario24h(e.target.value)); ordenarHorariosDia(dia); }}
                           style={{ width: '90px' }} />
                         {horariosAtendimento[dia].length > 1 && (
-                          <button type="button" onClick={() => handleRemoveHorario(dia, index)}
-                            style={{ background: '#ff4444', color: 'white', border: 'none', borderRadius: '50%', width: '20px', height: '20px', cursor: 'pointer', fontSize: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
+                          <button type="button" aria-label={`Remover horário ${index + 1} de ${dia}`} onClick={() => handleRemoveHorario(dia, index)}
+                            style={{ background: '#C81E1E', color: 'white', border: 'none', borderRadius: '50%', width: '20px', height: '20px', cursor: 'pointer', fontSize: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
                         )}
                       </div>
                     ))}
                     <button type="button" onClick={() => handleAddHorario(dia)}
-                      style={{ background: '#28a745', color: 'white', border: 'none', borderRadius: '4px', padding: '5px 10px', cursor: 'pointer', fontSize: '13px' }}>
+                      style={{ background: '#1E7E34', color: 'white', border: 'none', borderRadius: '4px', padding: '5px 10px', cursor: 'pointer', fontSize: '13px' }}>
                       + Horário
                     </button>
                   </div>

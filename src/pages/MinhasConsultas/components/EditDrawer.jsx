@@ -2,6 +2,7 @@ import { X } from 'lucide-react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import AvisoAgendaFechada from '../../../components/AvisoAgendaFechada';
+import useDialogo from '../../../hooks/useDialogo';
 import { periodoFechadoEm } from '../../../utils/agendaFechada';
 import {
   CloseBtn,
@@ -29,21 +30,24 @@ const EditDrawer = ({
 }) => {
   const semHorarios = !carregandoHorarios && horariosDisponiveis.length === 0;
 
+  const dialogo = useDialogo(open, onClose);
+
   return (
     <>
       <Overlay $open={open} onClick={onClose} />
-      <Drawer $open={open}>
+      <Drawer $open={open} {...dialogo} aria-label="Editar consulta">
         <DrawerHeader>
           <DrawerTitle>Editar consulta</DrawerTitle>
-          <CloseBtn onClick={onClose}><X size={20} /></CloseBtn>
+          <CloseBtn onClick={onClose} aria-label="Fechar"><X size={20} /></CloseBtn>
         </DrawerHeader>
 
         <AvisoAgendaFechada periodos={agendaFechada} />
 
         <div>
-          <FieldLabel>Data</FieldLabel>
+          <FieldLabel htmlFor="nova-data">Data</FieldLabel>
           <DPWrapper>
             <DatePicker
+              id="nova-data"
               selected={novaData}
               onChange={d => d && setNovaData(d)}
               minDate={new Date()}
@@ -56,8 +60,8 @@ const EditDrawer = ({
         </div>
 
         <div>
-          <FieldLabel>Horário</FieldLabel>
-          <FieldSelect
+          <FieldLabel htmlFor="horario">Horário</FieldLabel>
+          <FieldSelect id="horario"
             value={novoHorario}
             onChange={(e) => setNovoHorario(e.target.value)}
             disabled={carregandoHorarios || semHorarios}

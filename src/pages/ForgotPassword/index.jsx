@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import client from '../../api/client';
 import { useNotification } from '../../contexts/NotificationContext';
 
-const PageWrapper = styled.div`
+const PageWrapper = styled.main`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -39,7 +39,7 @@ const Input = styled.input`
 
 const Button = styled.button`
   padding: 12px;
-  background-color: #28a745;
+  background-color: #1E7E34;
   color: white;
   border: none;
   border-radius: 4px;
@@ -99,7 +99,7 @@ const ForgotPassword = () => {
         ) : (
           <form onSubmit={handleForgotPassword} style={{ width: '100%' }}>
             <Info>Digite seu e-mail cadastrado e enviaremos um link de redefinição.</Info>
-            <Input
+            <Input aria-label="Digite seu e-mail"
               type="email"
               placeholder="Digite seu e-mail"
               value={email}

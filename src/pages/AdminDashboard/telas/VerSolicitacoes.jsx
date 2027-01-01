@@ -128,6 +128,7 @@ const parseDia = (dia) => {
 
 const Chip = ({ active, onClick, children }) => (
   <button
+    aria-pressed={active}
     onClick={onClick}
     style={{
       padding: '5px 12px',
@@ -255,7 +256,7 @@ const VerSolicitacoes = ({
         {/* Header */}
         <div style={{ marginBottom: '20px' }}>
           <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#1a1a1a', margin: 0 }}>Solicitações</h1>
-          <p style={{ color: '#888', fontSize: '13px', margin: '4px 0 0' }}>
+          <p style={{ color: '#666', fontSize: '13px', margin: '4px 0 0' }}>
             {listaFiltrada.length} {listaFiltrada.length !== 1 ? 'solicitações encontradas' : 'solicitação encontrada'}
           </p>
         </div>
@@ -263,8 +264,8 @@ const VerSolicitacoes = ({
         {/* Search + sort */}
         <div style={{ display: 'flex', gap: '10px', marginBottom: '12px', flexWrap: 'wrap' }}>
           <div style={{ position: 'relative', flex: 1, minWidth: '200px' }}>
-            <Search size={14} color="#aaa" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
-            <input
+            <Search size={14} color="#666" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+            <input aria-label="Buscar por nome"
               type="text"
               placeholder="Buscar por nome..."
               value={busca}
@@ -278,6 +279,7 @@ const VerSolicitacoes = ({
             />
           </div>
           <select
+            aria-label="Ordem"
             value={ordem}
             onChange={e => { setOrdem(e.target.value); setPage(1); }}
             style={{
@@ -300,7 +302,7 @@ const VerSolicitacoes = ({
         </div>
 
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '16px', alignItems: 'center' }}>
-          <span style={{ fontSize: '12px', color: '#888', fontWeight: '600', marginRight: '2px' }}>Dia:</span>
+          <span style={{ fontSize: '12px', color: '#666', fontWeight: '600', marginRight: '2px' }}>Dia:</span>
           {DIAS_SEMANA.map(d => (
             <Chip key={d.key} active={diasFiltros.has(d.key)} onClick={() => toggleFiltro(diasFiltros, setDiasFiltros, d.key)}>
               {d.label}
@@ -317,7 +319,7 @@ const VerSolicitacoes = ({
         </div>
 
         {pagina.length === 0 ? (
-          <div style={{ ...CARD, padding: '48px', textAlign: 'center', color: '#888' }}>
+          <div style={{ ...CARD, padding: '48px', textAlign: 'center', color: '#666' }}>
             <p style={{ margin: 0 }}>Nenhuma solicitação encontrada</p>
           </div>
         ) : (
@@ -340,7 +342,7 @@ const VerSolicitacoes = ({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p style={{ margin: 0, fontWeight: '700', fontSize: '15px', color: '#1a1a1a' }}>{r.nome} {r.sobrenome}</p>
-                      <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888' }}>
+                      <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666' }}>
                         {formatarDataExibicao(r.dia)} às {formatarHorarioBrasil(r.horario)}
                         {r.telefone ? ` · ${r.telefone}` : ''}
                         {r.valor ? ` · ${r.valor === 'A negociar' ? 'A negociar' : `R$ ${Number(r.valor).toFixed(0)}`}` : ''}
@@ -398,7 +400,7 @@ const VerSolicitacoes = ({
 
                   <div style={{ marginTop: '12px', display: 'flex', gap: '8px', flexWrap: 'wrap' }} onClick={e => e.stopPropagation()}>
                     {r.status === 'aguardando_confirmacao_paciente' && (
-                      <span style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '600', background: '#F3F4F6', color: '#9CA3AF' }}>
+                      <span style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '600', background: '#F3F4F6', color: '#5B6472' }}>
                         Aguardando resposta do paciente
                       </span>
                     )}
@@ -421,14 +423,14 @@ const VerSolicitacoes = ({
                     <button onClick={() => selecionarReservaParaFormulario(r)} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#F7F7F4', color: '#555', border: '1px solid #E0DFD9', fontFamily: 'Figtree, sans-serif' }}>
                       <FileText size={12} /> Ver formulário
                     </button>
-                    {estaAberta(r.status) && <button onClick={() => removerReserva(r.id)} style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: 'none', color: '#EF4444', border: '1px solid #FECACA', fontFamily: 'Figtree, sans-serif' }}>
+                    {estaAberta(r.status) && <button onClick={() => removerReserva(r.id)} style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: 'none', color: '#B91C1C', border: '1px solid #FECACA', fontFamily: 'Figtree, sans-serif' }}>
                       Cancelar
                     </button>}
                   </div>
 
                   {mostrarMotivo === r.id && (
                     <div style={{ marginTop: '12px', padding: '12px', background: '#FFF5F5', borderRadius: '8px' }} onClick={e => e.stopPropagation()}>
-                      <input
+                      <input aria-label="Motivo da negação"
                         type="text"
                         value={motivo}
                         onChange={e => setMotivo(e.target.value)}
@@ -436,7 +438,7 @@ const VerSolicitacoes = ({
                         style={{ width: '100%', padding: '8px 12px', border: '1px solid #FECACA', borderRadius: '6px', fontSize: '13px', boxSizing: 'border-box', marginBottom: '8px', fontFamily: 'Figtree, sans-serif' }}
                       />
                       <div style={{ display: 'flex', gap: '8px' }}>
-                        <button onClick={() => negarReserva(r)} style={{ padding: '7px 14px', background: '#EF4444', color: 'white', border: 'none', borderRadius: '6px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>
+                        <button onClick={() => negarReserva(r)} style={{ padding: '7px 14px', background: '#C81E1E', color: 'white', border: 'none', borderRadius: '6px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>
                           Confirmar negação
                         </button>
                         <button onClick={() => setMostrarMotivo(null)} style={{ padding: '7px 14px', background: '#F7F7F4', color: '#555', border: '1px solid #E0DFD9', borderRadius: '6px', fontSize: '12px', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>
@@ -455,6 +457,7 @@ const VerSolicitacoes = ({
         {totalPages > 1 && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '20px' }}>
             <button
+              aria-label="Página anterior"
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
               style={{ padding: '7px 10px', border: '1.5px solid #E0DFD9', borderRadius: '8px', background: 'white', cursor: page === 1 ? 'not-allowed' : 'pointer', opacity: page === 1 ? 0.4 : 1, display: 'flex', alignItems: 'center' }}
@@ -471,9 +474,11 @@ const VerSolicitacoes = ({
               }, [])
               .map((n, i) =>
                 n === '...'
-                  ? <span key={`e${i}`} style={{ fontSize: '13px', color: '#aaa', padding: '0 4px' }}>…</span>
+                  ? <span key={`e${i}`} style={{ fontSize: '13px', color: '#666', padding: '0 4px' }}>…</span>
                   : <button
                       key={n}
+                      aria-label={`Página ${n}`}
+                      aria-current={n === page ? 'page' : undefined}
                       onClick={() => setPage(n)}
                       style={{
                         padding: '7px 12px', borderRadius: '8px', fontSize: '13px', fontWeight: '600',
@@ -489,6 +494,7 @@ const VerSolicitacoes = ({
             }
 
             <button
+              aria-label="Próxima página"
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
               style={{ padding: '7px 10px', border: '1.5px solid #E0DFD9', borderRadius: '8px', background: 'white', cursor: page === totalPages ? 'not-allowed' : 'pointer', opacity: page === totalPages ? 0.4 : 1, display: 'flex', alignItems: 'center' }}
@@ -525,23 +531,23 @@ const VerSolicitacoes = ({
               >
                 <div>
                   <p style={{ margin: 0, fontWeight: '700', fontSize: '14px', color: '#1a1a1a' }}>Formulário do paciente</p>
-                  <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888' }}>
+                  <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666' }}>
                     {reservaSelecionada.nome} {reservaSelecionada.sobrenome}
                   </p>
                 </div>
-                <button onClick={onFecharFormulario} style={{ background: 'none', border: 'none', color: '#aaa', cursor: 'pointer', fontSize: '18px', padding: '0 4px' }}>✕</button>
+                <button aria-label="Fechar formulário" onClick={onFecharFormulario} style={{ background: 'none', border: 'none', color: '#666', cursor: 'pointer', fontSize: '18px', padding: '0 4px' }}>✕</button>
               </div>
               {estaAberta(reservaSelecionada.status) && (
                 <AlertasDaConsulta alertas={reservaSelecionada.alertas_saude} style={{ padding: '12px 20px', borderBottom: '1px solid #F0EFE9', flexShrink: 0 }} />
               )}
               <FormBody>
                 <ExamesCompartilhados key={reservaSelecionada.id} reservaId={reservaSelecionada.id} />
-                {carregandoFormulario && <div style={{ textAlign: 'center', color: '#888', fontSize: '14px', padding: '20px 0' }}>Carregando...</div>}
-                {!carregandoFormulario && erroFormulario && <div style={{ color: '#EF4444', fontSize: '13px' }}>{erroFormulario}</div>}
+                {carregandoFormulario && <div style={{ textAlign: 'center', color: '#666', fontSize: '14px', padding: '20px 0' }}>Carregando...</div>}
+                {!carregandoFormulario && erroFormulario && <div style={{ color: '#B91C1C', fontSize: '13px' }}>{erroFormulario}</div>}
                 {!carregandoFormulario && !erroFormulario && formularioSelecionado && (
                   (() => {
                     const c = parseConteudo();
-                    return c ? <ConteudoFormulario valor={c} /> : <div style={{ color: '#aaa', fontSize: '13px' }}>Nenhuma informação preenchida.</div>;
+                    return c ? <ConteudoFormulario valor={c} /> : <div style={{ color: '#666', fontSize: '13px' }}>Nenhuma informação preenchida.</div>;
                   })()
                 )}
               </FormBody>
