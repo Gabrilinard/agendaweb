@@ -35,7 +35,7 @@ const useEnvioFormulario = ({
     consultas.current = criadas.map(({ data }) => data?.id).filter(Boolean);
   };
 
-  const enviar = async ({ respostas, anexo, mensagem }) => {
+  const enviar = async ({ respostas, anexo, mensagem, aoEnviar }) => {
     setEnviando(true);
     try {
       if (!consultas.current.length) await marcarConsultas();
@@ -60,6 +60,7 @@ const useEnvioFormulario = ({
         },
       };
       await createFormulario(anexo ? comAnexo(dados, anexo) : dados);
+      await aoEnviar?.();
       success(mensagem);
       navigate('/minhas-consultas');
     } catch (erro) {

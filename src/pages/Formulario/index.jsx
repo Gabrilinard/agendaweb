@@ -3,13 +3,19 @@ import Footer from '../../components/Footer';
 import Header from '../../components/Header';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNotification } from '../../contexts/NotificationContext';
-import Fisioterapia from './formularios/Fisioterapia';
-import Fonoaudiologia from './formularios/Fonoaudiologia';
-import Nutricao from './formularios/Nutricao';
-import Odontologia from './formularios/Odontologia';
-import Psicologia from './formularios/Psicologia';
-import SaudeGeral from './formularios/Medico';
+import usePerfilSaude from '../../hooks/usePerfilSaude';
+import { FORMULARIOS } from '../../utils/perguntas';
+import FormularioPreConsulta from './components/FormularioPreConsulta';
 import { Card, Content, PageWrapper, Subtitle, Title } from './style';
+
+const FormularioDaProfissao = ({ tipo, consulta }) => {
+  const { perfil, carregando, guardar } = usePerfilSaude();
+  const formulario = FORMULARIOS[tipo];
+
+  if (!formulario) return <Subtitle>Formulário ainda não disponível para este tipo de profissional.</Subtitle>;
+  if (carregando) return <Subtitle>Carregando...</Subtitle>;
+  return <FormularioPreConsulta tipo={tipo} formulario={formulario} consulta={consulta} perfil={perfil} onGuardarPerfil={guardar} />;
+};
 
 const Formulario = () => {
   const { user } = useAuth();
@@ -103,21 +109,7 @@ const Formulario = () => {
           </Subtitle>
           <hr style={{ border: 'none', borderTop: '1px solid #E2E8E5', margin: '0 0 4px' }} />
 
-          {tipo === 'dentista' ? (
-            <Odontologia nomeProfissional={nomeProfissional} profissionalId={profissionalId} reservaIds={reservaIds} pendingReservas={pendingReservas} />
-          ) : tipo === 'nutricionista' ? (
-            <Nutricao nomeProfissional={nomeProfissional} profissionalId={profissionalId} reservaIds={reservaIds} pendingReservas={pendingReservas} />
-          ) : tipo === 'psicologo' ? (
-            <Psicologia nomeProfissional={nomeProfissional} profissionalId={profissionalId} reservaIds={reservaIds} pendingReservas={pendingReservas} />
-          ) : tipo === 'fisioterapeuta' ? (
-            <Fisioterapia nomeProfissional={nomeProfissional} profissionalId={profissionalId} reservaIds={reservaIds} pendingReservas={pendingReservas} />
-          ) : tipo === 'fonoaudiologo' ? (
-            <Fonoaudiologia nomeProfissional={nomeProfissional} profissionalId={profissionalId} reservaIds={reservaIds} pendingReservas={pendingReservas} />
-          ) : tipo === 'medico' ? (
-            <SaudeGeral nomeProfissional={nomeProfissional} profissionalId={profissionalId} reservaIds={reservaIds} pendingReservas={pendingReservas} />
-          ) : (
-            <Subtitle>Formulário ainda não disponível para este tipo de profissional.</Subtitle>
-          )}
+          <FormularioDaProfissao tipo={tipo} consulta={{ nomeProfissional, profissionalId, reservaIds, pendingReservas }} />
         </Card>
       </Content>
       <Footer />

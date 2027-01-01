@@ -81,11 +81,11 @@ export const SectionTitle = styled.h3`
 
 export const Grid = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 14px;
 
   @media (max-width: 768px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
@@ -93,6 +93,7 @@ export const Field = styled.div`
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 `;
 
 export const Label = styled.label`
@@ -281,5 +282,116 @@ export const Button = styled.button`
 
   &:active:not(:disabled) {
     transform: translateY(0);
+  }
+`;
+
+export const Explicacao = styled.p`
+  margin: 0 0 12px;
+  color: ${TM};
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+`;
+
+export const AvisoRascunho = styled(Explicacao)`
+  flex: 1 1 220px;
+  margin: 0;
+`;
+
+export const Aviso = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: ${GM};
+  color: ${G};
+  font-family: 'Figtree', sans-serif;
+  font-size: 13.5px;
+`;
+
+export const BotaoDeTexto = styled.button`
+  border: none;
+  background: none;
+  padding: 4px;
+  color: ${G};
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+`;
+
+export const BotaoContarMais = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 14px 0 8px;
+  padding: 12px;
+  border: 1.5px solid ${BD};
+  border-radius: 8px;
+  background: white;
+  color: ${G};
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: ${GA};
+  }
+`;
+
+export const Resumo = styled.dl`
+  margin: 0 0 14px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 13.5px;
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid ${BD};
+  }
+
+  dt {
+    color: ${TM};
+  }
+
+  dd {
+    margin: 0;
+    color: ${TX};
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+`;
+
+export const Escolhas = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+`;
+
+export const Escolha = styled.button`
+  flex: 1 1 200px;
+  padding: 11px 16px;
+  border: 1.5px solid ${BD};
+  border-radius: 8px;
+  background: white;
+  color: ${TX};
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: ${GA};
+    background: ${GM};
+    color: ${G};
   }
 `;

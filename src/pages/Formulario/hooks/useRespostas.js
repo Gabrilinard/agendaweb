@@ -7,11 +7,12 @@ const alternar = (marcadas = [], opcao) => {
   return [...marcadas.filter((marcada) => marcada !== NENHUMA), opcao];
 };
 
-const useRespostas = () => {
-  const [respostas, setRespostas] = useState({});
+const useRespostas = (iniciais = {}) => {
+  const [respostas, setRespostas] = useState(iniciais);
 
   return {
     respostas,
+    setRespostas,
     responder: (id, valor) => setRespostas((atuais) => ({ ...atuais, [id]: valor })),
     marcar: (id, opcao) => setRespostas((atuais) => ({ ...atuais, [id]: alternar(atuais[id], opcao) })),
   };

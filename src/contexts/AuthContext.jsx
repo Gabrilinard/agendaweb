@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import client from '../api/client';
+import { apagarRascunhos } from '../utils/rascunho';
 
 const AuthContext = createContext();
 
@@ -78,6 +79,7 @@ export const AuthProvider = ({ children }) => {
       localStorage.removeItem(`cart_${user.email}`);
       localStorage.removeItem(`totalAmount_${user.email}`);
     }
+    apagarRascunhos();
     setUser(null);
     setCart([]);
     setViewModeState(null);

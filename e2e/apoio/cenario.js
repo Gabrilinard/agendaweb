@@ -53,6 +53,10 @@ export const criarCenario = (banco) => {
       ...dados,
     }),
 
+    criarPerfilDeSaude: (paciente, respostas) => inserir('perfil_saude', {
+      usuario_id: paciente.id, respostas: JSON.stringify(respostas), consentimento_em: new Date(), atualizado_em: new Date(),
+    }),
+
     criarConsulta: async (paciente, profissional, { dia, ...dados }) => inserir('reservas', {
       nome: paciente.nome,
       sobrenome: paciente.sobrenome,
