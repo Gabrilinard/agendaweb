@@ -4,10 +4,25 @@ import { apagarRascunhos } from '../utils/rascunho';
 
 const AuthContext = createContext();
 
+const limparSessao = () => ['user', 'token', 'viewMode'].forEach((chave) => localStorage.removeItem(chave));
+
+// Lida antes da primeira tela: se viesse depois, quem abre um link direto cairia no login mesmo estando logado.
+const lerSessao = () => {
+  const guardado = localStorage.getItem('user');
+  const token = localStorage.getItem('token');
+  if (!guardado || !token) return null;
+  try {
+    const { exp } = JSON.parse(atob(token.split('.')[1]));
+    if (exp * 1000 > Date.now()) return JSON.parse(guardado);
+  } catch { /* sessão corrompida: limpa abaixo */ }
+  limparSessao();
+  return null;
+};
+
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(lerSessao);
   const [cart, setCart] = useState([]);
-  const [viewMode, setViewModeState] = useState(null);
+  const [viewMode, setViewModeState] = useState(() => user && (localStorage.getItem('viewMode') || user.tipoUsuario || 'paciente'));
 
   const setViewMode = (mode) => {
     setViewModeState(mode);
@@ -15,38 +30,11 @@ export const AuthProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    const token = localStorage.getItem('token');
-    if (storedUser && token) {
-      try {
-        const payload = JSON.parse(atob(token.split('.')[1]));
-        if (payload.exp * 1000 > Date.now()) {
-          const parsedUser = JSON.parse(storedUser);
-          setUser(parsedUser);
-          const storedViewMode = localStorage.getItem('viewMode');
-          setViewModeState(storedViewMode || parsedUser.tipoUsuario || 'paciente');
-
-          if (parsedUser.tipoProfissional === undefined) {
-            client.get(`/user/${parsedUser.id}`)
-              .then(({ data }) => {
-                const merged = { ...parsedUser, ...data };
-                setUser(merged);
-                localStorage.setItem('user', JSON.stringify(merged));
-              })
-              .catch(() => {});
-          }
-        } else {
-          localStorage.removeItem('user');
-          localStorage.removeItem('token');
-          localStorage.removeItem('viewMode');
-        }
-      } catch {
-        localStorage.removeItem('user');
-        localStorage.removeItem('token');
-        localStorage.removeItem('viewMode');
-      }
-    }
-  }, []);
+    if (!user || user.tipoProfissional !== undefined) return;
+    client.get(`/user/${user.id}`)
+      .then(({ data }) => updateUser(data))
+      .catch(() => {});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const handleUnauthorized = () => {
@@ -83,9 +71,7 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
     setCart([]);
     setViewModeState(null);
-    localStorage.removeItem('user');
-    localStorage.removeItem('token');
-    localStorage.removeItem('viewMode');
+    limparSessao();
   };
 
   const addItemToCart = (item) => {

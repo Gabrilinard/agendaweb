@@ -1,6 +1,6 @@
 import { AlertTriangle, Check, Edit2, LogOut, Trash2, Users, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import Footer from '../../components/Footer';
 import Header from '../../components/Header';
@@ -456,6 +456,7 @@ const CancelBtn = styled.button`
 const Conta = () => {
     const { user, logout, updateUser, viewMode, setViewMode } = useAuth();
     const navigate = useNavigate();
+    const { state } = useLocation();
     const { success, error: showError } = useNotification();
 
     const [isEditing, setIsEditing] = useState(false);
@@ -515,6 +516,10 @@ const Conta = () => {
         setEditGenero(user?.genero || '');
         setIsEditing(true);
     };
+
+    useEffect(() => {
+        if (user?.id && state?.irPara === 'dados') handleIniciarEdicao();
+    }, [user?.id, state?.irPara]);
 
     const handleCancelarEdicao = () => {
         setIsEditing(false);

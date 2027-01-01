@@ -1,6 +1,7 @@
 import { esperarSemBarreiras } from '../apoio/acessibilidade.js';
-import { daquiA } from '../apoio/datas.js';
+import { daquiA, paraISO } from '../apoio/datas.js';
 import { expect, test } from '../apoio/fixtures.js';
+import { linkDePresenca } from '../apoio/presenca.js';
 import { abrirAgendaDe, abrirMinhasConsultas, contarMais, pedirConsulta } from '../apoio/telasDoPaciente.js';
 import { abrirNoPainel } from '../apoio/telasDoProfissional.js';
 
@@ -18,8 +19,13 @@ test('o caminho do paciente não tem barreiras', async ({ cenario, entrarComo })
   for (const status of ['pendente', 'confirmado', 'aguardando_confirmacao_paciente']) {
     await cenario.criarConsulta(ana, paula, { dia: daquiA(3), status });
   }
+  const confirmada = await cenario.criarConsulta(ana, paula, { dia: daquiA(3), horario: '10:00', status: 'confirmado' });
   const pagina = await entrarComo(ana);
+  await expect(pagina.getByText('Complete seu perfil')).toBeVisible();
   await esperarSemBarreiras(pagina, 'início');
+  await pagina.goto(linkDePresenca({ id: confirmada, dia: paraISO(daquiA(3)), horario: '10:00' }));
+  await expect(pagina.getByRole('heading', { name: 'Presença confirmada!' })).toBeVisible();
+  await esperarSemBarreiras(pagina, 'confirmar presença');
   await abrirMinhasConsultas(pagina);
   await expect(pagina.getByText('Aguardando confirmação')).toBeVisible();
   await esperarSemBarreiras(pagina, 'minhas consultas');
@@ -47,6 +53,7 @@ test('o painel do profissional não tem barreiras', async ({ cenario, entrarComo
   await cenario.criarConsulta(ana, paula, { dia: daquiA(0), horario: '23:00', status: 'confirmado' });
   await cenario.criarConsulta(ana, paula, { dia: daquiA(-2), status: 'confirmado' });
   await cenario.criarConsulta(ana, paula, { dia: daquiA(4), status: 'liberado' });
+  await cenario.criarConsulta(await cenario.criarPaciente({ nome: 'Bia' }), paula, { dia: daquiA(9), status: 'confirmado' });
   await cenario.criarConsulta(ana, paula, { dia: daquiA(0), horario: '23:59', is_urgente: 1, descricao_urgencia: 'Torci o pé', modalidade_urgencia: 'paciente_escolhe' });
 
   const painel = await entrarComo(paula);

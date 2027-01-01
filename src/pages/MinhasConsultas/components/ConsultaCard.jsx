@@ -1,9 +1,8 @@
-import { Calendar, Edit2, FileText, FolderOpen, Wallet, X } from 'lucide-react';
+import { Calendar, Wallet } from 'lucide-react';
+import EtiquetaFormulario from '../../../components/EtiquetaFormulario';
 import { getAvatarColor, getInitials } from '../../../utils/avatar';
 import { parseDia } from '../../../utils/formatters';
 import {
-  ActionBtn,
-  ActionsRow,
   BadgesRow,
   BORDER,
   CardDivider,
@@ -35,6 +34,7 @@ import {
   StatusBadge,
   TEXT,
 } from '../styles';
+import AcoesDaConsulta from './AcoesDaConsulta';
 import { statusStyle } from '../utils';
 
 const NOTA_LABELS = ['', 'Ruim', 'Regular', 'Bom', 'Muito bom', 'Excelente'];
@@ -152,6 +152,7 @@ const ConsultaCard = ({
               <StatusBadge $bg={bg} $color={color}>{label}</StatusBadge>
               {isUrgente && <StatusBadge $bg="#FFF0E6" $color="#C2410C">⚡ Urgente</StatusBadge>}
               {presencaConfirmada && <StatusBadge $bg="#D1FAE5" $color="#065F46">✓ Presença confirmada</StatusBadge>}
+              {!isPast && <EtiquetaFormulario reserva={c} />}
               <ModalityBadge>Online</ModalityBadge>
             </BadgesRow>
             <ProfRow>
@@ -163,29 +164,17 @@ const ConsultaCard = ({
             </ProfRow>
           </CardInfoArea>
 
-          {isActive && (
-            <ActionsRow>
-              {!isPast && (
-                <ActionBtn onClick={() => onVerFormulario(c)}>
-                  <FileText size={14} /> Formulário
-                </ActionBtn>
-              )}
-              {isPaciente && !isPast && (
-                <ActionBtn onClick={() => onVerExames(c)}>
-                  <FolderOpen size={14} /> Exames
-                </ActionBtn>
-              )}
-              {!isRescheduled && !isPast && !faltaMenosDe48h && (
-                <ActionBtn onClick={() => onEditar(c)}>
-                  <Edit2 size={14} /> Editar
-                </ActionBtn>
-              )}
-              {!faltaMenosDe48h && (
-                <ActionBtn $danger onClick={() => onCancelar(c.id)}>
-                  <X size={14} /> Cancelar
-                </ActionBtn>
-              )}
-            </ActionsRow>
+          {isActive && !isPast && (
+            <AcoesDaConsulta
+              consulta={c}
+              isPaciente={isPaciente}
+              podeMudar={!faltaMenosDe48h}
+              podeEditar={!faltaMenosDe48h && !isRescheduled}
+              onVerFormulario={onVerFormulario}
+              onVerExames={onVerExames}
+              onEditar={onEditar}
+              onCancelar={onCancelar}
+            />
           )}
         </CardMain>
 

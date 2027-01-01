@@ -164,6 +164,11 @@ const AdminDashboard = () => {
     setActiveScreen(screen);
   };
 
+  const verFormulario = (reserva) => {
+    edicao.selecionarReservaParaFormulario(reserva);
+    irPara('solicitacoes');
+  };
+
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const pendentes = reservas.filter(r => !r.is_urgente && r.status === 'pendente' && r.dia && parseDia(r.dia) >= hoje).length;
   const vagasCount = reservas.filter(r => r.status === 'liberado').length;
@@ -181,7 +186,7 @@ const AdminDashboard = () => {
         return (
           <Inicio
             reservas={reservas} reservasPorData={reservasPorData}
-            formatarHorarioBrasil={formatarHorarioBrasil} formatarDataExibicao={formatarDataExibicao}
+            formatarHorarioBrasil={formatarHorarioBrasil} onVerFormulario={verFormulario}
             irPara={irPara} user={user} modoAgenda={activeScreen === 'agenda'}
             horariosAtendimento={informacoes.editHorariosAtendimento}
             notificacoes={notificacoes} notificacoesCount={notificacoesNaoLidas} onAbrirNotificacoes={marcarNotificacoesLidas}
@@ -230,7 +235,7 @@ const AdminDashboard = () => {
         return (
           <VerVagas
             reservas={reservas} formatarDataExibicao={formatarDataExibicao} formatarHorarioBrasil={formatarHorarioBrasil}
-            user={user} success={success} showError={showError} buscarReservas={buscarReservas}
+            user={user} success={success} showError={showError}
           />
         );
       case 'historico':

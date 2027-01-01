@@ -1,5 +1,6 @@
 import { daquiA } from '../apoio/datas.js';
 import { expect, test } from '../apoio/fixtures.js';
+import { abrirMinhasConsultas } from '../apoio/telasDoPaciente.js';
 import { abrirNoPainel } from '../apoio/telasDoProfissional.js';
 
 const MINUTO = 60 * 1000;
@@ -75,7 +76,7 @@ test('o paciente não recebe a prioridade que o profissional escolheu', async ({
 
   const pagina = await entrarComo(ana);
   const resposta = pagina.waitForResponse((r) => /\/reservas(\?|$)/.test(r.url()) && r.request().method() === 'GET');
-  await pagina.goto('/minhas-consultas');
+  await abrirMinhasConsultas(pagina);
   const reservas = await (await resposta).json();
   expect(reservas.find(({ id }) => id === ana.reserva)).not.toHaveProperty('prioridade');
 });

@@ -11,6 +11,7 @@ const TITULOS = {
   '/admindashboard': 'Painel do profissional',
   '/profissionais': 'Profissionais',
   '/minhas-consultas': 'Minhas consultas',
+  '/confirmar-presenca': 'Confirmar presença',
   '/formulario': 'Formulário pré-consulta',
   '/esquecisenha': 'Redefinir senha',
   '/resetpassword': 'Nova senha',

@@ -7,6 +7,7 @@ import { CalendarDays, Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Footer from '../../components/Footer';
 import Header from '../../components/Header';
+import PrimeirosPassosDoPaciente from '../../components/PrimeirosPassos/DoPaciente';
 import { useAuth } from '../../contexts/AuthContext';
 import {
     AppointmentConf,
@@ -182,6 +183,7 @@ const Home = () => {
             <Header />
 
             <main>
+            {user && <PrimeirosPassosDoPaciente key={user.id} user={user} style={{ maxWidth: '1120px', width: 'calc(100% - 40px)', margin: '24px auto 0' }} />}
             <HeroSection>
                 <HeroLeft>
                     <HeroTitle>
