@@ -4,7 +4,7 @@ import useEscolherAnexo from '../../../hooks/useEscolherAnexo';
 import { ANEXO_ACEITO } from '../../../utils/anexo';
 import { AttachmentBox, AttachmentHint, Field, Label } from '../style';
 
-const AnexoExame = ({ arquivo, onEscolher, rotulo = 'Anexar exame recente (opcional)', style }) => {
+const AnexoExame = ({ arquivo, onEscolher, rotulo = 'Anexar exame recente (opcional)', dica = 'PNG, JPG ou PDF até 10 MB (opcional)', style }) => {
   const campo = useRef();
   const escolher = useEscolherAnexo(onEscolher);
 
@@ -22,7 +22,7 @@ const AnexoExame = ({ arquivo, onEscolher, rotulo = 'Anexar exame recente (opcio
         <div style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a' }}>
           {arquivo ? arquivo.name : 'Clique para anexar ou arraste um arquivo'}
         </div>
-        <AttachmentHint>PNG, JPG ou PDF até 10 MB (opcional)</AttachmentHint>
+        <AttachmentHint>{dica}</AttachmentHint>
       </AttachmentBox>
       <input ref={campo} type="file" accept={ANEXO_ACEITO} onChange={({ target }) => escolher(target.files[0])} style={{ display: 'none' }} />
     </Field>
