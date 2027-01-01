@@ -4,6 +4,7 @@ import { ANEXO_ACEITO } from '../../../../utils/anexo';
 import { formatarDataBrasil } from '../../../../utils/formatters';
 import AvisoEmergencia from './AvisoEmergencia';
 import ChecklistSintomas from './ChecklistSintomas';
+import EnviarAlertas from './EnviarAlertas';
 import { Chip, OptionCard } from './Opcoes';
 
 const TURNOS = [
@@ -55,6 +56,7 @@ const EmergencyModal = ({
   urgenciaDias,
   toggleTurno,
   toggleDia,
+  alertasDaUrgencia,
 }) => {
   const fileInputRef = useRef();
   const escolherArquivo = useEscolherAnexo(setUrgenciaArquivo);
@@ -301,6 +303,8 @@ const EmergencyModal = ({
           <p style={{ color: '#999', fontSize: '12px', margin: '4px 0 0' }}>
             Exames, fotos do sintoma, receitas, prontuário...
           </p>
+
+          {alertasDaUrgencia && <EnviarAlertas {...alertasDaUrgencia} />}
 
           {/* SAMU */}
           <div style={{

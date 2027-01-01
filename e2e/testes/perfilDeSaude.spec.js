@@ -7,7 +7,7 @@ const GUARDAR = 'Guardar minhas respostas de saúde para a próxima consulta';
 const ATUALIZAR = 'Atualizar o meu perfil de saúde com estas respostas';
 const SAUDE = {
   comorbidades: ['Diabetes'], proteses: ['Nenhuma'], cirurgias: 'nao', medicamentos: 'sim', medicamentosDetalhe: 'Metformina',
-  anticoagulantes: 'nao', alergias: 'sim', alergiasDetalhe: 'Dipirona',
+  anticoagulantes: 'nao', alergias: 'sim', alergiasDetalhe: 'Dipirona', gestacao: 'nao',
 };
 
 const abrirFormulario = async (pagina, profissional, dia = daquiA(5)) => {
@@ -41,6 +41,7 @@ const responderSaude = async (pagina) => {
   await pagina.getByLabel('Usa remédio para afinar o sangue (anticoagulante)?').selectOption('nao');
   await pagina.getByLabel('Tem alergia a remédio, látex, alimento ou outra coisa?').selectOption('sim');
   await pagina.getByLabel('Alergia a quê?').fill('Dipirona');
+  await pagina.getByLabel('Está grávida?').selectOption('nao');
 };
 
 const preparar = async ({ cenario, entrarComo }, { tipoProfissional = 'Cardiologista', perfil } = {}) => {

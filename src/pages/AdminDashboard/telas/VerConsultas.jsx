@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CalendarDays, CalendarPlus, CheckCircle, ClipboardList, MapPin, Zap } from 'lucide-react';
 import styled from 'styled-components';
+import { EtiquetasSaude, IconesSaude } from '../components/AlertasSaude';
 import NotificacoesBell from '../components/NotificacoesBell';
 
 const TwoColGrid = styled.div`
@@ -209,7 +210,7 @@ const RowAppt = ({ r, fmt }) => {
       flex: 1, minWidth: 0, background: c.bg, borderLeft: `3px solid ${c.border}`, borderRadius: 6,
       padding: '4px 7px', overflow: 'hidden', cursor: 'pointer', boxSizing: 'border-box',
     }}>
-      <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: c.color, lineHeight: 1.2 }}>{fmt(r.horario)}</p>
+      <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: c.color, lineHeight: 1.2 }}>{fmt(r.horario)} <IconesSaude alertas={r.alertas_saude} /></p>
       <p style={{ margin: 0, fontSize: 11, color: c.color, opacity: 0.8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {isLiberado ? STATUS_LABELS.liberado : `${r.nome} ${r.sobrenome ? r.sobrenome[0] + '.' : ''}`}
       </p>
@@ -442,7 +443,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                         <div style={{ width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: isToday ? '#1B4D3E' : 'transparent', color: isToday ? 'white' : '#1a1a1a', fontSize: '12px', fontWeight: isToday ? '700' : '400', marginBottom: 4 }}>{day}</div>
                         {cellReservas.slice(0,2).map((r, ri) => {
                           const c = getColor(r);
-                          return <div key={ri} style={{ fontSize: '10px', color: c.color, background: c.bg, borderRadius: 3, padding: '1px 4px', marginBottom: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.horario ? String(r.horario).substring(0,5) : ''} {r.nome}</div>;
+                          return <div key={ri} style={{ fontSize: '10px', color: c.color, background: c.bg, borderRadius: 3, padding: '1px 4px', marginBottom: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.horario ? String(r.horario).substring(0,5) : ''} <IconesSaude alertas={r.alertas_saude} /> {r.nome}</div>;
                         })}
                         {cellReservas.length > 2 && <div style={{ fontSize: '10px', color: '#888' }}>+{cellReservas.length - 2}</div>}
                       </div>
@@ -596,6 +597,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p style={{ margin: 0, fontWeight: '600', fontSize: '14px', color: '#1a1a1a' }}>{r.nome} {r.sobrenome}</p>
                       <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.telefone || r.email || ''}</p>
+                      <EtiquetasSaude alertas={r.alertas_saude} style={{ marginTop: '5px' }} />
                     </div>
                     <span style={{ background: c.bg, color: c.color, borderRadius: '20px', padding: '3px 9px', fontSize: '11px', fontWeight: '600', whiteSpace: 'nowrap', flexShrink: 0 }}>{statusLabel}</span>
                   </div>
@@ -674,6 +676,7 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
                     <div style={{ flex: 1 }}>
                       <p style={{ margin: 0, fontWeight: '600', fontSize: '14px', color: '#1a1a1a' }}>{r.nome} {r.sobrenome}</p>
                       <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888' }}>{r.telefone || r.email}</p>
+                      <EtiquetasSaude alertas={r.alertas_saude} style={{ marginTop: '5px' }} />
                     </div>
                     <span style={{ background: '#E8F5EF', color: '#1B4D3E', borderRadius: '7px', padding: '5px 10px', fontSize: '13px', fontWeight: '700' }}>{formatarHorarioBrasil(r.horario)}</span>
                   </div>
@@ -696,6 +699,7 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
               <div key={r.id} style={{ padding: '10px 18px', borderBottom: '1px solid #F7F7F4' }}>
                 <p style={{ margin: 0, fontWeight: '600', fontSize: '13px', color: '#1a1a1a' }}>{r.nome} {r.sobrenome}</p>
                 <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.descricao_urgencia || 'Sem descrição'}</p>
+                <EtiquetasSaude alertas={r.alertas_saude} style={{ marginTop: '5px' }} />
               </div>
             ))}
             {urgentes.length > 3 && <button onClick={() => irPara('urgencias')} style={{ width: '100%', padding: '10px', background: 'none', border: 'none', color: '#E8611A', fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>Ver mais →</button>}

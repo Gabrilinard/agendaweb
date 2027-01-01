@@ -3,6 +3,7 @@ import { CalendarClock, CalendarDays, ChevronDown, ChevronUp, Clock, Download, M
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { formatarDataBrasil } from '../../../utils/formatters';
+import { AlertasDaConsulta, EtiquetasSaude } from '../components/AlertasSaude';
 import RespostasTriagem from '../components/RespostasTriagem';
 
 const PagePad = styled.div`
@@ -349,6 +350,8 @@ const VerUrgencias = ({
                     </div>
                   </div>
 
+                  <EtiquetasSaude alertas={r.alertas_saude} style={{ marginBottom: '10px' }} />
+
                   {r.descricao_urgencia && (
                     <p style={{ margin: '0 0 10px', fontSize: '13px', color: '#555', lineHeight: '1.5', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
                       {r.descricao_urgencia}
@@ -429,6 +432,8 @@ const VerUrgencias = ({
                   </div>
                 </div>
               </div>
+
+              <AlertasDaConsulta alertas={detalhes.alertas_saude} style={{ padding: '12px 24px', borderBottom: '1px solid #F0EFE9', flexShrink: 0 }} />
 
               <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', overflowY: 'auto', flex: 1 }}>
                 {/* Descrição */}

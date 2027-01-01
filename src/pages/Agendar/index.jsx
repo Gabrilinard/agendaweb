@@ -111,7 +111,8 @@ const Agendar = () => {
         setUrgenciaConsultaModalidade,
         toggleTurno,
         toggleDia,
-        handleEmergencySubmit
+        handleEmergencySubmit,
+        alertasDaUrgencia
     } = useEmergencia(user, nomeProfissional, profissionalInfo);
 
     const normalizarTexto = (value) => (
@@ -325,6 +326,7 @@ const Agendar = () => {
                 onSubmit={handleEmergencySubmit}
                 user={user}
                 profissionalInfo={profissionalInfo}
+                alertasDaUrgencia={alertasDaUrgencia}
                 sintomaMarcado={sintomaMarcado}
                 setSintomaMarcado={setSintomaMarcado}
                 semSintomas={semSintomas}

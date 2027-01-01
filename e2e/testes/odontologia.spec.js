@@ -6,7 +6,7 @@ import { buscarSolicitacao } from '../apoio/telasDoProfissional.js';
 const PERGUNTAS_COM_NAO = [
   'Sente dor nos dentes ou gengiva?', 'Alergia a anestesia?', 'Já fez alguma cirurgia?', 'Toma algum remédio todos os dias?',
   'Usa remédio para afinar o sangue (anticoagulante)?',
-  'Tem alergia a remédio, látex, alimento ou outra coisa?',
+  'Tem alergia a remédio, látex, alimento ou outra coisa?', 'Está grávida?',
 ];
 
 const abrirFormulario = async ({ cenario, entrarComo }) => {
@@ -63,7 +63,7 @@ test('dentista recebe as respostas completas, com os nomes das perguntas', async
   expect(saudeGeral).toEqual({
     comorbidades: ['Diabetes', 'Pressão alta'], proteses: ['Válvula no coração'],
     cirurgias: 'sim', cirurgiasDetalhe: 'Apendicite em 2019', medicamentos: 'sim', medicamentosDetalhe: 'Losartana',
-    alergias: 'sim', alergiasDetalhe: 'Látex', anticoagulantes: 'nao',
+    alergias: 'sim', alergiasDetalhe: 'Látex', anticoagulantes: 'nao', gestacao: 'nao',
   });
   expect(familiaEHabitos).toEqual({ historicoFamiliar: ['Câncer'], fumo: 'Parei de fumar' });
   expect(sobreVoce).toEqual({ nascimento: '1990-05-20' });
@@ -89,7 +89,7 @@ test('só com as perguntas obrigatórias já dá para enviar', async ({ cenario,
   await enviarFormulario(pagina);
 
   const salvas = await respostasSalvas();
-  expect(salvas.saudeGeral).toEqual({ comorbidades: ['Nenhuma'], proteses: ['Nenhuma'], cirurgias: 'nao', medicamentos: 'nao', anticoagulantes: 'nao', alergias: 'nao' });
+  expect(salvas.saudeGeral).toEqual({ comorbidades: ['Nenhuma'], proteses: ['Nenhuma'], cirurgias: 'nao', medicamentos: 'nao', anticoagulantes: 'nao', alergias: 'nao', gestacao: 'nao' });
   expect(salvas).not.toHaveProperty('sobreVoce');
 });
 

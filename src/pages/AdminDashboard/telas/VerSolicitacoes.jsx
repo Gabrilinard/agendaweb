@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, FileText, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { estaAberta, podeReabrir } from '../../../utils/statusReserva';
+import { AlertasDaConsulta, EtiquetasSaude } from '../components/AlertasSaude';
 import ConteudoFormulario from '../components/ConteudoFormulario';
 import ExamesCompartilhados from '../components/ExamesCompartilhados';
 
@@ -393,6 +394,8 @@ const VerSolicitacoes = ({
                     </div>
                   </div>
 
+                  <EtiquetasSaude alertas={r.alertas_saude} style={{ marginTop: '10px' }} />
+
                   <div style={{ marginTop: '12px', display: 'flex', gap: '8px', flexWrap: 'wrap' }} onClick={e => e.stopPropagation()}>
                     {r.status === 'aguardando_confirmacao_paciente' && (
                       <span style={{ padding: '6px 14px', borderRadius: '7px', fontSize: '12px', fontWeight: '600', background: '#F3F4F6', color: '#9CA3AF' }}>
@@ -528,6 +531,9 @@ const VerSolicitacoes = ({
                 </div>
                 <button onClick={onFecharFormulario} style={{ background: 'none', border: 'none', color: '#aaa', cursor: 'pointer', fontSize: '18px', padding: '0 4px' }}>✕</button>
               </div>
+              {estaAberta(reservaSelecionada.status) && (
+                <AlertasDaConsulta alertas={reservaSelecionada.alertas_saude} style={{ padding: '12px 20px', borderBottom: '1px solid #F0EFE9', flexShrink: 0 }} />
+              )}
               <FormBody>
                 <ExamesCompartilhados key={reservaSelecionada.id} reservaId={reservaSelecionada.id} />
                 {carregandoFormulario && <div style={{ textAlign: 'center', color: '#888', fontSize: '14px', padding: '20px 0' }}>Carregando...</div>}
