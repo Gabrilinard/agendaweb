@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { putExamesDaConsulta } from '../../../api/exames';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useNotification } from '../../../contexts/NotificationContext';
 import { createFormulario, createReserva } from '../api';
@@ -23,6 +24,7 @@ const useEnvioFormulario = ({
   const [enviando, setEnviando] = useState(false);
   // Guarda as consultas já criadas: se só o formulário falhar, tentar de novo não marca outra vez.
   const consultas = useRef([reservaIds].flat().filter(Boolean));
+  const compartilhou = useRef(false);
   const atendimento = tipoAtendimento ? { tipoAtendimento } : {};
 
   const marcarConsultas = async () => {
@@ -35,7 +37,14 @@ const useEnvioFormulario = ({
     consultas.current = criadas.map(({ data }) => data?.id).filter(Boolean);
   };
 
-  const enviar = async ({ respostas, anexo, mensagem, aoEnviar }) => {
+  // Numa nova tentativa, envia a lista mesmo vazia: a pessoa pode ter desmarcado os exames.
+  const compartilharExames = async (exames) => {
+    if (!exames.length && !compartilhou.current) return;
+    compartilhou.current = true;
+    await Promise.all(consultas.current.map((id) => putExamesDaConsulta(id, exames)));
+  };
+
+  const enviar = async ({ respostas, anexo, exames = [], mensagem, aoEnviar }) => {
     setEnviando(true);
     try {
       if (!consultas.current.length) await marcarConsultas();
@@ -44,6 +53,7 @@ const useEnvioFormulario = ({
         return;
       }
 
+      await compartilharExames(exames);
       const dados = {
         reservaIds: consultas.current,
         tipoFormulario,

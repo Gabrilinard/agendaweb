@@ -8,6 +8,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { OPCOES_GENERO } from '../../utils/titulo';
 import { excluirConta, getStatusAusencia, updatePerfil } from './api';
+import MeusExames from './components/MeusExames';
 import MinhaSaude from './components/MinhaSaude';
 
 const DARK_GREEN = '#1C5C40';
@@ -718,6 +719,7 @@ const Conta = () => {
                     </RightCol>
                 </Grid>
                 <MinhaSaude />
+                <MeusExames />
             </Content>
             <Footer />
         </PageWrapper>

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { estaAberta, podeReabrir } from '../../../utils/statusReserva';
 import ConteudoFormulario from '../components/ConteudoFormulario';
+import ExamesCompartilhados from '../components/ExamesCompartilhados';
 
 const PageLayout = styled.div`
   padding: 28px 32px;
@@ -528,6 +529,7 @@ const VerSolicitacoes = ({
                 <button onClick={onFecharFormulario} style={{ background: 'none', border: 'none', color: '#aaa', cursor: 'pointer', fontSize: '18px', padding: '0 4px' }}>✕</button>
               </div>
               <FormBody>
+                <ExamesCompartilhados key={reservaSelecionada.id} reservaId={reservaSelecionada.id} />
                 {carregandoFormulario && <div style={{ textAlign: 'center', color: '#888', fontSize: '14px', padding: '20px 0' }}>Carregando...</div>}
                 {!carregandoFormulario && erroFormulario && <div style={{ color: '#EF4444', fontSize: '13px' }}>{erroFormulario}</div>}
                 {!carregandoFormulario && !erroFormulario && formularioSelecionado && (

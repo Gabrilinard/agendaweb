@@ -1,4 +1,4 @@
-import { Calendar, Edit2, FileText, Wallet, X } from 'lucide-react';
+import { Calendar, Edit2, FileText, FolderOpen, Wallet, X } from 'lucide-react';
 import { getAvatarColor, getInitials } from '../../../utils/avatar';
 import { parseDia } from '../../../utils/formatters';
 import {
@@ -97,6 +97,7 @@ const ConsultaCard = ({
   enviandoAvaliacao,
   avaliacoesFeitas,
   onVerFormulario,
+  onVerExames,
   onEditar,
   onCancelar,
   onConfirmarCancelamento,
@@ -167,6 +168,11 @@ const ConsultaCard = ({
               {!isPast && (
                 <ActionBtn onClick={() => onVerFormulario(c)}>
                   <FileText size={14} /> Formulário
+                </ActionBtn>
+              )}
+              {isPaciente && !isPast && (
+                <ActionBtn onClick={() => onVerExames(c)}>
+                  <FolderOpen size={14} /> Exames
                 </ActionBtn>
               )}
               {!isRescheduled && !isPast && !faltaMenosDe48h && (

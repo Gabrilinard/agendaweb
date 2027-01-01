@@ -6,6 +6,7 @@ import Header from '../../components/Header';
 import { useAuth } from '../../contexts/AuthContext';
 import ConsultaCard from './components/ConsultaCard';
 import EditDrawer from './components/EditDrawer';
+import ExamesDrawer from './components/ExamesDrawer';
 import FormDrawer from './components/FormDrawer';
 import VagaPendenteAlert from './components/VagaPendenteAlert';
 import { useAvaliacao } from './hooks/useAvaliacao';
@@ -37,6 +38,7 @@ const MinhasConsultas = () => {
   const { user, viewMode } = useAuth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('proximas');
+  const [consultaDosExames, setConsultaDosExames] = useState(null);
   const isPacienteView = user?.tipoUsuario !== 'profissional' || viewMode === 'paciente';
 
   const avaliacao = useAvaliacao();
@@ -76,6 +78,7 @@ const MinhasConsultas = () => {
     enviandoAvaliacao: avaliacao.enviandoAvaliacao,
     avaliacoesFeitas: avaliacao.avaliacoesFeitas,
     onVerFormulario: formulario.handleVerFormulario,
+    onVerExames: setConsultaDosExames,
     onEditar: edit.handleEditar,
     onCancelar: consultas.handleCancelar,
     onConfirmarCancelamento: consultas.handleConfirmarCancelamento,
@@ -138,6 +141,8 @@ const MinhasConsultas = () => {
         loadingForm={formulario.loadingForm}
         formData={formulario.formData}
       />
+
+      {consultaDosExames && <ExamesDrawer consulta={consultaDosExames} onClose={() => setConsultaDosExames(null)} />}
 
       <EditDrawer
         open={edit.editDrawerOpen}
