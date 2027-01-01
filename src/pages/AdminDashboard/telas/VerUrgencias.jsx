@@ -3,7 +3,9 @@ import { CalendarClock, CalendarDays, ChevronDown, ChevronUp, Clock, Download, M
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { formatarDataBrasil } from '../../../utils/formatters';
+import { ordenarPorPrioridade } from '../../../utils/prioridade';
 import { AlertasDaConsulta, EtiquetasSaude } from '../components/AlertasSaude';
+import { EscolherPrioridade, EtiquetaPrioridade } from '../components/Prioridade';
 import RespostasTriagem from '../components/RespostasTriagem';
 
 const PagePad = styled.div`
@@ -161,12 +163,12 @@ const VerUrgencias = ({
   const tabAtiva = STATUS_TABS.find(t => t.key === statusTab) || STATUS_TABS[0];
 
   const buscaLower = busca.trim().toLowerCase();
-  const urgencias = urgenciasBase.filter(r => {
+  const urgencias = ordenarPorPrioridade(urgenciasBase.filter(r => {
     if (!tabAtiva.match(r)) return false;
     if (!buscaLower) return true;
     const nome = `${r.nome || ''} ${r.sobrenome || ''}`.toLowerCase();
     return nome.includes(buscaLower) || (r.email || '').toLowerCase().includes(buscaLower) || (r.telefone || '').includes(buscaLower);
-  });
+  }));
   const detalhes = urgencias.find(r => r.id === selectedId) || null;
 
   useEffect(() => {
@@ -240,6 +242,7 @@ const VerUrgencias = ({
           <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#1a1a1a', margin: 0 }}>Urgências</h1>
           <p style={{ color: '#888', fontSize: '13px', margin: '4px 0 0' }}>
             {totalAtivas > 0 ? `${totalAtivas} urgência${totalAtivas > 1 ? 's' : ''} ativa${totalAtivas > 1 ? 's' : ''}` : 'Nenhuma urgência ativa'}
+            {urgencias.length > 1 && ' · Ordem: prioridade e, depois, quem espera há mais tempo'}
           </p>
         </div>
         <div style={{ position: 'relative' }}>
@@ -322,6 +325,7 @@ const VerUrgencias = ({
                       <span style={{ background: '#FFF3EE', color: '#E8611A', borderRadius: '6px', padding: '3px 8px', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Zap size={10} /> Urgente
                       </span>
+                      <EtiquetaPrioridade nivel={r.prioridade} />
                       {r.modalidade && (
                         <span style={{ background: '#E8F5EF', color: '#1B4D3E', borderRadius: '6px', padding: '3px 8px', fontSize: '11px', fontWeight: '700' }}>
                           {r.modalidade.charAt(0).toUpperCase()}{r.modalidade.slice(1)}
@@ -338,7 +342,7 @@ const VerUrgencias = ({
                         </span>
                       )}
                     </div>
-                    <span style={{ fontSize: '11px', color: '#aaa' }}>URG-{r.id}</span>
+                    <span style={{ fontSize: '11px', color: '#aaa', whiteSpace: 'nowrap' }}>URG-{r.id}</span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
@@ -434,6 +438,11 @@ const VerUrgencias = ({
               </div>
 
               <AlertasDaConsulta alertas={detalhes.alertas_saude} style={{ padding: '12px 24px', borderBottom: '1px solid #F0EFE9', flexShrink: 0 }} />
+
+              <EscolherPrioridade
+                key={detalhes.id} reserva={detalhes} aoMudar={buscarReservas} aoFalhar={showError}
+                style={{ padding: '12px 24px', borderBottom: '1px solid #F0EFE9', flexShrink: 0 }}
+              />
 
               <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', overflowY: 'auto', flex: 1 }}>
                 {/* Descrição */}
