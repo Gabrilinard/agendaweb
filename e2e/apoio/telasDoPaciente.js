@@ -43,10 +43,13 @@ const respostaPara = async (campo) => {
   return 'Resposta de teste';
 };
 
-// Serve para o formulário de qualquer profissão: responde tudo o que estiver na tela.
+export const contarMais = (pagina) => pagina.getByRole('button', { name: 'Contar mais (opcional)' }).click();
+
+// Serve para o formulário de qualquer profissão: responde tudo, até o que é opcional.
 export const preencherFormulario = async (pagina) => {
   const formulario = pagina.locator('form');
   await expect(formulario).toBeVisible();
+  await contarMais(pagina);
   for (const lista of await formulario.locator('select:enabled').all()) {
     const opcoes = await lista.locator('option').evaluateAll((itens) => itens.map(({ value }) => value).filter(Boolean));
     await lista.selectOption(opcoes.at(-1));

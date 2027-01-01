@@ -1,12 +1,11 @@
 import { daquiA, paraISO } from '../apoio/datas.js';
 import { expect, test } from '../apoio/fixtures.js';
-import { abrirAgendaDe, abrirMinhasConsultas, enviarFormulario, pedirConsulta } from '../apoio/telasDoPaciente.js';
+import { abrirAgendaDe, abrirMinhasConsultas, contarMais, enviarFormulario, pedirConsulta } from '../apoio/telasDoPaciente.js';
 import { buscarSolicitacao } from '../apoio/telasDoProfissional.js';
 
 const PERGUNTAS_COM_NAO = [
-  'Sente dor nos dentes ou gengiva?', 'Sangramento gengival?', 'Sensibilidade (frio / quente)?', 'Uso de fio dental',
-  'Já fez tratamento de canal?', 'Uso de aparelho ortodôntico', 'Bruxismo (ranger os dentes)', 'Alergia a anestesia?',
-  'Uso de medicamentos anticoagulantes', 'Problemas cardíacos', 'Já fez alguma cirurgia?', 'Toma algum remédio todos os dias?',
+  'Sente dor nos dentes ou gengiva?', 'Alergia a anestesia?', 'Já fez alguma cirurgia?', 'Toma algum remédio todos os dias?',
+  'Usa remédio para afinar o sangue (anticoagulante)?',
   'Tem alergia a remédio, látex, alimento ou outra coisa?',
 ];
 
@@ -34,8 +33,6 @@ const larguraCortada = (resposta) => resposta.evaluate((elemento) => {
 
 const responderObrigatorias = async (pagina) => {
   await pagina.getByLabel('Motivo da consulta').fill('Limpeza');
-  await pagina.getByLabel('Frequência de escovação diária').selectOption('2x');
-  await pagina.getByLabel('Última consulta ao dentista').fill(paraISO(daquiA(-200)));
   for (const pergunta of PERGUNTAS_COM_NAO) await pagina.getByLabel(pergunta).selectOption('nao');
   await marcar(pagina, 'Doenças ou condições de saúde', 'Nenhuma').check();
   await marcar(pagina, 'Próteses ou implantes', 'Nenhuma').check();
@@ -53,17 +50,20 @@ test('dentista recebe as respostas completas, com os nomes das perguntas', async
   await pagina.getByLabel('Quais remédios?').fill('Losartana');
   await pagina.getByLabel('Tem alergia a remédio, látex, alimento ou outra coisa?').selectOption('sim');
   await pagina.getByLabel('Alergia a quê?').fill('Látex');
+  await contarMais(pagina);
+  await pagina.getByLabel('Frequência de escovação diária').selectOption('2x');
+  await pagina.getByLabel('Última consulta ao dentista').fill(paraISO(daquiA(-200)));
   await marcar(pagina, /^Doenças na família/, 'Câncer').check();
   await pagina.getByLabel('Fuma?').selectOption('Parei de fumar');
   await pagina.getByLabel('Data de nascimento').fill('1990-05-20');
   await enviarFormulario(pagina);
 
   const { odontologia, saudeGeral, familiaEHabitos, sobreVoce } = await respostasSalvas();
-  expect(odontologia).toMatchObject({ motivoConsulta: 'Limpeza', escovacaoFrequencia: '2x', problemasCardiacos: 'nao' });
+  expect(odontologia).toMatchObject({ motivoConsulta: 'Limpeza', escovacaoFrequencia: '2x', alergiaAnestesia: 'nao' });
   expect(saudeGeral).toEqual({
     comorbidades: ['Diabetes', 'Pressão alta'], proteses: ['Válvula no coração'],
     cirurgias: 'sim', cirurgiasDetalhe: 'Apendicite em 2019', medicamentos: 'sim', medicamentosDetalhe: 'Losartana',
-    alergias: 'sim', alergiasDetalhe: 'Látex',
+    alergias: 'sim', alergiasDetalhe: 'Látex', anticoagulantes: 'nao',
   });
   expect(familiaEHabitos).toEqual({ historicoFamiliar: ['Câncer'], fumo: 'Parei de fumar' });
   expect(sobreVoce).toEqual({ nascimento: '1990-05-20' });
@@ -89,7 +89,7 @@ test('só com as perguntas obrigatórias já dá para enviar', async ({ cenario,
   await enviarFormulario(pagina);
 
   const salvas = await respostasSalvas();
-  expect(salvas.saudeGeral).toEqual({ comorbidades: ['Nenhuma'], proteses: ['Nenhuma'], cirurgias: 'nao', medicamentos: 'nao', alergias: 'nao' });
+  expect(salvas.saudeGeral).toEqual({ comorbidades: ['Nenhuma'], proteses: ['Nenhuma'], cirurgias: 'nao', medicamentos: 'nao', anticoagulantes: 'nao', alergias: 'nao' });
   expect(salvas).not.toHaveProperty('sobreVoce');
 });
 

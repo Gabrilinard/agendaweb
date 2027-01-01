@@ -1,8 +1,10 @@
-import { useId } from 'react';
-import { opcoesDe } from '../../../utils/perguntas';
+import { Fragment, useId } from 'react';
+import { detalhesPedidos, opcoesDe } from '../../../utils/perguntas';
 import { CheckboxGroup, CheckboxLabel, Field, Input, Label, Select, TextArea } from '../style';
 
 const LARGURA_TOTAL = { gridColumn: '1 / -1' };
+// O mesmo limite da API para o perfil de saúde.
+const TAMANHO_DO_TEXTO = 1000;
 
 const Varias = ({ pergunta, marcadas = [], onMarcar }) => (
   <Field as="fieldset" style={{ ...LARGURA_TOTAL, border: 'none', margin: 0, padding: 0 }}>
@@ -19,9 +21,11 @@ const Varias = ({ pergunta, marcadas = [], onMarcar }) => (
 );
 
 const Campo = ({ pergunta, ...atributos }) => {
-  switch (pergunta.tipo) {
-    case 'texto': return <Input type="text" {...atributos} />;
-    case 'textoLongo': return <TextArea placeholder={pergunta.exemplo} {...atributos} />;
+  const { tipo = 'texto', exemplo, min, max, passo } = pergunta;
+  switch (tipo) {
+    case 'texto': return <Input type="text" placeholder={exemplo} maxLength={TAMANHO_DO_TEXTO} {...atributos} />;
+    case 'textoLongo': return <TextArea placeholder={exemplo} {...atributos} />;
+    case 'numero': return <Input type="number" placeholder={exemplo} min={min} max={max} step={passo} {...atributos} />;
     case 'data': return <Input type="date" {...atributos} />;
     default: return (
       <Select {...atributos}>
@@ -32,38 +36,32 @@ const Campo = ({ pergunta, ...atributos }) => {
   }
 };
 
-const Pergunta = ({ pergunta, respostas, onResponder, onMarcar }) => {
+const CampoComRotulo = ({ pergunta, respostas, obrigatoria, onResponder }) => {
   const idDoCampo = useId();
-  const { id, tipo, rotulo, obrigatoria, larga, detalhe } = pergunta;
-  if (tipo === 'varias') return <Varias pergunta={pergunta} marcadas={respostas[id]} onMarcar={onMarcar} />;
-
-  const pedeDetalhe = respostas[id] === 'sim';
+  const { id, rotulo, larga } = pergunta;
   return (
-    <>
-      <Field style={larga ? LARGURA_TOTAL : undefined}>
-        <Label htmlFor={idDoCampo}>{rotulo}</Label>
-        <Campo
-          id={idDoCampo}
-          pergunta={pergunta}
-          value={respostas[id] || ''}
-          onChange={({ target }) => onResponder(id, target.value)}
-          required={obrigatoria}
-        />
-      </Field>
-      {detalhe && (
-        <Field>
-          <Label htmlFor={`${idDoCampo}-detalhe`}>{detalhe.rotulo}</Label>
-          <Input
-            id={`${idDoCampo}-detalhe`}
-            value={pedeDetalhe ? respostas[detalhe.id] || '' : ''}
-            onChange={({ target }) => onResponder(detalhe.id, target.value)}
-            placeholder={pedeDetalhe ? '' : 'Não se aplica'}
-            disabled={!pedeDetalhe}
-            required={pedeDetalhe}
-          />
-        </Field>
-      )}
-    </>
+    <Field style={larga ? LARGURA_TOTAL : undefined}>
+      <Label htmlFor={idDoCampo}>{rotulo}</Label>
+      <Campo
+        id={idDoCampo}
+        pergunta={pergunta}
+        value={respostas[id] || ''}
+        onChange={({ target }) => onResponder(id, target.value)}
+        required={obrigatoria}
+      />
+    </Field>
+  );
+};
+
+const Pergunta = ({ pergunta, respostas, onResponder, onMarcar }) => {
+  if (pergunta.tipo === 'varias') return <Varias pergunta={pergunta} marcadas={respostas[pergunta.id]} onMarcar={onMarcar} />;
+  return (
+    <Fragment>
+      <CampoComRotulo pergunta={pergunta} respostas={respostas} obrigatoria={pergunta.obrigatoria} onResponder={onResponder} />
+      {detalhesPedidos(pergunta, respostas).map((detalhe) => (
+        <CampoComRotulo key={detalhe.id} pergunta={detalhe} respostas={respostas} obrigatoria={Boolean(detalhe.erro)} onResponder={onResponder} />
+      ))}
+    </Fragment>
   );
 };
 

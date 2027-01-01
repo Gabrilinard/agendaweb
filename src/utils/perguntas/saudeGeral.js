@@ -11,16 +11,18 @@ export const dataPassadaValida = (dia) => {
   return idade >= 0 && idade <= 120;
 };
 
-// Perguntas que não são só da odontologia: o perfil de saúde (3.1 do plano) vai reaproveitar.
+// As respostas destas duas seções podem ser guardadas no perfil de saúde, para não digitar de novo.
+// Pergunta nova aqui também entra em src/constants/perfilSaude.js, na API.
 export const SAUDE_GERAL = {
   grupo: 'saudeGeral',
   titulo: 'Sua saúde',
   icone: HeartPulse,
+  doPerfil: true,
   perguntas: [
     {
       id: 'comorbidades', tipo: 'varias', obrigatoria: true, rotulo: 'Doenças ou condições de saúde', erro: 'se tem alguma doença ou condição de saúde',
       opcoes: [
-        'Diabetes', 'Pressão alta', 'Asma ou bronquite', 'Problema de coagulação', 'Doença nos rins', 'Doença no fígado ou hepatite',
+        'Diabetes', 'Pressão alta', 'Colesterol alto', 'Problema no coração', 'Asma ou bronquite', 'Problema de coagulação', 'Doença nos rins', 'Doença no fígado ou hepatite',
         'Osteoporose', 'Epilepsia', 'Câncer (agora ou antes)', NENHUMA,
       ],
     },
@@ -38,16 +40,28 @@ export const SAUDE_GERAL = {
       detalhe: { id: 'medicamentosDetalhe', rotulo: 'Quais remédios?', erro: 'quais remédios toma' },
     },
     {
+      id: 'anticoagulantes', tipo: 'simNao', obrigatoria: true, rotulo: 'Usa remédio para afinar o sangue (anticoagulante)?', erro: 'se usa remédio para afinar o sangue',
+      detalhe: { id: 'anticoagulantesDetalhe', rotulo: 'Qual anticoagulante?', erro: 'qual anticoagulante usa' },
+    },
+    {
       id: 'alergias', tipo: 'simNao', obrigatoria: true, rotulo: 'Tem alergia a remédio, látex, alimento ou outra coisa?', erro: 'se tem alguma alergia',
       detalhe: { id: 'alergiasDetalhe', rotulo: 'Alergia a quê?', erro: 'a que tem alergia' },
     },
   ],
 };
 
+// Cada profissional recebe só o que a área dele precisa.
+export const saudeGeralCom = (...ids) => ({
+  ...SAUDE_GERAL,
+  perguntas: SAUDE_GERAL.perguntas.filter(({ id }) => ids.includes(id)),
+});
+
 export const FAMILIA_E_HABITOS = {
   grupo: 'familiaEHabitos',
-  titulo: 'Família e hábitos (opcional)',
+  titulo: 'Família e hábitos',
   icone: Leaf,
+  opcional: true,
+  doPerfil: true,
   perguntas: [
     {
       id: 'historicoFamiliar', tipo: 'varias', rotulo: 'Doenças na família (pais, irmãos ou avós)',
@@ -59,10 +73,13 @@ export const FAMILIA_E_HABITOS = {
   ],
 };
 
+export const PERGUNTAS_DO_PERFIL = [SAUDE_GERAL, FAMILIA_E_HABITOS];
+
 export const SOBRE_VOCE = {
   grupo: 'sobreVoce',
-  titulo: 'Sobre você (opcional)',
+  titulo: 'Sobre você',
   icone: UserRound,
+  opcional: true,
   perguntas: [
     {
       id: 'nascimento', tipo: 'data', rotulo: 'Data de nascimento',
