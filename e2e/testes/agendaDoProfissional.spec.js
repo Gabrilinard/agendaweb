@@ -52,9 +52,9 @@ test('vaga liberada é oferecida a outro paciente, que aceita', async ({ cenario
 
   const painel = await entrarComo(paula);
   await abrirNoPainel(painel, 'Vagas');
-  await expect(painel.getByText(`1. ${bia.nomeCompleto}`)).toBeVisible();
-  await painel.getByRole('button', { name: 'Notificar', exact: true }).click();
-  await expect(painel.getByRole('button', { name: 'Notificado' })).toBeVisible();
+  await expect(painel.getByRole('checkbox', { name: bia.nomeCompleto })).toBeVisible();
+  await painel.getByRole('button', { name: 'Oferecer este horário' }).click();
+  await expect(painel.getByText('Oferecido', { exact: true })).toBeVisible();
 
   const pagina = await entrarComo(bia);
   await abrirMinhasConsultas(pagina);

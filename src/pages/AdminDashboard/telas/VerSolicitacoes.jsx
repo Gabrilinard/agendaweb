@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, FileText, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
+import EtiquetaFormulario from '../../../components/EtiquetaFormulario';
 import { estaAberta, podeReabrir } from '../../../utils/statusReserva';
 import { AlertasDaConsulta, EtiquetasSaude } from '../components/AlertasSaude';
 import ConteudoFormulario from '../components/ConteudoFormulario';
@@ -382,6 +383,7 @@ const VerSolicitacoes = ({
                           🔔 Notificado
                         </span>
                       )}
+                      <EtiquetaFormulario reserva={r} />
                       {r.modalidade && (
                         <span style={{ background: '#E8F5EF', color: '#1B4D3E', borderRadius: '20px', padding: '3px 10px', fontSize: '11px', fontWeight: '700' }}>
                           {r.modalidade.charAt(0).toUpperCase()}{r.modalidade.slice(1)}

@@ -53,7 +53,11 @@ test('paciente confirma presença quando faltam menos de 48h', async ({ cenario,
 
   const pagina = await entrarComo(ana);
   await abrirMinhasConsultas(pagina);
-  await pagina.getByRole('button', { name: 'Confirmar presença' }).click();
+  await pagina.setViewportSize({ width: 360, height: 740 });
+  const confirmar = pagina.getByRole('button', { name: 'Confirmar presença' });
+  const { x, width } = await confirmar.boundingBox();
+  expect(x + width, 'o botão cabe na tela do celular').toBeLessThan(345);
+  await confirmar.click();
   await expect(pagina.getByText('✓ Presença confirmada')).toBeVisible();
 });
 

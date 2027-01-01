@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { CalendarDays, CalendarPlus, CheckCircle, ClipboardList, MapPin, Zap } from 'lucide-react';
 import styled from 'styled-components';
+import EtiquetaFormulario from '../../../components/EtiquetaFormulario';
+import PrimeirosPassosDoProfissional from '../../../components/PrimeirosPassos/DoProfissional';
 import { EtiquetasSaude, IconesSaude } from '../components/AlertasSaude';
 import NotificacoesBell from '../components/NotificacoesBell';
 import { EtiquetaPrioridade } from '../components/Prioridade';
@@ -621,7 +623,7 @@ const rotuloDoDia = (data, consultas) => (
 );
 
 // ── Home dashboard ───────────────────────────────────────────────────────────
-const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDataExibicao, irPara, user }) => {
+const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, irPara, user, onVerFormulario }) => {
   const CARD = { background: 'white', borderRadius: '14px', boxShadow: '0 1px 4px rgba(0,0,0,0.07)' };
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const hojeKey = toDayKey(hoje);
@@ -652,6 +654,8 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
           {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
         </p>
       </div>
+
+      {user?.id && <PrimeirosPassosDoProfissional key={user.id} user={user} irPara={irPara} style={{ marginBottom: '20px' }} />}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '14px', marginBottom: '24px' }}>
         {statCards.map(({ action, ...s }) => {
@@ -688,6 +692,10 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
                       <p style={{ margin: 0, fontWeight: '600', fontSize: '14px', color: '#1a1a1a' }}>{r.nome} {r.sobrenome}</p>
                       <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666' }}>{r.telefone || r.email}</p>
                       <EtiquetasSaude alertas={r.alertas_saude} style={{ marginTop: '5px' }} />
+                      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginTop: '6px' }}>
+                        <EtiquetaFormulario reserva={r} />
+                        <button onClick={() => onVerFormulario(r)} style={{ padding: '4px 10px', border: '1px solid #E0DFD9', borderRadius: '7px', background: '#F7F7F4', color: '#333', fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>Ver formulário</button>
+                      </div>
                     </div>
                     <span style={{ background: '#E8F5EF', color: '#1B4D3E', borderRadius: '7px', padding: '5px 10px', fontSize: '13px', fontWeight: '700' }}>{formatarHorarioBrasil(r.horario)}</span>
                   </div>
@@ -740,14 +748,14 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
   );
 };
 
-const Inicio = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDataExibicao, irPara, user, modoAgenda, horariosAtendimento, notificacoes, notificacoesCount, onAbrirNotificacoes }) => {
+const Inicio = ({ reservas, reservasPorData, formatarHorarioBrasil, irPara, user, onVerFormulario, modoAgenda, horariosAtendimento, notificacoes, notificacoesCount, onAbrirNotificacoes }) => {
   if (modoAgenda) return (
     <AgendaView
       reservas={reservas} formatarHorarioBrasil={formatarHorarioBrasil} irPara={irPara} horariosAtendimento={horariosAtendimento}
       notificacoes={notificacoes} notificacoesCount={notificacoesCount} onAbrirNotificacoes={onAbrirNotificacoes}
     />
   );
-  return <HomeView reservas={reservas} reservasPorData={reservasPorData} formatarHorarioBrasil={formatarHorarioBrasil} formatarDataExibicao={formatarDataExibicao} irPara={irPara} user={user} />;
+  return <HomeView reservas={reservas} reservasPorData={reservasPorData} formatarHorarioBrasil={formatarHorarioBrasil} irPara={irPara} user={user} onVerFormulario={onVerFormulario} />;
 };
 
 export default Inicio;

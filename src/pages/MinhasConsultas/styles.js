@@ -283,6 +283,7 @@ export const CardInfoArea = styled.div`
 
 export const ActionsRow = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
@@ -372,9 +373,9 @@ export const RescheduleBar = styled.div`
 
 export const ConfirmBtns = styled.div`
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-left: auto;
-  flex-shrink: 0;
 `;
 
 export const ConfirmYes = styled.button`

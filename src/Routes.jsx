@@ -3,6 +3,7 @@ import AcessoDaRota from "./components/Acessibilidade/AcessoDaRota";
 import { useAuth } from "./contexts/AuthContext";
 import AdminDashboard from "./pages/AdminDashboard";
 import Agendar from "./pages/Agendar";
+import ConfirmarPresenca from "./pages/ConfirmarPresenca";
 import Conta from "./pages/Conta";
 import EmpresasProfissionais from "./pages/EmpresasProfissionais";
 import Entrar from "./pages/Entrar";
@@ -32,6 +33,7 @@ const ProtectedRoute = ({ element }) => {
           <Route path="/urgencia" element={<Navigate to="/minhas-consultas" replace />} />
           <Route path="/profissionais" element={<EmpresasProfissionais />} />
           <Route path="/minhas-consultas" element={<MinhasConsultas />} />
+          <Route path="/confirmar-presenca" element={<ConfirmarPresenca />} />
           <Route path="/Formulario" element={<Formulario />} />
           <Route path="/EsqueciSenha" element={<ForgotPassword />} />
           <Route path="/ResetPassword" element={<ResetPassword />} />

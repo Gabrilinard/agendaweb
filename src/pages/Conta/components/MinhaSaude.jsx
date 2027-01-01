@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useNotification } from '../../../contexts/NotificationContext';
 import usePerfilSaude from '../../../hooks/usePerfilSaude';
 import { formatarDataExibicao } from '../../../utils/formatters';
@@ -63,6 +64,14 @@ const MinhaSaude = () => {
   const { perfil, carregando, guardar, apagar } = usePerfilSaude();
   const [editando, setEditando] = useState(false);
   const [confirmando, setConfirmando] = useState(false);
+  const { state } = useLocation();
+  const cartao = useRef(null);
+
+  useEffect(() => {
+    if (carregando || state?.irPara !== 'minha-saude') return;
+    setEditando(true);
+    cartao.current?.scrollIntoView();
+  }, [carregando, state?.irPara]);
 
   const handleApagar = async () => {
     try {
@@ -78,7 +87,7 @@ const MinhaSaude = () => {
   if (carregando) return null;
 
   return (
-    <CartaoSaude aria-label="Minha saúde">
+    <CartaoSaude ref={cartao} aria-label="Minha saúde">
       <SectionTitle as="h2">Minha saúde</SectionTitle>
       <Explicacao>
         {perfil

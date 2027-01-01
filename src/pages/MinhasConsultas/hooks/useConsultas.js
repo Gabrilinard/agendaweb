@@ -103,7 +103,7 @@ export const useConsultas = ({ onLoaded, isPacienteView = true } = {}) => {
     const consultaLiberada = consultas.find(c => c.id === liberandoId);
     try {
       await liberarVaga(liberandoId);
-      success('Horário liberado para outro paciente! Marque uma nova consulta ou escolha outro horário para esta.');
+      success('Horário liberado para outro paciente!');
       setLiberandoId(null);
       buscarConsultas();
 
@@ -115,6 +115,7 @@ export const useConsultas = ({ onLoaded, isPacienteView = true } = {}) => {
             categoria: consultaLiberada.tipoProfissionalRaw,
             profissionalId: consultaLiberada.profissional_id,
             modalidadeSugerida: consultaLiberada.modalidade,
+            reservaLiberadaId: consultaLiberada.id,
             diaSugerido: consultaLiberada.dia,
             horarioSugerido: consultaLiberada.horario,
           },

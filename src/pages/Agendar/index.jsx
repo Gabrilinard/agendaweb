@@ -5,6 +5,7 @@ import Header from '../../components/Header';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { formatarDataBrasil } from './utils/formatters';
+import AvisoHorarioLiberado from './components/AvisoHorarioLiberado';
 import EmergencyModal from './components/EmergencyModal';
 import ProfessionalInfo from './components/ProfessionalInfo';
 import ReservationForm from './components/ReservationForm';
@@ -50,6 +51,7 @@ const Agendar = () => {
         tipo,
         categoria,
         profissionalId: profissionalIdSugerido,
+        reservaLiberadaId,
         diaSugerido,
         horarioSugerido,
         modalidadeSugerida,
@@ -84,6 +86,8 @@ const Agendar = () => {
         fetchReservas,
         loading: reservasLoading
     } = useReservas(user, profissionalInfo?.id);
+
+    const consultaLiberada = reservas.find(({ id, status }) => id === reservaLiberadaId && status === 'liberado');
 
     const reservaActions = useReservaActions(user, fetchReservas, profissionalInfo, reservasProfissional);
 
@@ -244,43 +248,7 @@ const Agendar = () => {
                         ← Voltar para lista
                     </button>
 
-                    {diaSugerido && (
-                        <div style={{
-                            display: 'flex', alignItems: 'center', gap: '14px',
-                            background: 'linear-gradient(135deg, #FFF7F0, #FFEFE0)',
-                            border: '1.5px solid #FBD9A5', borderRadius: '12px',
-                            padding: '16px 20px', marginBottom: '20px',
-                            fontFamily: 'Figtree, sans-serif',
-                            boxShadow: '0 1px 4px rgba(0,0,0,0.05)',
-                        }}>
-                            <div style={{
-                                width: '38px', height: '38px', borderRadius: '10px', flexShrink: 0,
-                                background: '#FFE3C2', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                fontSize: '18px',
-                            }}>
-                                🗓️
-                            </div>
-                            <div>
-                                <p style={{ margin: 0, fontSize: '14.5px', fontWeight: '700', color: '#7A4100' }}>
-                                    Horário anterior liberado
-                                </p>
-                                <p style={{ margin: '2px 0 0', fontSize: '13px', color: '#9A5B14' }}>
-                                    Escolha abaixo um novo dia e horário para marcar sua consulta novamente, ou{' '}
-                                    <button
-                                        onClick={() => document.getElementById('reservation-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                                        style={{
-                                            background: 'none', border: 'none', padding: 0, margin: 0,
-                                            color: '#7A4100', fontWeight: '700', fontSize: '13px',
-                                            textDecoration: 'underline', cursor: 'pointer',
-                                            fontFamily: 'Figtree, sans-serif',
-                                        }}
-                                    >
-                                        role até o final da página para editar seu horário liberado
-                                    </button>.
-                                </p>
-                            </div>
-                        </div>
-                    )}
+                    {diaSugerido && <AvisoHorarioLiberado consulta={consultaLiberada} />}
 
                     <AvisoAgendaFechada periodos={profissionalInfo?.agendaFechada} />
 
@@ -310,7 +278,7 @@ const Agendar = () => {
                         />
                     </Container_Important>
 
-                    <div id="reservation-form">
+                    <div>
                         <ReservationList
                             reservas={reservas}
                             actions={reservaActions}
