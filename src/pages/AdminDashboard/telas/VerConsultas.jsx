@@ -3,6 +3,8 @@ import { CalendarDays, CalendarPlus, CheckCircle, ClipboardList, MapPin, Zap } f
 import styled from 'styled-components';
 import { EtiquetasSaude, IconesSaude } from '../components/AlertasSaude';
 import NotificacoesBell from '../components/NotificacoesBell';
+import { EtiquetaPrioridade } from '../components/Prioridade';
+import { ordenarPorPrioridade } from '../../../utils/prioridade';
 
 const TwoColGrid = styled.div`
   display: grid;
@@ -626,7 +628,7 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
     const d = p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : new Date(raw);
     d.setHours(0, 0, 0, 0); return d >= hoje;
   })());
-  const urgentes = reservas.filter(r => r.is_urgente && (r.status === 'pendente' || r.status === 'aguardando_confirmacao_paciente'));
+  const urgentes = ordenarPorPrioridade(reservas.filter(r => r.is_urgente && (r.status === 'pendente' || r.status === 'aguardando_confirmacao_paciente')));
   const hojeConfirmadas = (reservasPorData[hojeKey] || []).filter(r => CONFIRMADAS.has(r.status));
 
   const statCards = [
@@ -699,6 +701,7 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
               <div key={r.id} style={{ padding: '10px 18px', borderBottom: '1px solid #F7F7F4' }}>
                 <p style={{ margin: 0, fontWeight: '600', fontSize: '13px', color: '#1a1a1a' }}>{r.nome} {r.sobrenome}</p>
                 <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.descricao_urgencia || 'Sem descrição'}</p>
+                <div style={{ marginTop: r.prioridade ? '5px' : 0 }}><EtiquetaPrioridade nivel={r.prioridade} /></div>
                 <EtiquetasSaude alertas={r.alertas_saude} style={{ marginTop: '5px' }} />
               </div>
             ))}
