@@ -91,7 +91,7 @@ const AgendaTitle = styled.h1`
 `;
 
 const AgendaSubtitle = styled.p`
-  color: #888;
+  color: #666;
   font-size: 13px;
   margin: 4px 0 0;
   @media (max-width: 768px) { display: none; }
@@ -213,7 +213,7 @@ const RowAppt = ({ r, fmt }) => {
       padding: '4px 7px', overflow: 'hidden', cursor: 'pointer', boxSizing: 'border-box',
     }}>
       <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: c.color, lineHeight: 1.2 }}>{fmt(r.horario)} <IconesSaude alertas={r.alertas_saude} /></p>
-      <p style={{ margin: 0, fontSize: 11, color: c.color, opacity: 0.8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <p style={{ margin: 0, fontSize: 11, color: c.color, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {isLiberado ? STATUS_LABELS.liberado : `${r.nome} ${r.sobrenome ? r.sobrenome[0] + '.' : ''}`}
       </p>
     </div>
@@ -304,7 +304,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
             <div style={{ display: 'flex', background: 'white', borderRadius: '8px', border: '1px solid #E0DFD9', overflow: 'hidden' }}>
               {['Dia','Semana','Mês'].map(v => (
                 <button key={v} onClick={() => setViewMode(v.toLowerCase())}
-                  style={{ padding: '8px 14px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: viewMode === v.toLowerCase() ? '700' : '400', background: viewMode === v.toLowerCase() ? '#F0EFE9' : 'white', color: viewMode === v.toLowerCase() ? '#1a1a1a' : '#888', fontFamily: 'Figtree, sans-serif' }}>
+                  style={{ padding: '8px 14px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: viewMode === v.toLowerCase() ? '700' : '400', background: viewMode === v.toLowerCase() ? '#F0EFE9' : 'white', color: viewMode === v.toLowerCase() ? '#1a1a1a' : '#666', fontFamily: 'Figtree, sans-serif' }}>
                   {v}
                 </button>
               ))}
@@ -332,9 +332,9 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                 const count = (byDay[key] || []).length;
                 return (
                   <div key={i} style={{ flex: 1, textAlign: 'center', padding: '10px 0 12px', borderLeft: '1px solid #F0EFE9', background: isToday ? '#F0F9F6' : 'transparent' }}>
-                    <p style={{ margin: 0, fontSize: '11px', fontWeight: '700', color: isToday ? '#1B4D3E' : '#999', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{WEEK_LABELS[i]}</p>
+                    <p style={{ margin: 0, fontSize: '11px', fontWeight: '700', color: isToday ? '#1B4D3E' : '#666', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{WEEK_LABELS[i]}</p>
                     <p style={{ margin: '3px 0 2px', fontSize: '22px', fontWeight: '700', color: isToday ? '#1B4D3E' : '#1a1a1a', lineHeight: 1 }}>{day.getDate()}</p>
-                    <p style={{ margin: 0, fontSize: '11px', color: '#aaa' }}>{count > 0 ? `${count} consulta${count !== 1 ? 's' : ''}` : ''}</p>
+                    <p style={{ margin: 0, fontSize: '11px', color: '#666' }}>{count > 0 ? `${count} consulta${count !== 1 ? 's' : ''}` : ''}</p>
                   </div>
                 );
               })}
@@ -346,7 +346,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                   <div style={{ width: 64, flexShrink: 0, borderRight: '1px solid #F0EFE9' }}>
                     {rows.map(t => (
                       <div key={t} style={{ height: ROW_HEIGHT, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingRight: 8, boxSizing: 'border-box', borderBottom: '1px solid #F5F5F0' }}>
-                        <span style={{ fontSize: 11, color: '#bbb' }}>{formatDecimalHour(t)}</span>
+                        <span style={{ fontSize: 11, color: '#666' }}>{formatDecimalHour(t)}</span>
                       </div>
                     ))}
                   </div>
@@ -377,11 +377,11 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
             <div style={{ display: 'flex', borderBottom: '1.5px solid #E8E8E2', flexShrink: 0 }}>
               <div style={{ width: 64, flexShrink: 0 }} />
               <div style={{ flex: 1, textAlign: 'center', padding: '10px 0 12px', background: selectedDayKey === todayKey ? '#F0F9F6' : 'transparent' }}>
-                <p style={{ margin: 0, fontSize: '11px', fontWeight: '700', color: selectedDayKey === todayKey ? '#1B4D3E' : '#999', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                <p style={{ margin: 0, fontSize: '11px', fontWeight: '700', color: selectedDayKey === todayKey ? '#1B4D3E' : '#666', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   {selectedDay.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.','').toUpperCase()}
                 </p>
                 <p style={{ margin: '3px 0 2px', fontSize: '22px', fontWeight: '700', color: selectedDayKey === todayKey ? '#1B4D3E' : '#1a1a1a', lineHeight: 1 }}>{selectedDay.getDate()}</p>
-                <p style={{ margin: 0, fontSize: '11px', color: '#aaa' }}>
+                <p style={{ margin: 0, fontSize: '11px', color: '#666' }}>
                   {(byDay[selectedDayKey] || []).length > 0 ? `${(byDay[selectedDayKey] || []).length} consulta${(byDay[selectedDayKey] || []).length !== 1 ? 's' : ''}` : ''}
                 </p>
               </div>
@@ -394,7 +394,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                   <div style={{ width: 64, flexShrink: 0, borderRight: '1px solid #F0EFE9' }}>
                     {rows.map(t => (
                       <div key={t} style={{ height: ROW_HEIGHT, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingRight: 8, boxSizing: 'border-box', borderBottom: '1px solid #F5F5F0' }}>
-                        <span style={{ fontSize: 11, color: '#bbb' }}>{formatDecimalHour(t)}</span>
+                        <span style={{ fontSize: 11, color: '#666' }}>{formatDecimalHour(t)}</span>
                       </div>
                     ))}
                   </div>
@@ -429,7 +429,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1, overflowY: 'auto' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', borderBottom: '1px solid #F0EFE9', flexShrink: 0 }}>
                   {['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d => (
-                    <div key={d} style={{ textAlign: 'center', padding: '10px 0', fontSize: '11px', fontWeight: '700', color: '#999', textTransform: 'uppercase' }}>{d}</div>
+                    <div key={d} style={{ textAlign: 'center', padding: '10px 0', fontSize: '11px', fontWeight: '700', color: '#666', textTransform: 'uppercase' }}>{d}</div>
                   ))}
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', flex: 1 }}>
@@ -440,15 +440,15 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                     const isToday = cellKey === todayKey;
                     const cellReservas = byDay[cellKey] || [];
                     return (
-                      <div key={i} onClick={() => { setDayOffset(Math.round((cellDate - today) / 86400000)); setViewMode('dia'); }}
-                        style={{ padding: '6px 8px', borderBottom: '1px solid #F5F5F0', borderRight: '1px solid #F5F5F0', cursor: 'pointer', background: isToday ? '#F0F9F6' : 'white', minHeight: 80 }}>
+                      <button type="button" key={i} aria-label={rotuloDoDia(cellDate, cellReservas.length)} aria-current={isToday ? 'date' : undefined} onClick={() => { setDayOffset(Math.round((cellDate - today) / 86400000)); setViewMode('dia'); }}
+                        style={{ ...CELULA, padding: '6px 8px', borderBottom: '1px solid #F5F5F0', borderRight: '1px solid #F5F5F0', cursor: 'pointer', background: isToday ? '#F0F9F6' : 'white', minHeight: 80 }}>
                         <div style={{ width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: isToday ? '#1B4D3E' : 'transparent', color: isToday ? 'white' : '#1a1a1a', fontSize: '12px', fontWeight: isToday ? '700' : '400', marginBottom: 4 }}>{day}</div>
                         {cellReservas.slice(0,2).map((r, ri) => {
                           const c = getColor(r);
                           return <div key={ri} style={{ fontSize: '10px', color: c.color, background: c.bg, borderRadius: 3, padding: '1px 4px', marginBottom: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.horario ? String(r.horario).substring(0,5) : ''} <IconesSaude alertas={r.alertas_saude} /> {r.nome}</div>;
                         })}
-                        {cellReservas.length > 2 && <div style={{ fontSize: '10px', color: '#888' }}>+{cellReservas.length - 2}</div>}
-                      </div>
+                        {cellReservas.length > 2 && <div style={{ fontSize: '10px', color: '#666' }}>+{cellReservas.length - 2}</div>}
+                      </button>
                     );
                   })}
                 </div>
@@ -476,7 +476,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
             <div style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', borderBottom: '1px solid #F0EFE9', flexShrink: 0, background: '#FAFAFA' }}>
                 {['S','T','Q','Q','S','S','D'].map((d, i) => (
-                  <div key={i} style={{ textAlign: 'center', padding: '8px 0', fontSize: '11px', fontWeight: '700', color: '#bbb' }}>{d}</div>
+                  <div key={i} style={{ textAlign: 'center', padding: '8px 0', fontSize: '11px', fontWeight: '700', color: '#666' }}>{d}</div>
                 ))}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', flex: 1, overflowY: 'auto' }}>
@@ -487,11 +487,11 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                   const isToday = cellKey === todayKey;
                   const cellAppts = byDay[cellKey] || [];
                   return (
-                    <div key={i} onClick={() => { setMobileDayOffset(Math.round((cellDate - today) / 86400000)); setViewMode('semana'); }}
-                      style={{ padding: '6px 4px', borderBottom: '1px solid #F5F5F0', borderRight: '1px solid #F5F5F0', cursor: 'pointer', background: isToday ? '#F0F9F6' : 'white', minHeight: 52, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                    <button type="button" key={i} aria-label={rotuloDoDia(cellDate, cellAppts.length)} aria-current={isToday ? 'date' : undefined} onClick={() => { setMobileDayOffset(Math.round((cellDate - today) / 86400000)); setViewMode('semana'); }}
+                      style={{ ...CELULA, padding: '6px 4px', borderBottom: '1px solid #F5F5F0', borderRight: '1px solid #F5F5F0', cursor: 'pointer', background: isToday ? '#F0F9F6' : 'white', minHeight: 52, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                       <div style={{ width: 26, height: 26, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: isToday ? '#1B4D3E' : 'transparent', color: isToday ? 'white' : '#1a1a1a', fontSize: '13px', fontWeight: isToday ? '700' : '400' }}>{day}</div>
                       {cellAppts.length > 0 && <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#1B4D3E', marginTop: 3 }} />}
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -508,7 +508,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                 <p style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: '#1a1a1a', textTransform: 'capitalize' }}>
                   {mobileDay.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short' })}
                 </p>
-                <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#888' }}>
+                <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#666' }}>
                   {mobileDayReservas.length === 0 ? 'Sem consultas' : `${mobileDayReservas.length} consulta${mobileDayReservas.length !== 1 ? 's' : ''}`}
                 </p>
               </div>
@@ -522,7 +522,7 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                 <div style={{ width: 52, flexShrink: 0, borderRight: '1px solid #F0EFE9' }}>
                   {rows.map(t => (
                     <div key={t} style={{ height: ROW_HEIGHT, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingRight: 6, boxSizing: 'border-box', borderBottom: '1px solid #F5F5F0' }}>
-                      <span style={{ fontSize: 10, color: '#bbb' }}>{formatDecimalHour(t)}</span>
+                      <span style={{ fontSize: 10, color: '#666' }}>{formatDecimalHour(t)}</span>
                     </div>
                   ))}
                 </div>
@@ -559,12 +559,12 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                 const hasAppts = (byDay[key] || []).length > 0;
                 const offset = Math.round((d - today) / 86400000);
                 return (
-                  <div key={i} onClick={() => setMobileDayOffset(offset)}
-                    style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer', gap: '3px' }}>
-                    <span style={{ fontSize: '10px', fontWeight: '600', color: isSelected ? '#1B4D3E' : '#999' }}>{DAY_INIT[d.getDay()]}</span>
+                  <button type="button" key={i} aria-label={rotuloDoDia(d, (byDay[key] || []).length)} aria-pressed={isSelected} onClick={() => setMobileDayOffset(offset)}
+                    style={{ border: 'none', background: 'none', padding: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer', gap: '3px' }}>
+                    <span style={{ fontSize: '10px', fontWeight: '600', color: isSelected ? '#1B4D3E' : '#666' }}>{DAY_INIT[d.getDay()]}</span>
                     <div style={{ width: 34, height: 34, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: isSelected ? '#1B4D3E' : isToday ? '#E8F5EF' : 'transparent', color: isSelected ? 'white' : isToday ? '#1B4D3E' : '#333', fontSize: '15px', fontWeight: isSelected || isToday ? '700' : '400' }}>{d.getDate()}</div>
                     <div style={{ width: 4, height: 4, borderRadius: '50%', background: hasAppts ? (isSelected ? 'white' : '#1B4D3E') : 'transparent' }} />
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -572,14 +572,14 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
               <p style={{ margin: 0, fontSize: '13px', fontWeight: '700', color: '#1a1a1a', textTransform: 'capitalize' }}>
                 {mobileDay.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short' })}
               </p>
-              <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#888' }}>
+              <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#666' }}>
                 {mobileDayReservas.length === 0 ? 'Sem consultas' : `${mobileDayReservas.length} consulta${mobileDayReservas.length !== 1 ? 's' : ''}`}
               </p>
             </div>
           </div>
           <div style={{ overflowY: 'auto', flex: 1, borderTop: '1px solid #F0EFE9' }}>
             {mobileDayReservas.length === 0 ? (
-              <div style={{ padding: '36px 20px', textAlign: 'center', color: '#aaa' }}>
+              <div style={{ padding: '36px 20px', textAlign: 'center', color: '#666' }}>
                 <p style={{ margin: 0, fontSize: '14px', fontWeight: '500' }}>Nenhuma consulta neste dia</p>
               </div>
             ) : (
@@ -592,13 +592,13 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
                   <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', borderBottom: '1px solid #F7F7F4' }}>
                     <div style={{ width: '44px', textAlign: 'center', flexShrink: 0 }}>
                       <p style={{ margin: 0, fontSize: '13px', fontWeight: '700', color: c.color }}>{formatarHorarioBrasil(r.horario)}</p>
-                      {r.horarioFinal && <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#aaa' }}>{formatarHorarioBrasil(r.horarioFinal)}</p>}
+                      {r.horarioFinal && <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#666' }}>{formatarHorarioBrasil(r.horarioFinal)}</p>}
                     </div>
                     <div style={{ width: '3px', alignSelf: 'stretch', background: c.border, borderRadius: '3px', flexShrink: 0 }} />
                     <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: av.bg, color: av.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '12px', flexShrink: 0 }}>{initials}</div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p style={{ margin: 0, fontWeight: '600', fontSize: '14px', color: '#1a1a1a' }}>{r.nome} {r.sobrenome}</p>
-                      <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.telefone || r.email || ''}</p>
+                      <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.telefone || r.email || ''}</p>
                       <EtiquetasSaude alertas={r.alertas_saude} style={{ marginTop: '5px' }} />
                     </div>
                     <span style={{ background: c.bg, color: c.color, borderRadius: '20px', padding: '3px 9px', fontSize: '11px', fontWeight: '600', whiteSpace: 'nowrap', flexShrink: 0 }}>{statusLabel}</span>
@@ -613,6 +613,12 @@ const AgendaView = ({ reservas, formatarHorarioBrasil, irPara, horariosAtendimen
     </div>
   );
 };
+
+const CELULA = { borderTop: 'none', borderLeft: 'none', font: 'inherit', textAlign: 'left', display: 'flex', flexDirection: 'column', minWidth: 0 };
+
+const rotuloDoDia = (data, consultas) => (
+  `${data.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}, ${consultas || 'nenhuma'} ${consultas > 1 ? 'consultas' : 'consulta'}`
+);
 
 // ── Home dashboard ───────────────────────────────────────────────────────────
 const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDataExibicao, irPara, user }) => {
@@ -634,7 +640,7 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
   const statCards = [
     { label: 'Consultas hoje', value: hojeConfirmadas.length, icon: <CalendarDays size={16} color="#1B4D3E" />, color: '#1B4D3E', bg: '#E8F5EF' },
     { label: 'Novas solicitações', value: pendentes.length, icon: <ClipboardList size={16} color="#92400E" />, color: '#92400E', bg: '#FEF3C7', action: () => irPara('solicitacoes') },
-    { label: 'Urgências ativas', value: urgentes.length, icon: <Zap size={16} color="#E8611A" />, color: '#E8611A', bg: '#FFF3EE', action: () => irPara('urgencias') },
+    { label: 'Urgências ativas', value: urgentes.length, icon: <Zap size={16} color="#B93C0A" />, color: '#B93C0A', bg: '#FFF3EE', action: () => irPara('urgencias') },
     { label: 'Total confirmadas', value: confirmadas.length, icon: <CheckCircle size={16} color="#1D4ED8" />, color: '#1D4ED8', bg: '#DBEAFE' },
   ];
 
@@ -642,21 +648,24 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
     <HomeWrap>
       <div style={{ marginBottom: '24px' }}>
         <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#1a1a1a', margin: 0 }}>Olá, {user?.nome || 'Profissional'}</h1>
-        <p style={{ color: '#888', fontSize: '13px', margin: '4px 0 0' }}>
+        <p style={{ color: '#666', fontSize: '13px', margin: '4px 0 0' }}>
           {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
         </p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '14px', marginBottom: '24px' }}>
-        {statCards.map((s, i) => (
-          <div key={i} onClick={s.action} style={{ ...CARD, padding: '18px 20px', cursor: s.action ? 'pointer' : 'default' }}>
+        {statCards.map(({ action, ...s }) => {
+          const Cartao = action ? 'button' : 'div';
+          return (
+          <Cartao key={s.label} onClick={action} style={{ ...CARD, border: 'none', textAlign: 'left', padding: '18px 20px', cursor: action ? 'pointer' : 'default' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-              <span style={{ fontSize: '11px', fontWeight: '600', color: '#888', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{s.label}</span>
+              <span style={{ fontSize: '11px', fontWeight: '600', color: '#666', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{s.label}</span>
               <div style={{ background: s.bg, borderRadius: '8px', padding: '6px 8px', fontSize: '14px' }}>{s.icon}</div>
             </div>
             <p style={{ margin: 0, fontSize: '28px', fontWeight: '700', color: s.color }}>{s.value}</p>
-          </div>
-        ))}
+          </Cartao>
+          );
+        })}
       </div>
 
       <TwoColGrid>
@@ -666,7 +675,7 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
             <button onClick={() => irPara('agenda')} style={{ background: 'none', border: '1.5px solid #E0DFD9', borderRadius: '8px', padding: '5px 12px', fontSize: '12px', color: '#555', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>Ver tudo →</button>
           </div>
           {hojeConfirmadas.length === 0 ? (
-            <div style={{ padding: '32px 20px', textAlign: 'center', color: '#aaa', fontSize: '14px' }}>Nenhuma consulta confirmada para hoje</div>
+            <div style={{ padding: '32px 20px', textAlign: 'center', color: '#666', fontSize: '14px' }}>Nenhuma consulta confirmada para hoje</div>
           ) : (
             <div>
               {hojeConfirmadas.map(r => {
@@ -677,7 +686,7 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
                     <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: av.bg, color: av.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '12px', flexShrink: 0 }}>{initials}</div>
                     <div style={{ flex: 1 }}>
                       <p style={{ margin: 0, fontWeight: '600', fontSize: '14px', color: '#1a1a1a' }}>{r.nome} {r.sobrenome}</p>
-                      <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888' }}>{r.telefone || r.email}</p>
+                      <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666' }}>{r.telefone || r.email}</p>
                       <EtiquetasSaude alertas={r.alertas_saude} style={{ marginTop: '5px' }} />
                     </div>
                     <span style={{ background: '#E8F5EF', color: '#1B4D3E', borderRadius: '7px', padding: '5px 10px', fontSize: '13px', fontWeight: '700' }}>{formatarHorarioBrasil(r.horario)}</span>
@@ -691,21 +700,21 @@ const HomeView = ({ reservas, reservasPorData, formatarHorarioBrasil, formatarDa
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={CARD}>
             <div style={{ padding: '16px 18px 12px', borderBottom: '1px solid #F0EFE9', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Zap size={16} color="#E8611A" />
+              <Zap size={16} color="#B93C0A" />
               <h3 style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: '#1a1a1a' }}>Urgências</h3>
-              {urgentes.length > 0 && <span style={{ marginLeft: 'auto', background: '#E8611A', color: 'white', borderRadius: '10px', padding: '2px 7px', fontSize: '11px', fontWeight: '700' }}>{urgentes.length}</span>}
+              {urgentes.length > 0 && <span style={{ marginLeft: 'auto', background: '#C2410C', color: 'white', borderRadius: '10px', padding: '2px 7px', fontSize: '11px', fontWeight: '700' }}>{urgentes.length}</span>}
             </div>
             {urgentes.length === 0 ? (
-              <div style={{ padding: '20px', textAlign: 'center', color: '#aaa', fontSize: '13px' }}>Nenhuma urgência</div>
+              <div style={{ padding: '20px', textAlign: 'center', color: '#666', fontSize: '13px' }}>Nenhuma urgência</div>
             ) : urgentes.slice(0, 3).map(r => (
               <div key={r.id} style={{ padding: '10px 18px', borderBottom: '1px solid #F7F7F4' }}>
                 <p style={{ margin: 0, fontWeight: '600', fontSize: '13px', color: '#1a1a1a' }}>{r.nome} {r.sobrenome}</p>
-                <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.descricao_urgencia || 'Sem descrição'}</p>
+                <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.descricao_urgencia || 'Sem descrição'}</p>
                 <div style={{ marginTop: r.prioridade ? '5px' : 0 }}><EtiquetaPrioridade nivel={r.prioridade} /></div>
                 <EtiquetasSaude alertas={r.alertas_saude} style={{ marginTop: '5px' }} />
               </div>
             ))}
-            {urgentes.length > 3 && <button onClick={() => irPara('urgencias')} style={{ width: '100%', padding: '10px', background: 'none', border: 'none', color: '#E8611A', fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>Ver mais →</button>}
+            {urgentes.length > 3 && <button onClick={() => irPara('urgencias')} style={{ width: '100%', padding: '10px', background: 'none', border: 'none', color: '#B93C0A', fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>Ver mais →</button>}
           </div>
 
           <div style={CARD}>

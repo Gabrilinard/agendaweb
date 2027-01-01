@@ -197,11 +197,11 @@ const VerVagas = ({ reservas, formatarDataExibicao, formatarHorarioBrasil, user,
       <PagePad>
         <div style={{ marginBottom: '24px' }}>
           <h1 style={{ fontSize: '26px', fontWeight: '800', color: '#1a1a1a', margin: 0 }}>Vagas liberadas</h1>
-          <p style={{ color: '#888', fontSize: '14px', margin: '6px 0 0' }}>Horários liberados por pacientes para redistribuição.</p>
+          <p style={{ color: '#666', fontSize: '14px', margin: '6px 0 0' }}>Horários liberados por pacientes para redistribuição.</p>
         </div>
         <ExplicacaoVagas />
-        <div style={{ ...CARD, padding: '64px', textAlign: 'center', color: '#888' }}>
-          <Check size={32} color="#bbb" style={{ display: 'block', margin: '0 auto 12px' }} />
+        <div style={{ ...CARD, padding: '64px', textAlign: 'center', color: '#666' }}>
+          <Check size={32} color="#666" style={{ display: 'block', margin: '0 auto 12px' }} />
           <p style={{ margin: 0, fontSize: '15px', fontWeight: '500' }}>Nenhuma vaga liberada no momento</p>
           <p style={{ margin: '6px 0 0', fontSize: '13px' }}>Quando um paciente liberar um horário, aparecerá aqui.</p>
         </div>
@@ -213,7 +213,7 @@ const VerVagas = ({ reservas, formatarDataExibicao, formatarHorarioBrasil, user,
     <PagePad>
       <div style={{ marginBottom: '24px' }}>
         <h1 style={{ fontSize: '26px', fontWeight: '800', color: '#1a1a1a', margin: 0 }}>Vagas liberadas</h1>
-        <p style={{ color: '#888', fontSize: '14px', margin: '6px 0 0' }}>
+        <p style={{ color: '#666', fontSize: '14px', margin: '6px 0 0' }}>
           {vagas.length} vaga{vagas.length !== 1 ? 's' : ''} disponível{vagas.length !== 1 ? 'eis' : ''} — notifique um candidato para preencher.
         </p>
       </div>
@@ -236,7 +236,7 @@ const VerVagas = ({ reservas, formatarDataExibicao, formatarHorarioBrasil, user,
                   <p style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: '#1a1a1a' }}>
                     {formatarDataExibicao(dia)}
                   </p>
-                  <p style={{ margin: '2px 0 0', fontSize: '13px', color: '#888', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <p style={{ margin: '2px 0 0', fontSize: '13px', color: '#666', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Clock size={12} />
                     {formatarHorarioBrasil(reserva.horario)}{reserva.horarioFinal ? ` – ${formatarHorarioBrasil(reserva.horarioFinal)}` : ''}
                     &nbsp;·&nbsp;
@@ -289,9 +289,9 @@ const VerVagas = ({ reservas, formatarDataExibicao, formatarHorarioBrasil, user,
                 </div>
 
                 {loading ? (
-                  <div style={{ padding: '20px', textAlign: 'center', color: '#aaa', fontSize: '13px' }}>Carregando candidatos…</div>
+                  <div style={{ padding: '20px', textAlign: 'center', color: '#666', fontSize: '13px' }}>Carregando candidatos…</div>
                 ) : lista.length === 0 ? (
-                  <div style={{ padding: '20px', textAlign: 'center', color: '#aaa', fontSize: '13px' }}>
+                  <div style={{ padding: '20px', textAlign: 'center', color: '#666', fontSize: '13px' }}>
                     Nenhum candidato disponível para esta vaga.
                   </div>
                 ) : (
@@ -307,7 +307,7 @@ const VerVagas = ({ reservas, formatarDataExibicao, formatarHorarioBrasil, user,
                           <div style={{ flexShrink: 0 }}>
                             {c.is_urgente ? (
                               <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#FFF3EE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                <AlertCircle size={16} color="#E8611A" />
+                                <AlertCircle size={16} color="#B93C0A" />
                               </div>
                             ) : (
                               <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#E8F5EF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -322,12 +322,12 @@ const VerVagas = ({ reservas, formatarDataExibicao, formatarHorarioBrasil, user,
                                 {idx + 1}. {c.nome} {c.sobrenome}
                               </NomeCandidato>
                               {Boolean(c.is_urgente) && (
-                                <span style={{ background: '#E8611A', color: 'white', borderRadius: '10px', padding: '2px 7px', fontSize: '11px', fontWeight: '700', flexShrink: 0 }}>
+                                <span style={{ background: '#C2410C', color: 'white', borderRadius: '10px', padding: '2px 7px', fontSize: '11px', fontWeight: '700', flexShrink: 0 }}>
                                   Urgência
                                 </span>
                               )}
                             </NameRow>
-                            <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888', wordBreak: 'break-word' }}>
+                            <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666', wordBreak: 'break-word' }}>
                               {c.is_urgente
                                 ? (c.descricao_urgencia || 'Consulta urgente')
                                 : `${formatarDataExibicao(String(c.dia).split('T')[0])} às ${formatarHorarioBrasil(c.horario)}`}

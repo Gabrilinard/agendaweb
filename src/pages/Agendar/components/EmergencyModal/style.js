@@ -99,3 +99,28 @@ export const Ligar = styled.a`
   text-align: center;
   text-decoration: none;
 `;
+
+export const AreaDoAnexo = styled.button`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 20px 16px;
+  border: 2px dashed #ddd;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #333;
+  font: 500 13px 'Figtree', sans-serif;
+  cursor: pointer;
+
+  &:hover { border-color: #E8611A; }
+  strong { font-weight: 500; }
+  small { color: #2E7D32; font-size: 12px; }
+`;
+
+export const TextoDoAnexo = styled.p`
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 12px;
+`;

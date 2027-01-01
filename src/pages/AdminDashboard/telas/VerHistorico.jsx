@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Clock, Download, Search } from 'lucide-react';
 import styled from 'styled-components';
+import useDialogo from '../../../hooks/useDialogo';
 import { marcarAtendido, marcarAusente } from '../api';
 import { foiCancelada, podeMarcarPresenca } from '../../../utils/statusReserva';
 
@@ -53,7 +54,7 @@ const toDate = (v) => {
 };
 
 const getTipo = (r) => {
-  if (r.is_urgente) return { label: 'Urgência', bg: '#FFF3EE', color: '#E8611A' };
+  if (r.is_urgente) return { label: 'Urgência', bg: '#FFF3EE', color: '#B93C0A' };
   if (foiCancelada(r.status)) return { label: 'Cancelado', bg: '#FEE2E2', color: '#991B1B' };
   return { label: 'Consulta', bg: '#E8F5EF', color: '#1B4D3E' };
 };
@@ -72,10 +73,10 @@ const DESFECHO_STYLE = {
   Atendido: { bg: '#E8F5EF', color: '#1B4D3E' },
   'Falta marcar': { bg: '#FEF3C7', color: '#92400E' },
   Ausente: { bg: '#FEE2E2', color: '#991B1B' },
-  Cancelado: { bg: '#F3F1EC', color: '#888' },
+  Cancelado: { bg: '#F3F1EC', color: '#666' },
   'Vaga expirada': { bg: '#F3F1EC', color: '#666' },
-  Aguardando: { bg: '#FFF3EE', color: '#E8611A' },
-  '—': { bg: 'transparent', color: '#888' },
+  Aguardando: { bg: '#FFF3EE', color: '#B93C0A' },
+  '—': { bg: 'transparent', color: '#666' },
 };
 
 const DesfechoBadge = styled.span`
@@ -136,6 +137,7 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
   const [salvandoId, setSalvandoId] = useState(null);
   const [motivoModal, setMotivoModal] = useState(null); // reserva selecionada para marcar ausência
   const [motivoTexto, setMotivoTexto] = useState('');
+  const dialogo = useDialogo(Boolean(motivoModal), () => setMotivoModal(null));
 
   const handleAtendido = async (reserva) => {
     setSalvandoId(reserva.id);
@@ -209,7 +211,7 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <h1 style={{ fontSize: '26px', fontWeight: '800', color: '#1a1a1a', margin: 0 }}>Histórico de atendimentos</h1>
-          <p style={{ color: '#888', fontSize: '13px', margin: '4px 0 0' }}>Todas as consultas concluídas. Filtre por paciente, data ou tipo.</p>
+          <p style={{ color: '#666', fontSize: '13px', margin: '4px 0 0' }}>Todas as consultas concluídas. Filtre por paciente, data ou tipo.</p>
         </div>
         <button onClick={exportCSV} style={{
           display: 'flex', alignItems: 'center', gap: '8px', padding: '9px 18px',
@@ -223,14 +225,15 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
       {/* Filters */}
       <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ flex: 1, minWidth: '240px', position: 'relative' }}>
-          <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#aaa', pointerEvents: 'none', display: 'flex' }}><Search size={14} /></span>
-          <input
+          <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#666', pointerEvents: 'none', display: 'flex' }}><Search size={14} /></span>
+          <input aria-label="Buscar paciente ou desfecho"
             type="text" placeholder="Buscar paciente ou desfecho..."
             value={searchHistory} onChange={e => setSearchHistory(e.target.value)}
             style={{ width: '100%', padding: '10px 12px 10px 36px', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '13px', fontFamily: 'Figtree, sans-serif', outline: 'none', boxSizing: 'border-box', background: 'white' }}
           />
         </div>
         <select
+          aria-label="Período"
           value={dateFilter ?? 'null'}
           onChange={e => setDateFilter(e.target.value === 'null' ? null : parseInt(e.target.value))}
           style={{ padding: '10px 14px', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '13px', fontFamily: 'Figtree, sans-serif', background: 'white', cursor: 'pointer', color: '#333' }}
@@ -238,6 +241,7 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
           {DATE_FILTERS.map(f => <option key={f.label} value={f.days ?? 'null'}>{f.label}</option>)}
         </select>
         <select
+          aria-label="Tipo de atendimento"
           value={tipoFilter}
           onChange={e => setTipoFilter(e.target.value)}
           style={{ padding: '10px 14px', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '13px', fontFamily: 'Figtree, sans-serif', background: 'white', cursor: 'pointer', color: '#333' }}
@@ -251,8 +255,8 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
 
       {/* Table */}
       {filtradas.length === 0 ? (
-        <div style={{ ...CARD, padding: '64px', textAlign: 'center', color: '#888' }}>
-          <div style={{ marginBottom: '12px', display: 'flex', justifyContent: 'center' }}><Clock size={32} color="#bbb" /></div>
+        <div style={{ ...CARD, padding: '64px', textAlign: 'center', color: '#666' }}>
+          <div style={{ marginBottom: '12px', display: 'flex', justifyContent: 'center' }}><Clock size={32} color="#666" /></div>
           <p style={{ margin: 0, fontSize: '15px', fontWeight: '500' }}>Nenhum registro encontrado</p>
           <p style={{ margin: '6px 0 0', fontSize: '13px' }}>O histórico mostra consultas de datas anteriores</p>
         </div>
@@ -266,7 +270,7 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
             padding: '12px 20px', borderBottom: '1.5px solid #F0EFE9',
           }}>
             {['PACIENTE', 'DATA', 'TIPO', 'DESFECHO', 'DURAÇÃO', 'AÇÕES'].map((h, i) => (
-              <span key={i} style={{ fontSize: '11px', fontWeight: '700', color: '#aaa', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{h}</span>
+              <span key={i} style={{ fontSize: '11px', fontWeight: '700', color: '#666', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{h}</span>
             ))}
           </div>
 
@@ -319,7 +323,7 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
                 </div>
 
                 {/* Duração */}
-                <span style={{ fontSize: '13px', color: '#888' }}>{duracao}</span>
+                <span style={{ fontSize: '13px', color: '#666' }}>{duracao}</span>
 
                 {/* Actions */}
                 <div style={{ display: 'flex', gap: '6px' }}>
@@ -352,13 +356,13 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
 
       {motivoModal && (
         <ModalOverlay onClick={() => setMotivoModal(null)}>
-          <ModalBox onClick={e => e.stopPropagation()}>
+          <ModalBox {...dialogo} aria-label="Marcar ausência" onClick={e => e.stopPropagation()}>
             <h3 style={{ fontSize: '17px', fontWeight: '700', margin: '0 0 6px', color: '#1a1a1a' }}>Marcar ausência</h3>
-            <p style={{ fontSize: '12.5px', color: '#888', margin: '0 0 14px', lineHeight: 1.4 }}>
+            <p style={{ fontSize: '12.5px', color: '#666', margin: '0 0 14px', lineHeight: 1.4 }}>
               Confirma que {`${motivoModal.nome || ''} ${motivoModal.sobrenome || ''}`.trim()} não compareceu a esta consulta?
               Se o paciente já tinha confirmado presença, faltas repetidas podem bloquear novos agendamentos por 60 dias.
             </p>
-            <textarea
+            <textarea aria-label="Motivo da ausência (opcional)"
               value={motivoTexto}
               onChange={e => setMotivoTexto(e.target.value)}
               placeholder="Motivo da ausência (opcional)"
@@ -375,7 +379,7 @@ const VerHistorico = ({ reservas, searchHistory, setSearchHistory, formatarDataE
               </button>
               <button
                 onClick={() => setMotivoModal(null)}
-                style={{ padding: '10px 14px', background: 'none', border: '1px solid #E0DFD9', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', color: '#888', fontFamily: 'Figtree, sans-serif' }}
+                style={{ padding: '10px 14px', background: 'none', border: '1px solid #E0DFD9', borderRadius: '8px', fontSize: '14px', cursor: 'pointer', color: '#666', fontFamily: 'Figtree, sans-serif' }}
               >
                 Cancelar
               </button>

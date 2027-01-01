@@ -60,7 +60,7 @@ const ReservationItem = ({ reserva, actions }) => {
       onMouseLeave={e => { e.currentTarget.style.background = 'white'; e.currentTarget.style.borderColor = '#F0EFE9'; }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <CalendarDays size={18} color="#888" />
+        <CalendarDays size={18} color="#666" />
         <span style={{ fontSize: '14px', color: '#1a1a1a' }}>
           <strong>{formatarDataExibicao(reserva.dia)}</strong>
           {' às '}
@@ -114,7 +114,7 @@ const ReservationItem = ({ reserva, actions }) => {
             </button>}
             {podeCancelar(reserva.status) && <button
               onClick={() => desistirReserva(reserva)}
-              style={{ padding: '5px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#FEF2F2', color: '#dc3545', border: '1px solid #FECACA' }}
+              style={{ padding: '5px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', background: '#FEF2F2', color: '#B91C1C', border: '1px solid #FECACA' }}
             >
               Cancelar
             </button>}
@@ -122,7 +122,7 @@ const ReservationItem = ({ reserva, actions }) => {
         )}
 
         {reserva.status === 'negado' && reserva.motivoNegacao && (
-          <span style={{ fontSize: '12px', color: '#888' }}>
+          <span style={{ fontSize: '12px', color: '#666' }}>
             Motivo: {reserva.motivoNegacao}
           </span>
         )}
@@ -143,8 +143,8 @@ const ReservationItem = ({ reserva, actions }) => {
               required
             />
           </DatePickerWrapper>
-          <Label>Horário:</Label>
-          <Select
+          <Label htmlFor="horario">Horário:</Label>
+          <Select id="horario"
             value={novoHorario || ''}
             onChange={(e) => setNovoHorario(e.target.value)}
             disabled={!horariosDisponiveis || horariosDisponiveis.length === 0}
@@ -161,10 +161,10 @@ const ReservationItem = ({ reserva, actions }) => {
             )}
           </Select>
           <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
-            <Button onClick={handleSalvarEdicao} style={{ backgroundColor: '#4CAF50', color: 'white' }}>
+            <Button onClick={handleSalvarEdicao} style={{ backgroundColor: '#2E7D32', color: 'white' }}>
               Salvar
             </Button>
-            <Button onClick={() => actions.setReservaEditando(null)} style={{ backgroundColor: '#f44336', color: 'white' }}>
+            <Button onClick={() => actions.setReservaEditando(null)} style={{ backgroundColor: '#C62828', color: 'white' }}>
               Cancelar
             </Button>
           </div>

@@ -132,7 +132,7 @@ test('horários diferentes escolhidos no cadastro continuam iguais depois de edi
 
   await formulario.getByRole('button', { name: 'Personalizado' }).click();
   for (const dia of ['Terça', 'Quarta', 'Quinta', 'Sexta']) {
-    await formulario.locator('span').filter({ hasText: dia }).getByRole('button', { name: '×' }).click();
+    await formulario.getByRole('button', { name: `Remover ${dia}` }).click();
   }
   await formulario.locator('select').filter({ hasText: 'Adicionar dia...' }).selectOption('Sábado');
   await formulario.getByPlaceholder('HH:MM').last().fill('09:30');

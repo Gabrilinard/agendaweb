@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { putExamesDaConsulta } from '../../../api/exames';
 import EscolherExames from '../../../components/Exames/EscolherExames';
 import { useNotification } from '../../../contexts/NotificationContext';
+import useDialogo from '../../../hooks/useDialogo';
 import useExames from '../../../hooks/useExames';
 import { BotaoDeTexto, Explicacao } from '../../Formulario/style';
 import { CloseBtn, Drawer, DrawerHeader, DrawerTitle, Overlay, SaveBtn } from '../styles';
@@ -18,6 +19,7 @@ const ExamesDrawer = ({ consulta, onClose }) => {
   const { exames, carregando, falhou } = useExames();
   const [mudados, setMudados] = useState(null);
   const [salvando, setSalvando] = useState(false);
+  const dialogo = useDialogo(true, onClose);
   const escolhidos = mudados ?? idsDaConsulta(exames, consulta.id);
 
   const handleSalvar = async () => {
@@ -35,7 +37,7 @@ const ExamesDrawer = ({ consulta, onClose }) => {
   return (
     <>
       <Overlay $open onClick={onClose} />
-      <Drawer $open role="dialog" aria-label="Exames da consulta">
+      <Drawer $open {...dialogo} aria-label="Exames da consulta">
         <DrawerHeader>
           <DrawerTitle>Exames da consulta</DrawerTitle>
           <CloseBtn onClick={onClose} aria-label="Fechar"><X size={20} /></CloseBtn>

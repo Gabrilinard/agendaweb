@@ -15,7 +15,7 @@ export const PageWrapper = styled.div`
   min-height: 100vh;
 `;
 
-export const Content = styled.div`
+export const Content = styled.main`
   flex: 1;
   display: flex;
   justify-content: center;
@@ -127,7 +127,7 @@ export const Input = styled.input`
   }
 
   &::placeholder {
-    color: #b8c4be;
+    color: #66736D;
   }
 `;
 
@@ -157,7 +157,7 @@ export const TextArea = styled.textarea`
   }
 
   &::placeholder {
-    color: #b8c4be;
+    color: #66736D;
   }
 `;
 
@@ -227,7 +227,8 @@ export const CheckboxLabel = styled.label`
   }
 `;
 
-export const AttachmentBox = styled.div`
+export const AttachmentBox = styled.button`
+  width: 100%;
   border: 1.5px dashed ${BD};
   border-radius: 8px;
   padding: 16px;
@@ -242,7 +243,7 @@ export const AttachmentBox = styled.div`
 `;
 
 export const AttachmentHint = styled.p`
-  color: #8a938e;
+  color: #5F6964;
   font-size: 12px;
   margin: 4px 0 0;
   font-family: 'Figtree', sans-serif;

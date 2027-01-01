@@ -43,7 +43,7 @@ const EditarMapa = ({
     <PageWrapper>
       <div style={{ marginBottom: '24px' }}>
         <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#1a1a1a', margin: 0 }}>Editar Localização</h1>
-        <p style={{ color: '#888', fontSize: '13px', margin: '4px 0 0' }}>Clique no mapa para definir sua localização de atendimento</p>
+        <p style={{ color: '#666', fontSize: '13px', margin: '4px 0 0' }}>Clique no mapa para definir sua localização de atendimento</p>
       </div>
 
       <TwoColGrid>
@@ -72,15 +72,15 @@ const EditarMapa = ({
                   </p>
                 </div>
               ) : (
-                <div style={{ padding: '14px', background: '#F7F7F4', borderRadius: '8px', textAlign: 'center', color: '#888', fontSize: '13px', marginBottom: '14px' }}>
+                <div style={{ padding: '14px', background: '#F7F7F4', borderRadius: '8px', textAlign: 'center', color: '#666', fontSize: '13px', marginBottom: '14px' }}>
                   Nenhuma localização selecionada.<br />Clique no mapa ao lado.
                 </div>
               )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', fontWeight: '600', color: '#555', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>UF / Estado</label>
-                  <input
+                  <label htmlFor="uf-estado" style={{ fontSize: '12px', fontWeight: '600', color: '#555', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>UF / Estado</label>
+                  <input id="uf-estado"
                     type="text"
                     value={editUfRegiao}
                     onChange={e => setEditUfRegiao(e.target.value)}
@@ -89,8 +89,8 @@ const EditarMapa = ({
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '12px', fontWeight: '600', color: '#555', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Cidade</label>
-                  <input
+                  <label htmlFor="cidade" style={{ fontSize: '12px', fontWeight: '600', color: '#555', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Cidade</label>
+                  <input id="cidade"
                     type="text"
                     value={editCidade}
                     onChange={e => setEditCidade(e.target.value)}

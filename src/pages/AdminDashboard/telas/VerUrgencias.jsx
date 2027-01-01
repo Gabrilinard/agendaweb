@@ -240,16 +240,16 @@ const VerUrgencias = ({
       <div style={{ marginBottom: '16px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#1a1a1a', margin: 0 }}>Urgências</h1>
-          <p style={{ color: '#888', fontSize: '13px', margin: '4px 0 0' }}>
+          <p style={{ color: '#666', fontSize: '13px', margin: '4px 0 0' }}>
             {totalAtivas > 0 ? `${totalAtivas} urgência${totalAtivas > 1 ? 's' : ''} ativa${totalAtivas > 1 ? 's' : ''}` : 'Nenhuma urgência ativa'}
             {urgencias.length > 1 && ' · Ordem: prioridade e, depois, quem espera há mais tempo'}
           </p>
         </div>
         <div style={{ position: 'relative' }}>
-          <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#aaa', pointerEvents: 'none', display: 'flex' }}>
+          <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#666', pointerEvents: 'none', display: 'flex' }}>
             <Search size={14} />
           </span>
-          <input
+          <input aria-label="Buscar paciente"
             type="text"
             value={busca}
             onChange={e => setBusca(e.target.value)}
@@ -260,7 +260,7 @@ const VerUrgencias = ({
       </div>
 
       <div style={{ background: '#FFF3EE', border: '1px solid #FED7B0', borderRadius: '12px', padding: '14px 18px', marginBottom: '20px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-        <Zap size={18} color="#E8611A" style={{ flexShrink: 0, marginTop: '2px' }} />
+        <Zap size={18} color="#B93C0A" style={{ flexShrink: 0, marginTop: '2px' }} />
         <p style={{ margin: 0, fontSize: '13px', color: '#7A3510', lineHeight: '1.6' }}>
           <strong>O que é uma urgência?</strong> É a solicitação de um paciente com um caso mais grave, que precisa ser atendido o quanto antes, mas que não quer (ou não precisa) recorrer a um pronto-socorro/emergência hospitalar.
           Toda solicitação marcada assim pelo paciente cai nesta aba, ainda pendente de confirmação sua.
@@ -276,12 +276,13 @@ const VerUrgencias = ({
           return (
             <button
               key={t.key}
+              aria-pressed={active}
               onClick={() => setStatusTab(t.key)}
               style={{
                 padding: '7px 14px', borderRadius: '99px',
                 border: active ? '1.5px solid #E8611A' : '1.5px solid #E0DFD9',
                 background: active ? '#FFF3EE' : 'white',
-                color: active ? '#E8611A' : '#555',
+                color: active ? '#B93C0A' : '#555',
                 fontSize: '12.5px', fontWeight: active ? '700' : '500',
                 cursor: 'pointer', fontFamily: 'Figtree, sans-serif', transition: 'all 0.12s',
               }}
@@ -293,8 +294,8 @@ const VerUrgencias = ({
       </div>
 
       {urgencias.length === 0 ? (
-        <div style={{ ...CARD, padding: '64px', textAlign: 'center', color: '#888' }}>
-          <Zap size={36} color="#E8611A" style={{ marginBottom: '14px' }} />
+        <div style={{ ...CARD, padding: '64px', textAlign: 'center', color: '#666' }}>
+          <Zap size={36} color="#B93C0A" style={{ marginBottom: '14px' }} />
           <p style={{ margin: 0, fontSize: '15px', fontWeight: '500' }}>
             {urgenciasBase.length === 0 ? 'Sem urgências no momento' : 'Nenhuma urgência encontrada'}
           </p>
@@ -322,7 +323,7 @@ const VerUrgencias = ({
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                      <span style={{ background: '#FFF3EE', color: '#E8611A', borderRadius: '6px', padding: '3px 8px', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ background: '#FFF3EE', color: '#B93C0A', borderRadius: '6px', padding: '3px 8px', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Zap size={10} /> Urgente
                       </span>
                       <EtiquetaPrioridade nivel={r.prioridade} />
@@ -342,7 +343,7 @@ const VerUrgencias = ({
                         </span>
                       )}
                     </div>
-                    <span style={{ fontSize: '11px', color: '#aaa', whiteSpace: 'nowrap' }}>URG-{r.id}</span>
+                    <span style={{ fontSize: '11px', color: '#666', whiteSpace: 'nowrap' }}>URG-{r.id}</span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
@@ -350,7 +351,7 @@ const VerUrgencias = ({
                       {initials}
                     </div>
                     <div>
-                      <p style={{ margin: 0, fontWeight: '700', fontSize: '14px', color: '#1a1a1a' }}>{fullName}</p>
+                      <button type="button" aria-pressed={selected} onClick={() => setSelectedId(r.id)} style={{ border: 'none', background: 'none', padding: 0, textAlign: 'left', cursor: 'pointer', fontWeight: '700', fontSize: '14px', color: '#1a1a1a' }}>{fullName}</button>
                     </div>
                   </div>
 
@@ -363,9 +364,9 @@ const VerUrgencias = ({
                   )}
 
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontSize: '12px', color: '#aaa' }}>{formatElapsedMin(elapsed)}</span>
+                    <span style={{ fontSize: '12px', color: '#666' }}>{formatElapsedMin(elapsed)}</span>
                     {timer && (
-                      <span style={{ fontSize: '13px', fontWeight: '700', color: '#E8611A', fontVariantNumeric: 'tabular-nums' }}>
+                      <span style={{ fontSize: '13px', fontWeight: '700', color: '#B93C0A', fontVariantNumeric: 'tabular-nums' }}>
                         {timer}
                       </span>
                     )}
@@ -411,7 +412,7 @@ const VerUrgencias = ({
                       <h2 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: '#1a1a1a' }}>
                         {detalhes.nome} {detalhes.sobrenome}
                       </h2>
-                      <span style={{ background: '#FFF3EE', color: '#E8611A', borderRadius: '6px', padding: '3px 10px', fontSize: '12px', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ background: '#FFF3EE', color: '#B93C0A', borderRadius: '6px', padding: '3px 10px', fontSize: '12px', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                         <Zap size={11} /> Urgente
                       </span>
                       {detalhes.modalidade && (
@@ -430,7 +431,7 @@ const VerUrgencias = ({
                         </span>
                       )}
                     </div>
-                    <p style={{ margin: '3px 0 0', fontSize: '13px', color: '#888' }}>
+                    <p style={{ margin: '3px 0 0', fontSize: '13px', color: '#666' }}>
                       {detalhes.email || ''} · URG-{detalhes.id} · {formatElapsedMin(getElapsedSeconds(detalhes, now))}
                     </p>
                   </div>
@@ -447,7 +448,7 @@ const VerUrgencias = ({
               <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', overflowY: 'auto', flex: 1 }}>
                 {/* Descrição */}
                 <div>
-                  <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#888', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Descrição do paciente</p>
+                  <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#666', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Descrição do paciente</p>
                   <p style={{ margin: 0, fontSize: '14px', color: '#1a1a1a', lineHeight: '1.7', whiteSpace: 'pre-wrap' }}>
                     {detalhes.descricao_urgencia || 'Sem descrição'}
                   </p>
@@ -459,22 +460,22 @@ const VerUrgencias = ({
                 {detalhes.status === 'pendente' && detalhes.modalidade_urgencia === 'profissional_escolhe' ? (
                   detalhes.turno_urgencia && (
                     <div>
-                      <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#888', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Turno preferido</p>
+                      <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#666', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Turno preferido</p>
                       <span style={{ background: '#F7F7F4', borderRadius: '8px', padding: '8px 14px', fontSize: '13px', color: '#333', fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <Clock size={13} color="#888" /> {detalhes.turno_urgencia}
+                        <Clock size={13} color="#666" /> {detalhes.turno_urgencia}
                       </span>
                     </div>
                   )
                 ) : detalhes.dia && (
                   <div>
-                    <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#888', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Data/horário preferido</p>
+                    <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#666', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Data/horário preferido</p>
                     <div style={{ display: 'flex', gap: '10px' }}>
                       <span style={{ background: '#F7F7F4', borderRadius: '8px', padding: '8px 14px', fontSize: '13px', color: '#333', fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <CalendarDays size={13} color="#888" /> {formatarDataExibicao(detalhes.dia)}
+                        <CalendarDays size={13} color="#666" /> {formatarDataExibicao(detalhes.dia)}
                       </span>
                       {detalhes.horario && (
                         <span style={{ background: '#F7F7F4', borderRadius: '8px', padding: '8px 14px', fontSize: '13px', color: '#333', fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                          <Clock size={13} color="#888" /> {formatarHorarioBrasil(detalhes.horario)}
+                          <Clock size={13} color="#666" /> {formatarHorarioBrasil(detalhes.horario)}
                         </span>
                       )}
                     </div>
@@ -484,7 +485,7 @@ const VerUrgencias = ({
                 {/* Modalidade e valor */}
                 {(detalhes.modalidade || detalhes.valor) && (
                   <div>
-                    <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#888', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Modalidade solicitada</p>
+                    <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#666', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Modalidade solicitada</p>
                     <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                       {detalhes.modalidade && (
                         <span style={{ background: '#E8F5EF', color: '#1B4D3E', borderRadius: '8px', padding: '8px 14px', fontSize: '13px', fontWeight: '600' }}>
@@ -502,16 +503,16 @@ const VerUrgencias = ({
 
                 {/* Contato */}
                 <div>
-                  <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#888', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Contato</p>
+                  <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#666', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Contato</p>
                   <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                     {detalhes.telefone && (
                       <span style={{ background: '#F7F7F4', borderRadius: '8px', padding: '8px 14px', fontSize: '13px', color: '#333', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <Smartphone size={13} color="#888" /> {detalhes.telefone}
+                        <Smartphone size={13} color="#666" /> {detalhes.telefone}
                       </span>
                     )}
                     {detalhes.email && (
                       <span style={{ background: '#F7F7F4', borderRadius: '8px', padding: '8px 14px', fontSize: '13px', color: '#333', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <Mail size={13} color="#888" /> {detalhes.email}
+                        <Mail size={13} color="#666" /> {detalhes.email}
                       </span>
                     )}
                   </div>
@@ -520,16 +521,16 @@ const VerUrgencias = ({
                 {/* Anexo */}
                 {detalhes.arquivo_urgencia && (
                   <div>
-                    <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#888', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Anexos</p>
+                    <p style={{ margin: '0 0 8px', fontSize: '11px', fontWeight: '700', color: '#666', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Anexos</p>
                     <a
                       href={/^https?:\/\//.test(detalhes.arquivo_urgencia) ? detalhes.arquivo_urgencia : `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}${detalhes.arquivo_urgencia}`}
                       target="_blank" rel="noopener noreferrer"
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '10px 14px', border: '1.5px solid #E0DFD9', borderRadius: '8px', textDecoration: 'none', color: '#333', fontSize: '13px', fontWeight: '500', background: 'white' }}
                     >
-                      <Download size={16} color="#888" />
+                      <Download size={16} color="#666" />
                       <div>
                         <p style={{ margin: 0, fontWeight: '600', fontSize: '13px' }}>Arquivo anexado</p>
-                        <p style={{ margin: 0, fontSize: '11px', color: '#aaa' }}>Clique para abrir</p>
+                        <p style={{ margin: 0, fontSize: '11px', color: '#666' }}>Clique para abrir</p>
                       </div>
                     </a>
                   </div>
@@ -583,8 +584,8 @@ const VerUrgencias = ({
                   {showAjuste && (
                     <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'flex-end', marginTop: '14px', paddingTop: '14px', borderTop: '1px solid #9DD8CC' }}>
                       <div>
-                        <label style={{ fontSize: '11px', fontWeight: '700', color: '#1B4D3E', display: 'block', marginBottom: '4px' }}>DATA</label>
-                        <input
+                        <label htmlFor="data" style={{ fontSize: '11px', fontWeight: '700', color: '#1B4D3E', display: 'block', marginBottom: '4px' }}>DATA</label>
+                        <input id="data"
                           type="date"
                           value={ajusteDia}
                           onChange={e => setAjusteDia(e.target.value)}
@@ -593,8 +594,8 @@ const VerUrgencias = ({
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: '11px', fontWeight: '700', color: '#1B4D3E', display: 'block', marginBottom: '4px' }}>HORÁRIO</label>
-                        <input
+                        <label htmlFor="horario" style={{ fontSize: '11px', fontWeight: '700', color: '#1B4D3E', display: 'block', marginBottom: '4px' }}>HORÁRIO</label>
+                        <input id="horario"
                           type="time"
                           value={ajusteHorario}
                           onChange={e => setAjusteHorario(e.target.value)}
@@ -617,7 +618,7 @@ const VerUrgencias = ({
                       {!bloqueiaAceitar && (
                         <button
                           onClick={() => setShowAjuste(false)}
-                          style={{ padding: '9px 14px', background: 'none', border: 'none', color: '#888', fontSize: '13px', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}
+                          style={{ padding: '9px 14px', background: 'none', border: 'none', color: '#666', fontSize: '13px', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}
                         >
                           Cancelar
                         </button>
@@ -642,17 +643,17 @@ const VerUrgencias = ({
                 <div style={{ flex: 1 }} />
                 {detalhes.status !== 'confirmado' && (
                   <>
-                    <button onClick={() => removerReserva(detalhes.id)} style={{ padding: '10px 16px', background: 'none', border: 'none', color: '#EF4444', fontSize: '13px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>
+                    <button onClick={() => removerReserva(detalhes.id)} style={{ padding: '10px 16px', background: 'none', border: 'none', color: '#B91C1C', fontSize: '13px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>
                       Não posso atender
                     </button>
                     {detalhes.status === 'aguardando_confirmacao_paciente' ? (
-                      <span style={{ padding: '10px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: '600', background: '#F3F4F6', color: '#9CA3AF' }}>
+                      <span style={{ padding: '10px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: '600', background: '#F3F4F6', color: '#5B6472' }}>
                         Aguardando resposta do paciente
                       </span>
                     ) : !bloqueiaAceitar && (
                       <button
                         onClick={() => aceitar(detalhes)}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 22px', background: '#E8611A', color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: '700', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 22px', background: '#C2410C', color: 'white', border: 'none', borderRadius: '8px', fontSize: '14px', fontWeight: '700', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}
                       >
                         <Zap size={16} /> Aceitar urgência
                       </button>
@@ -662,7 +663,7 @@ const VerUrgencias = ({
               </div>
             </div>
           ) : (
-            <div style={{ ...CARD, padding: '48px', textAlign: 'center', color: '#888' }}>
+            <div style={{ ...CARD, padding: '48px', textAlign: 'center', color: '#666' }}>
               <p style={{ margin: 0 }}>Selecione uma urgência ao lado para ver os detalhes</p>
             </div>
           ); })()}

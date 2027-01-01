@@ -35,9 +35,9 @@ const formatarValor = (v) => {
 };
 
 const ConteudoFormulario = ({ valor, grupo }) => {
-  if (valor === null || valor === undefined) return <span style={{ color: '#aaa' }}>—</span>;
+  if (valor === null || valor === undefined) return <span style={{ color: '#666' }}>—</span>;
   if (Array.isArray(valor)) {
-    if (!valor.length) return <span style={{ color: '#aaa' }}>—</span>;
+    if (!valor.length) return <span style={{ color: '#666' }}>—</span>;
     const primitivos = valor.every(v => ['string', 'number', 'boolean'].includes(typeof v) || v == null);
     if (primitivos) return <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px' }}>{valor.map((v, i) => <li key={i}>{formatarValor(v)}</li>)}</ul>;
     return <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>{valor.map((v, i) => <div key={i} style={{ border: '1px solid #E0DFD9', borderRadius: '8px', padding: '10px' }}><ConteudoFormulario valor={v} /></div>)}</div>;

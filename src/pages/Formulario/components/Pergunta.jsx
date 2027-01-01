@@ -1,4 +1,5 @@
 import { Fragment, useId } from 'react';
+import Ditar from '../../../components/Acessibilidade/Ditar';
 import { detalhesPedidos, opcoesDe } from '../../../utils/perguntas';
 import { CheckboxGroup, CheckboxLabel, Field, Input, Label, Select, TextArea } from '../style';
 
@@ -49,6 +50,7 @@ const CampoComRotulo = ({ pergunta, respostas, obrigatoria, onResponder }) => {
         onChange={({ target }) => onResponder(id, target.value)}
         required={obrigatoria}
       />
+      {pergunta.tipo === 'textoLongo' && <Ditar campo={rotulo} valor={respostas[id]} onMudar={(texto) => onResponder(id, texto)} />}
     </Field>
   );
 };

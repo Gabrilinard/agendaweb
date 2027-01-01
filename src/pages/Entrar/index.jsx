@@ -16,7 +16,7 @@ const PageWrapper = styled.div`
   background-color: rgb(227, 228, 222);
 `;
 
-const ContentContainer = styled.div`
+const ContentContainer = styled.main`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -63,7 +63,12 @@ const Input = styled.input`
   width: 100%;
 `;
 
-const EyeIcon = styled.div`
+const EyeIcon = styled.button`
+  border: none;
+  background: none;
+  padding: 4px;
+  display: flex;
+  color: #333;
   position: absolute;
   right: 10px;
   top: 50%;
@@ -73,7 +78,7 @@ const EyeIcon = styled.div`
 
 const Button = styled.button`
   padding: 12px;
-  background-color: #28a745;
+  background-color: #1E7E34;
   color: white;
   border: none;
   border-radius: 4px;
@@ -86,7 +91,7 @@ const Button = styled.button`
 const RegisterButton = styled.button`
   margin-top: 10px;
   padding: 10px;
-  background-color: rgb(143, 142, 142);
+  background-color: #5F6368;
   color: white;
   border: none;
   border-radius: 4px;
@@ -160,7 +165,7 @@ const handleEmailKeyDown = (e) => {
         <FormWrapper>
           <h2>Entrar</h2>
           <Form onSubmit={handleLogin}>
-          <Input
+          <Input aria-label="Email"
             type="email"
             placeholder="Email"
             value={email}
@@ -169,7 +174,7 @@ const handleEmailKeyDown = (e) => {
             required
           />
             <InputWrapper>
-            <Input
+            <Input aria-label="Senha"
               type={showPassword ? 'text' : 'password'}
               placeholder="Senha"
               value={senha}
@@ -177,7 +182,7 @@ const handleEmailKeyDown = (e) => {
               ref={senhaRef}
               required
             />
-              <EyeIcon onClick={togglePasswordVisibility}>
+              <EyeIcon type="button" aria-label={showPassword ? 'Esconder senha' : 'Mostrar senha'} onClick={togglePasswordVisibility}>
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </EyeIcon>
             </InputWrapper>

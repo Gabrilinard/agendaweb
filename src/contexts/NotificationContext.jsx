@@ -36,9 +36,9 @@ const NotificationContainer = styled.div`
 const Notification = styled.div`
   background-color: ${props => 
     props.type === 'success' ? '#4caf50' :
-    props.type === 'error' ? '#f44336' :
-    props.type === 'warning' ? '#ff9800' :
-    '#2196f3'
+    props.type === 'error' ? '#C62828' :
+    props.type === 'warning' ? '#A84300' :
+    '#1565C0'
   };
   color: white;
   padding: 16px 24px;
@@ -114,14 +114,15 @@ export const NotificationProvider = ({ children }) => {
   };
 
   const success = (message, duration) => showNotification(message, 'success', duration);
-  const error = (message, duration) => showNotification(message, 'error', duration);
+  // O leitor de tela precisa de mais tempo para chegar a um erro.
+  const error = (message, duration = 8000) => showNotification(message, 'error', duration);
   const warning = (message, duration) => showNotification(message, 'warning', duration);
   const info = (message, duration) => showNotification(message, 'info', duration);
 
   return (
     <NotificationContext.Provider value={{ success, error, warning, info }}>
       {children}
-      <NotificationContainer>
+      <NotificationContainer aria-live="polite">
         {notifications.map(notification => (
           <Notification
             key={notification.id}
@@ -129,7 +130,7 @@ export const NotificationProvider = ({ children }) => {
             isClosing={notification.isClosing}
           >
             <NotificationMessage>{notification.message}</NotificationMessage>
-            <CloseButton onClick={() => removeNotification(notification.id)}>
+            <CloseButton type="button" aria-label="Fechar aviso" onClick={() => removeNotification(notification.id)}>
               ×
             </CloseButton>
           </Notification>

@@ -1,13 +1,16 @@
 import { Stethoscope, UserCircle } from 'lucide-react';
+import useDialogo from '../../hooks/useDialogo';
 
 const OptionCard = ({ onClick, icon, title, description, color }) => (
-  <div
+  <button
+    type="button"
     onClick={onClick}
     style={{
       border: `2px solid ${color}`,
       borderRadius: '10px',
       padding: '16px',
       cursor: 'pointer',
+      textAlign: 'left',
       background: '#FAFAF8',
       transition: 'all 0.15s',
       display: 'flex',
@@ -30,10 +33,12 @@ const OptionCard = ({ onClick, icon, title, description, color }) => (
         {description}
       </p>
     </div>
-  </div>
+  </button>
 );
 
 const ModeSelectModal = ({ show, onSelect }) => {
+  const dialogo = useDialogo(show);
+
   if (!show) return null;
 
   return (
@@ -43,7 +48,7 @@ const ModeSelectModal = ({ show, onSelect }) => {
       display: 'flex', justifyContent: 'center', alignItems: 'center',
       zIndex: 1000, padding: '16px'
     }}>
-      <div style={{
+      <div {...dialogo} aria-label="Como você quer entrar?" style={{
         backgroundColor: 'white',
         borderRadius: '12px',
         width: '100%',

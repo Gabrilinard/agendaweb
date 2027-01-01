@@ -6,7 +6,7 @@ export const ContainerGeral = styled.div`
   min-height: 100vh;
 `;
 
-export const Container = styled.div`
+export const Container = styled.main`
   flex: 1;
   padding: 28px 24px;
   background-color: #ECEAE3;
@@ -408,7 +408,7 @@ export const InfoDescription = styled.p`
 
 export const ModalidadeTag = styled.span`
   display: inline-block;
-  background-color: #4caf50;
+  background-color: #2E7D32;
   color: white;
   padding: 5px 12px;
   border-radius: 15px;

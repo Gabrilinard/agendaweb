@@ -1,11 +1,12 @@
 import { Paperclip } from 'lucide-react';
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 import useEscolherAnexo from '../../../hooks/useEscolherAnexo';
 import { ANEXO_ACEITO } from '../../../utils/anexo';
 import { AttachmentBox, AttachmentHint, Field, Label } from '../style';
 
 const AnexoExame = ({ arquivo, onEscolher, rotulo = 'Anexar exame recente (opcional)', dica = 'PNG, JPG ou PDF até 10 MB (opcional)', style }) => {
   const campo = useRef();
+  const idDoRotulo = useId();
   const escolher = useEscolherAnexo(onEscolher);
 
   const soltar = (evento) => {
@@ -16,9 +17,9 @@ const AnexoExame = ({ arquivo, onEscolher, rotulo = 'Anexar exame recente (opcio
 
   return (
     <Field style={{ marginTop: '14px', ...style }}>
-      <Label>{rotulo}</Label>
-      <AttachmentBox onClick={() => campo.current?.click()} onDrop={soltar} onDragOver={(evento) => evento.preventDefault()}>
-        <Paperclip size={16} style={{ marginBottom: 4 }} />
+      <Label as="span" id={idDoRotulo}>{rotulo}</Label>
+      <AttachmentBox type="button" aria-describedby={idDoRotulo} onClick={() => campo.current?.click()} onDrop={soltar} onDragOver={(evento) => evento.preventDefault()}>
+        <Paperclip aria-hidden size={16} style={{ marginBottom: 4 }} />
         <div style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a' }}>
           {arquivo ? arquivo.name : 'Clique para anexar ou arraste um arquivo'}
         </div>

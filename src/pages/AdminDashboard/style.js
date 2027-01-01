@@ -107,7 +107,7 @@ export const Button = styled.button`
 
 export const Button_2 = styled.button`
   padding: 10px 24px;
-  background-color: #4caf50;
+  background-color: #2E7D32;
   color: #fff;
   margin: 0;
   border: none;

@@ -60,7 +60,7 @@ const AvaliacaoForm = ({ consulta, nota, setNota, comentario, setComentario, env
         </span>
       )}
     </div>
-    <textarea
+    <textarea aria-label="Deixe um comentário (opcional)"
       placeholder="Deixe um comentário (opcional)..."
       value={comentario}
       onChange={e => setComentario(e.target.value)}
@@ -204,7 +204,7 @@ const ConsultaCard = ({
             </span>
             <ConfirmBtns>
               <ConfirmNo onClick={() => setLiberandoId(null)}>Voltar</ConfirmNo>
-              <ConfirmYes style={{ background: '#E8611A' }} onClick={onConfirmarLiberacao}>Sim, liberar</ConfirmYes>
+              <ConfirmYes style={{ background: '#C2410C' }} onClick={onConfirmarLiberacao}>Sim, liberar</ConfirmYes>
             </ConfirmBtns>
           </ConfirmBar>
         ) : isRescheduled ? (

@@ -12,7 +12,7 @@ const VagaPendenteAlert = ({ notif, onAceitar, onRecusar, aceitando }) => (
       width: '40px', height: '40px', borderRadius: '10px', background: '#FFF3EE',
       display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
     }}>
-      <Calendar size={20} color="#E8611A" />
+      <Calendar size={20} color="#B93C0A" />
     </div>
     <div style={{ flex: 1, minWidth: 0 }}>
       <p style={{ margin: 0, fontWeight: '700', fontSize: '14px', color: '#C2410C' }}>
@@ -37,7 +37,7 @@ const VagaPendenteAlert = ({ notif, onAceitar, onRecusar, aceitando }) => (
         onClick={() => onAceitar(notif)}
         disabled={aceitando}
         style={{
-          padding: '8px 18px', background: '#E8611A', border: 'none', borderRadius: '8px',
+          padding: '8px 18px', background: '#C2410C', border: 'none', borderRadius: '8px',
           fontSize: '13px', fontWeight: '700', color: 'white', cursor: 'pointer',
           fontFamily: 'Figtree, sans-serif', opacity: aceitando ? 0.7 : 1,
         }}

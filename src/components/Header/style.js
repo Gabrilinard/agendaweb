@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 const DARK_GREEN = '#1C5C40';
-const MID_GREEN = '#2D8A62';
+const MID_GREEN = '#1F6F4D';
 const BG = '#F7F3EE';
 const BORDER = '#E5E0DA';
 
@@ -30,7 +30,12 @@ export const HeaderContent = styled.div`
 `;
 
 /* Brand */
-export const BrandArea = styled.div`
+export const BrandArea = styled.button`
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  padding: 0;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -73,7 +78,7 @@ export const BrandTagline = styled.span`
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: #888;
+  color: #666;
 `;
 
 /* Nav */
@@ -186,7 +191,11 @@ export const NotifBadge = styled.span`
   line-height: 1;
 `;
 
-export const UserChip = styled.div`
+export const UserChip = styled.button`
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -218,6 +227,10 @@ export const UserDetails = styled.div`
   display: flex;
   flex-direction: column;
   line-height: 1.2;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
 `;
 
 export const UserNameText = styled.span`
@@ -228,7 +241,7 @@ export const UserNameText = styled.span`
 
 export const UserRoleText = styled.span`
   font-size: 0.68rem;
-  color: #888;
+  color: #666;
 `;
 
 export const LoginBtn = styled.button`

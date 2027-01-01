@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 const BG = '#F7F3EE';
 const DARK_GREEN = '#1C5C40';
-const MID_GREEN = '#2D8A62';
+const MID_GREEN = '#1F6F4D';
 const LIGHT_GREEN_BG = '#E0F0E8';
 const TEXT_PRIMARY = '#111';
 const TEXT_SECONDARY = '#555';
@@ -208,7 +208,7 @@ export const DayLabel = styled.div`
   text-align: center;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #aaa;
+  color: #666;
   padding: 4px 0;
 `;
 
@@ -483,7 +483,9 @@ export const SpecialtiesGrid = styled.div`
   }
 `;
 
-export const SpecialtyCard = styled.div`
+export const SpecialtyCard = styled.button`
+  font: inherit;
+  text-align: left;
   background: #fff;
   border-radius: 16px;
   padding: 22px 18px;
@@ -765,6 +767,6 @@ export const SearchInput = styled.input`
   }
 
   &::placeholder {
-    color: #999;
+    color: #666;
   }
 `;

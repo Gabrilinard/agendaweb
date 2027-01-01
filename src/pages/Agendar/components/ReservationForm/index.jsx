@@ -43,7 +43,7 @@ const calendarCSS = `
   }
   .agendar-cal .react-datepicker__day-name {
     font-size: 11px !important;
-    color: #999 !important;
+    color: #666 !important;
     font-weight: 600 !important;
     text-align: center !important;
     width: auto !important;
@@ -157,14 +157,14 @@ const ReservationForm = ({
           <h2 style={{ fontSize: '26px', fontWeight: '700', color: '#1a1a1a', margin: '0 0 4px' }}>
             Agendar consulta
           </h2>
-          <p style={{ color: '#888', fontSize: '14px', margin: 0 }}>
+          <p style={{ color: '#666', fontSize: '14px', margin: 0 }}>
             Escolha uma data e horário disponível
           </p>
         </div>
         <button
           onClick={onEmergencyClick}
           style={{
-            background: '#E8611A', color: 'white', border: 'none',
+            background: '#C2410C', color: 'white', border: 'none',
             padding: '10px 18px', borderRadius: '8px', fontSize: '14px',
             fontWeight: '600', cursor: 'pointer', display: 'flex',
             alignItems: 'center', gap: '6px', whiteSpace: 'nowrap', flexShrink: 0,
@@ -179,7 +179,7 @@ const ReservationForm = ({
       {modalidadesDisponiveis.length > 0 && (
         <div style={{ padding: '0 28px 20px' }}>
           <p style={{
-            fontSize: '13px', fontWeight: '600', color: '#888',
+            fontSize: '13px', fontWeight: '600', color: '#666',
             textTransform: 'uppercase', letterSpacing: '0.6px', margin: '0 0 10px',
           }}>
             Escolha a modalidade
@@ -203,7 +203,7 @@ const ReservationForm = ({
                   }}
                 >
                   {MOD_LABELS[key] || key}
-                  <span style={{ fontSize: '11px', opacity: 0.8 }}>· {getValor(key)}</span>
+                  <span style={{ fontSize: '11px' }}>· {getValor(key)}</span>
                 </button>
               );
             })}
@@ -229,7 +229,7 @@ const ReservationForm = ({
       {/* Horários */}
       <div style={{ padding: '20px 28px 0' }}>
         <p style={{
-          fontSize: '13px', fontWeight: '600', color: '#888',
+          fontSize: '13px', fontWeight: '600', color: '#666',
           textTransform: 'uppercase', letterSpacing: '0.6px', margin: '0 0 10px',
         }}>
           Selecione uma data
@@ -238,7 +238,7 @@ const ReservationForm = ({
         {!dataSelecionada ? (
           <div style={{
             background: '#F5F5F0', borderRadius: '10px', padding: '20px',
-            textAlign: 'center', color: '#888', fontSize: '14px',
+            textAlign: 'center', color: '#666', fontSize: '14px',
           }}>
             Escolha uma data no calendário acima para ver os horários disponíveis.
           </div>
@@ -286,7 +286,7 @@ const ReservationForm = ({
         gap: '12px',
         flexWrap: 'wrap',
       }}>
-        <span style={{ color: '#999', fontSize: '13px' }}>
+        <span style={{ color: '#666', fontSize: '13px' }}>
           {modalidadesDisponiveis.length > 0 && !modalidadeSelecionada
             ? 'Escolha a modalidade, data e horário para continuar'
             : 'Selecione data e horário para continuar'}

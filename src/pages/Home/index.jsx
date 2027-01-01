@@ -181,6 +181,7 @@ const Home = () => {
         <PageWrapper>
             <Header />
 
+            <main>
             <HeroSection>
                 <HeroLeft>
                     <HeroTitle>
@@ -205,9 +206,9 @@ const Home = () => {
                 <HeroRight>
                     <CalendarCard>
                         <CalendarHeader>
-                            <CalendarArrow onClick={prevMonth}>‹</CalendarArrow>
+                            <CalendarArrow aria-label="Mês anterior" onClick={prevMonth}>‹</CalendarArrow>
                             <CalendarMonth>{MONTH_NAMES[calMonth]} {calYear}</CalendarMonth>
-                            <CalendarArrow onClick={nextMonth}>›</CalendarArrow>
+                            <CalendarArrow aria-label="Próximo mês" onClick={nextMonth}>›</CalendarArrow>
                         </CalendarHeader>
                         <CalendarGrid>
                             {DAY_HEADERS.map((d, i) => <DayLabel key={i}>{d}</DayLabel>)}
@@ -286,7 +287,7 @@ const Home = () => {
                 </SectionSubtitle>
                 <SpecialtiesGrid>
                     {specialties.map((s, i) => (
-                        <SpecialtyCard key={i} onClick={() => navigate('/profissionais')}>
+                        <SpecialtyCard key={i} type="button" onClick={() => navigate('/profissionais')}>
                             <SpecialtyIcon>{s.icon}</SpecialtyIcon>
                             <SpecialtyName>{s.name}</SpecialtyName>
                             <SpecialtyDesc>{s.desc}</SpecialtyDesc>
@@ -314,6 +315,8 @@ const Home = () => {
                     ))}
                 </DifferentialsGrid>
             </DifferentialsSection>
+
+            </main>
 
             <Footer />
         </PageWrapper>

@@ -125,7 +125,7 @@ export const EditButton = styled.button`
 `;
 
 export const CancelButton = styled.button`
-  background-color: #dc3545;
+  background-color: #C81E1E;
   color: white;
   border: none;
   padding: 10px 20px;

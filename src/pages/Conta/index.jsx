@@ -12,7 +12,7 @@ import MeusExames from './components/MeusExames';
 import MinhaSaude from './components/MinhaSaude';
 
 const DARK_GREEN = '#1C5C40';
-const MID_GREEN = '#2D8A62';
+const MID_GREEN = '#1F6F4D';
 const BG = '#F7F3EE';
 const BORDER = '#E5E0DA';
 const TEXT = '#111';
@@ -26,7 +26,7 @@ const PageWrapper = styled.div`
   font-family: 'Figtree', sans-serif;
 `;
 
-const Content = styled.div`
+const Content = styled.main`
   flex: 1;
   max-width: 900px;
   margin: 0 auto;
@@ -582,6 +582,7 @@ const Conta = () => {
                                 <InfoLabel>Nome</InfoLabel>
                                 {isEditing ? (
                                     <InfoInput
+                                        aria-label="Nome"
                                         value={editNome}
                                         onChange={(e) => setEditNome(e.target.value)}
                                     />
@@ -593,6 +594,7 @@ const Conta = () => {
                                 <InfoLabel>Sobrenome</InfoLabel>
                                 {isEditing ? (
                                     <InfoInput
+                                        aria-label="Sobrenome"
                                         value={editSobrenome}
                                         onChange={(e) => setEditSobrenome(e.target.value)}
                                     />
@@ -608,6 +610,7 @@ const Conta = () => {
                                 <InfoLabel>Telefone</InfoLabel>
                                 {isEditing ? (
                                     <InfoInput
+                                        aria-label="Telefone"
                                         value={editTelefone}
                                         onChange={(e) => setEditTelefone(e.target.value)}
                                     />
@@ -619,6 +622,7 @@ const Conta = () => {
                                 <InfoLabel>Gênero</InfoLabel>
                                 {isEditing ? (
                                     <InfoSelect
+                                        aria-label="Gênero"
                                         value={editGenero}
                                         onChange={(e) => setEditGenero(e.target.value)}
                                     >
@@ -636,7 +640,7 @@ const Conta = () => {
                             <InfoRow>
                                 <InfoLabel>Tipo de conta</InfoLabel>
                                 {isEditing ? (
-                                    <InfoInput value={tipoLabel} disabled />
+                                    <InfoInput aria-label="Tipo de conta" value={tipoLabel} disabled />
                                 ) : (
                                     <InfoValue>{tipoLabel}</InfoValue>
                                 )}

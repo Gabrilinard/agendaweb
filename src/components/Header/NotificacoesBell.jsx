@@ -61,7 +61,7 @@ const NotificacoesBell = ({ usuarioId }) => {
 
   return (
     <div ref={ref} style={{ position: 'relative' }}>
-      <BellBtn onClick={handleAbrir} aria-label={naoLidas > 0 ? `Notificações — ${naoLidas} nova(s)` : 'Notificações'}>
+      <BellBtn aria-expanded={aberto} onClick={handleAbrir} aria-label={naoLidas > 0 ? `Notificações — ${naoLidas} nova(s)` : 'Notificações'}>
         <Bell size={19} />
         {naoLidas > 0 && <NotifBadge>{naoLidas > 9 ? '9+' : naoLidas}</NotifBadge>}
       </BellBtn>
@@ -77,7 +77,7 @@ const NotificacoesBell = ({ usuarioId }) => {
           </div>
           <div style={{ maxHeight: '360px', overflowY: 'auto' }}>
             {notificacoes.length === 0 ? (
-              <p style={{ margin: 0, padding: '24px 16px', textAlign: 'center', fontSize: '13px', color: '#aaa' }}>
+              <p style={{ margin: 0, padding: '24px 16px', textAlign: 'center', fontSize: '13px', color: '#666' }}>
                 Nenhuma notificação por aqui ainda.
               </p>
             ) : notificacoes.map(n => (
@@ -91,7 +91,7 @@ const NotificacoesBell = ({ usuarioId }) => {
                 }}
               >
                 <p style={{ margin: 0, fontSize: '13px', color: '#1a1a1a', lineHeight: '1.5' }}>{n.mensagem}</p>
-                <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#999' }}>{formatarQuando(n.created_at)}</p>
+                <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#666' }}>{formatarQuando(n.created_at)}</p>
               </button>
             ))}
           </div>

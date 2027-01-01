@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import client from '../../api/client';
 import { useNotification } from '../../contexts/NotificationContext';
 
-const PageWrapper = styled.div`
+const PageWrapper = styled.main`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,7 +40,7 @@ const Input = styled.input`
 
 const Button = styled.button`
   padding: 12px;
-  background-color: #28a745;
+  background-color: #1E7E34;
   color: white;
   border: none;
   border-radius: 4px;
@@ -56,7 +56,7 @@ const Button = styled.button`
 `;
 
 const ErrorMsg = styled.p`
-  color: #dc3545;
+  color: #B91C1C;
   font-size: 13px;
   text-align: center;
 `;
@@ -116,14 +116,14 @@ const ResetPassword = () => {
       <FormWrapper>
         <h2>Nova Senha</h2>
         <form onSubmit={handleResetPassword} style={{ width: '100%' }}>
-          <Input
+          <Input aria-label="Nova senha"
             type="password"
             placeholder="Nova senha"
             value={senha}
             onChange={(e) => setSenha(e.target.value)}
             required
           />
-          <Input
+          <Input aria-label="Confirmar nova senha"
             type="password"
             placeholder="Confirmar nova senha"
             value={confirmarSenha}

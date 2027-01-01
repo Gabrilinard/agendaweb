@@ -56,28 +56,28 @@ const Registro = () => {
             </p>
           )}
 
-          <Input type="text" placeholder="Nome" value={r.nome} onChange={e => r.setNome(e.target.value)} required disabled={r.dadosBloqueados} />
-          <Input type="text" placeholder="Sobrenome" value={r.sobrenome} onChange={e => r.setSobrenome(e.target.value)} required disabled={r.dadosBloqueados} />
+          <Input aria-label="Nome" type="text" placeholder="Nome" value={r.nome} onChange={e => r.setNome(e.target.value)} required disabled={r.dadosBloqueados} />
+          <Input aria-label="Sobrenome" type="text" placeholder="Sobrenome" value={r.sobrenome} onChange={e => r.setSobrenome(e.target.value)} required disabled={r.dadosBloqueados} />
 
           <div style={{ width: '100%' }}>
-            <Input type="text" placeholder="CPF" value={r.cpf} maxLength={14} required disabled={r.cpfBloqueado}
+            <Input aria-label="CPF" type="text" placeholder="CPF" value={r.cpf} maxLength={14} required disabled={r.cpfBloqueado}
               onChange={e => { r.handleCPFChange(e); r.clearFieldError('cpf'); }}
               style={r.fieldErrors.cpf ? { borderColor: '#dc3545' } : {}} />
             {r.fieldErrors.cpf && <FieldError>{r.fieldErrors.cpf}</FieldError>}
           </div>
 
-          <Input type="text" placeholder="Telefone" value={r.telefone} onChange={r.handleTelefoneChange} maxLength="15" required />
+          <Input aria-label="Telefone" type="text" placeholder="Telefone" value={r.telefone} onChange={r.handleTelefoneChange} maxLength="15" required />
 
           <div style={{ width: '100%' }}>
-            <label style={{ display: 'block', marginBottom: '6px', textAlign: 'left', fontWeight: 'bold' }}>Gênero:</label>
-            <Select value={r.genero} onChange={e => r.setGenero(e.target.value)} disabled={r.generoBloqueado}>
+            <label htmlFor="genero" style={{ display: 'block', marginBottom: '6px', textAlign: 'left', fontWeight: 'bold' }}>Gênero:</label>
+            <Select id="genero" value={r.genero} onChange={e => r.setGenero(e.target.value)} disabled={r.generoBloqueado}>
               <option value="">Selecione...</option>
               {OPCOES_GENERO.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
             </Select>
           </div>
 
           <div style={{ width: '100%' }}>
-            <Input type="email" placeholder="Email" value={r.email} required disabled={r.dadosBloqueados}
+            <Input aria-label="Email" type="email" placeholder="Email" value={r.email} required disabled={r.dadosBloqueados}
               onChange={e => { r.setEmail(e.target.value); r.clearFieldError('email'); }}
               style={r.fieldErrors.email ? { borderColor: '#dc3545' } : {}} />
             {r.fieldErrors.email && <FieldError>{r.fieldErrors.email}</FieldError>}
@@ -85,10 +85,10 @@ const Registro = () => {
 
           <div style={{ width: '100%' }}>
             <InputWrapper>
-              <Input type={r.showPassword ? 'text' : 'password'} placeholder="Senha" value={r.senha} required
+              <Input aria-label="Senha" type={r.showPassword ? 'text' : 'password'} placeholder="Senha" value={r.senha} required
                 onChange={e => { r.setSenha(e.target.value); r.clearFieldError('senha'); }}
                 style={r.fieldErrors.senha ? { borderColor: '#dc3545' } : {}} />
-              <EyeIcon onClick={r.togglePasswordVisibility}>{r.showPassword ? <FaEyeSlash /> : <FaEye />}</EyeIcon>
+              <EyeIcon type="button" aria-label={r.showPassword ? 'Esconder senha' : 'Mostrar senha'} onClick={r.togglePasswordVisibility}>{r.showPassword ? <FaEyeSlash /> : <FaEye />}</EyeIcon>
             </InputWrapper>
             {r.senha && (() => {
               const forca = r.getSenhaForca(r.senha);
@@ -99,16 +99,16 @@ const Registro = () => {
           </div>
 
           <InputWrapper>
-            <Input type={r.showConfirmPassword ? 'text' : 'password'} placeholder="Confirmar Senha" value={r.confirmarSenha} onChange={r.handleConfirmPasswordChange} required />
-            <EyeIcon onClick={r.toggleConfirmPasswordVisibility}>{r.showConfirmPassword ? <FaEyeSlash /> : <FaEye />}</EyeIcon>
+            <Input aria-label="Confirmar Senha" type={r.showConfirmPassword ? 'text' : 'password'} placeholder="Confirmar Senha" value={r.confirmarSenha} onChange={r.handleConfirmPasswordChange} required />
+            <EyeIcon type="button" aria-label={r.showConfirmPassword ? 'Esconder confirmação da senha' : 'Mostrar confirmação da senha'} onClick={r.toggleConfirmPasswordVisibility}>{r.showConfirmPassword ? <FaEyeSlash /> : <FaEye />}</EyeIcon>
           </InputWrapper>
-          {!r.passwordsMatch && <p style={{ color: 'red' }}>As senhas não coincidem.</p>}
+          {!r.passwordsMatch && <p role="alert" style={{ color: '#B91C1C' }}>As senhas não coincidem.</p>}
 
           {r.tipoUsuario === 'profissional' && (
             <>
               <div>
-                <label style={{ display: 'block', marginBottom: '16px', textAlign: 'left', fontWeight: 'bold' }}>Tipo de Profissional:</label>
-                <Select value={r.tipoProfissional} required onChange={e => {
+                <label htmlFor="tipo-de-profissional" style={{ display: 'block', marginBottom: '16px', textAlign: 'left', fontWeight: 'bold' }}>Tipo de Profissional:</label>
+                <Select id="tipo-de-profissional" value={r.tipoProfissional} required onChange={e => {
                   r.setTipoProfissional(e.target.value);
                 }}>
                   <option value="">Selecione...</option>
@@ -172,8 +172,8 @@ const Registro = () => {
               {r.tipoProfissional === 'psicologo' && (
                 <>
                   <div>
-                    <label style={{ display: 'block', marginBottom: '6px', textAlign: 'left', fontWeight: 'bold' }}>Abordagem Terapêutica:</label>
-                    <Select value={r.abordagemTerapeutica} onChange={e => r.setAbordagemTerapeutica(e.target.value)} required>
+                    <label htmlFor="abordagem-terapeutica" style={{ display: 'block', marginBottom: '6px', textAlign: 'left', fontWeight: 'bold' }}>Abordagem Terapêutica:</label>
+                    <Select id="abordagem-terapeutica" value={r.abordagemTerapeutica} onChange={e => r.setAbordagemTerapeutica(e.target.value)} required>
                       <option value="">Selecione sua abordagem...</option>
                       <option value="Cognitivo-Comportamental (TCC)">Cognitivo-Comportamental (TCC)</option>
                       <option value="Psicanálise">Psicanálise</option>
@@ -194,6 +194,7 @@ const Registro = () => {
                     </label>
                     <button
                       type="button"
+                      aria-expanded={areasAberto}
                       onClick={() => setAreasAberto(o => !o)}
                       style={{
                         width: '100%', padding: '10px 14px', border: '1px solid #ccc', borderRadius: '4px',
@@ -216,6 +217,7 @@ const Registro = () => {
                             <button
                               key={a}
                               type="button"
+                              aria-pressed={ativo}
                               onClick={() => r.toggleAreaAtuacaoPsi(a)}
                               style={{
                                 padding: '7px 14px', borderRadius: '20px', fontSize: '13px', fontWeight: '600',
@@ -236,7 +238,7 @@ const Registro = () => {
                 </>
               )}
 
-              <Input type="text" value={r.numeroConselho} onChange={r.handleNumeroConselhoChange} required
+              <Input aria-label="Número do conselho" type="text" value={r.numeroConselho} onChange={r.handleNumeroConselhoChange} required
                 placeholder={
                   r.tipoProfissional === 'medico'         ? 'CRM/PI 425041' :
                   r.tipoProfissional === 'dentista'       ? 'CRO/SP 12345' :
@@ -269,8 +271,8 @@ const Registro = () => {
 
               {r.latitude && r.longitude && (
                 <>
-                  <Input type="text" value={r.ufRegiao} placeholder="UF/Região (preenchido automaticamente)" readOnly style={{ backgroundColor: '#f0f0f0' }} />
-                  <Input type="text" value={r.cidade} placeholder="Cidade (preenchida automaticamente)" readOnly style={{ backgroundColor: '#f0f0f0' }} />
+                  <Input aria-label="UF/Região (preenchido automaticamente)" type="text" value={r.ufRegiao} placeholder="UF/Região (preenchido automaticamente)" readOnly style={{ backgroundColor: '#f0f0f0' }} />
+                  <Input aria-label="Cidade (preenchida automaticamente)" type="text" value={r.cidade} placeholder="Cidade (preenchida automaticamente)" readOnly style={{ backgroundColor: '#f0f0f0' }} />
                   <p style={{ fontSize: '12px', color: '#666', margin: '5px 0' }}>
                     Localização selecionada: {r.latitude.toFixed(6)}, {r.longitude.toFixed(6)}
                   </p>
@@ -278,7 +280,7 @@ const Registro = () => {
               )}
 
               <label style={{ display: 'block', marginBottom: '2px', textAlign: 'left', fontWeight: 'bold' }}>Descrição:</label>
-              <textarea placeholder="Descreva sua experiência e especialidades..." value={r.descricao} onChange={e => r.setDescricao(e.target.value)} required
+              <textarea aria-label="Descrição" placeholder="Descreva sua experiência e especialidades..." value={r.descricao} onChange={e => r.setDescricao(e.target.value)} required
                 style={{ padding: '10px', border: '1px solid #ccc', borderRadius: '4px', width: '100%', minHeight: '100px', fontFamily: 'Figtree, sans-serif', resize: 'vertical' }} />
 
               <label style={{ display: 'block', marginBottom: '2px', textAlign: 'left', fontWeight: 'bold' }}>Público Atendido:</label>
@@ -315,13 +317,13 @@ const Registro = () => {
                       </RadioLabel>
                       {ativo && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '4px', marginLeft: '22px' }}>
-                          <Select value={valor === 'A negociar' ? 'A negociar' : 'Definir valor'} style={{ width: 'auto' }}
+                          <Select aria-label={`Valor da consulta: ${label}`} value={valor === 'A negociar' ? 'A negociar' : 'Definir valor'} style={{ width: 'auto' }}
                             onChange={e => setValor(e.target.value === 'A negociar' ? 'A negociar' : '')}>
                             <option value="Definir valor">Definir valor (R$)</option>
                             <option value="A negociar">A negociar</option>
                           </Select>
                           {valor !== 'A negociar' && (
-                            <Input type="number" placeholder="Ex: 150.00" value={valor} min="0" step="0.01"
+                            <Input aria-label={`Valor em reais: ${label}`} type="number" placeholder="Ex: 150.00" value={valor} min="0" step="0.01"
                               required={ativo} onChange={e => setValor(e.target.value)} style={{ margin: 0 }} />
                           )}
                         </div>

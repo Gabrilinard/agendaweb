@@ -81,7 +81,7 @@ const LocationPicker = ({ onLocationSelect, initialLat, initialLng }) => {
   return (
     <div style={{ height: '100%', width: '100%', display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <div style={{ position: 'relative' }}>
-        <input
+        <input aria-label="Digite o endereço (rua, cidade, estado...)"
           type="text"
           value={endereco}
           onChange={e => { setEndereco(e.target.value); setMostrarSugestoes(true); }}
@@ -101,7 +101,7 @@ const LocationPicker = ({ onLocationSelect, initialLat, initialLng }) => {
             marginTop: '4px', maxHeight: '220px', overflowY: 'auto',
             boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
           }}>
-            {buscando && <div style={{ padding: '10px 12px', fontSize: '13px', color: '#888' }}>Buscando...</div>}
+            {buscando && <div style={{ padding: '10px 12px', fontSize: '13px', color: '#666' }}>Buscando...</div>}
             {!buscando && sugestoes.map((s, i) => (
               <div
                 key={`${s.place_id}-${i}`}

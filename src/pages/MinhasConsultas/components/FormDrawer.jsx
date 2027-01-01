@@ -1,14 +1,18 @@
 import { X } from 'lucide-react';
+import useDialogo from '../../../hooks/useDialogo';
 import { flattenConteudo } from '../utils';
 import { BORDER, CloseBtn, Drawer, DrawerHeader, DrawerTitle, MUTED, Overlay, TEXT } from '../styles';
 
-const FormDrawer = ({ open, onClose, loadingForm, formData }) => (
+const FormDrawer = ({ open, onClose, loadingForm, formData }) => {
+  const dialogo = useDialogo(open, onClose);
+
+  return (
   <>
     <Overlay $open={open} onClick={onClose} />
-    <Drawer $open={open} style={{ width: '420px' }}>
+    <Drawer $open={open} {...dialogo} aria-label="Formulário preenchido" style={{ width: '420px' }}>
       <DrawerHeader>
         <DrawerTitle>Formulário preenchido</DrawerTitle>
-        <CloseBtn onClick={onClose}><X size={20} /></CloseBtn>
+        <CloseBtn onClick={onClose} aria-label="Fechar"><X size={20} /></CloseBtn>
       </DrawerHeader>
       <div style={{ overflowY: 'auto', flex: 1 }}>
         {loadingForm ? (
@@ -28,6 +32,7 @@ const FormDrawer = ({ open, onClose, loadingForm, formData }) => (
       </div>
     </Drawer>
   </>
-);
+  );
+};
 
 export default FormDrawer;

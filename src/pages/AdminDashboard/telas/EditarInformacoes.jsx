@@ -60,8 +60,9 @@ const parsePublico = (raw) => {
   return PUBLICOS.filter(p => txt.includes(p.toLowerCase()));
 };
 
-const Toggle = ({ checked, onChange }) => (
-  <div onClick={() => onChange(!checked)} style={{
+const Toggle = ({ checked, onChange, rotulo }) => (
+  <button type="button" role="switch" aria-checked={checked} aria-label={rotulo} onClick={() => onChange(!checked)} style={{
+    border: 'none', padding: 0,
     width: '44px', height: '24px', borderRadius: '12px', flexShrink: 0,
     background: checked ? '#1B4D3E' : '#D1D5DB', cursor: 'pointer',
     position: 'relative', transition: 'background 0.2s',
@@ -73,7 +74,7 @@ const Toggle = ({ checked, onChange }) => (
       background: 'white', transition: 'left 0.2s',
       boxShadow: '0 1px 3px rgba(0,0,0,0.25)',
     }} />
-  </div>
+  </button>
 );
 
 const MOD_ICONS = {
@@ -89,7 +90,7 @@ const ModalIcon = ({ type, active }) => {
       width: '38px', height: '38px', borderRadius: '10px', flexShrink: 0,
       background: active ? '#1B4D3E' : '#E8E8E2',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      color: active ? 'white' : '#888',
+      color: active ? 'white' : '#666',
     }}>
       <Icon size={17} />
     </div>
@@ -256,7 +257,7 @@ const EditarInformacoes = ({
       {/* Header */}
       <div style={{ padding: '28px 32px 0', flexShrink: 0 }}>
         <h1 style={{ fontSize: '28px', fontWeight: '800', color: '#1a1a1a', margin: 0 }}>Informações do perfil</h1>
-        <p style={{ color: '#888', fontSize: '14px', margin: '6px 0 24px', maxWidth: '480px' }}>
+        <p style={{ color: '#666', fontSize: '14px', margin: '6px 0 24px', maxWidth: '480px' }}>
           Atualize seus dados públicos, modalidades e valores. O que estiver aqui é o que pacientes veem.
         </p>
       </div>
@@ -267,7 +268,7 @@ const EditarInformacoes = ({
         <div style={CARD}>
           <div style={{ padding: '22px 26px 0', borderBottom: '1px solid #F0EFE9', paddingBottom: '18px' }}>
             <h2 style={{ margin: 0, fontSize: '17px', fontWeight: '700', color: '#1a1a1a' }}>Perfil público</h2>
-            <p style={{ margin: '3px 0 0', fontSize: '13px', color: '#888' }}>Como você aparece no perfil para pacientes.</p>
+            <p style={{ margin: '3px 0 0', fontSize: '13px', color: '#666' }}>Como você aparece no perfil para pacientes.</p>
           </div>
           <div style={{ padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
             {/* Avatar */}
@@ -277,7 +278,7 @@ const EditarInformacoes = ({
               </div>
               <div>
                 <p style={{ margin: 0, fontWeight: '700', fontSize: '15px', color: '#1a1a1a' }}>{nomeCompleto || 'Profissional'}</p>
-                <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888' }}>
+                <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666' }}>
                   {getEspecialidadeExibicao({ tipoProfissional: tipoProfissionalAtual, genero, especialidades }) || 'Especialidade'}
                 </p>
               </div>
@@ -285,8 +286,8 @@ const EditarInformacoes = ({
 
             {/* Nome */}
             <div>
-              <label style={labelS}>Nome completo</label>
-              <input type="text" value={nomeCompleto} onChange={e => setNomeCompleto(e.target.value)} style={inputS} placeholder="Seu nome" />
+              <label htmlFor="nome-completo" style={labelS}>Nome completo</label>
+              <input id="nome-completo" type="text" value={nomeCompleto} onChange={e => setNomeCompleto(e.target.value)} style={inputS} placeholder="Seu nome" />
             </div>
 
             {(isMedico || isPsicologo) ? (
@@ -299,6 +300,7 @@ const EditarInformacoes = ({
                       <button
                         key={e}
                         type="button"
+                        aria-pressed={ativo}
                         onClick={() => toggleEspecialidade(e)}
                         style={{
                           padding: '7px 14px',
@@ -336,10 +338,10 @@ const EditarInformacoes = ({
                 <div style={{ padding: '10px 14px', background: '#F7F7F4', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '14px', color: '#1a1a1a', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span style={{ color: '#1B4D3E', fontSize: '13px' }}>✓</span>
                   {editNumeroConselho}
-                  <span style={{ marginLeft: 'auto', fontSize: '11px', color: '#aaa', fontWeight: '400' }}>cadastrado no registro</span>
+                  <span style={{ marginLeft: 'auto', fontSize: '11px', color: '#666', fontWeight: '400' }}>cadastrado no registro</span>
                 </div>
               ) : (
-                <div style={{ padding: '10px 14px', background: '#F7F7F4', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '13px', color: '#aaa' }}>
+                <div style={{ padding: '10px 14px', background: '#F7F7F4', border: '1.5px solid #E0DFD9', borderRadius: '8px', fontSize: '13px', color: '#666' }}>
                   Não informado no cadastro
                 </div>
               )}
@@ -347,8 +349,8 @@ const EditarInformacoes = ({
 
             {/* Gênero */}
             <div>
-              <label style={labelS}>Gênero</label>
-              <select value={genero} onChange={e => setGenero(e.target.value)} style={{ ...inputS, cursor: 'pointer' }}>
+              <label htmlFor="genero" style={labelS}>Gênero</label>
+              <select id="genero" value={genero} onChange={e => setGenero(e.target.value)} style={{ ...inputS, cursor: 'pointer' }}>
                 <option value="">Selecione...</option>
                 {OPCOES_GENERO.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
@@ -356,8 +358,8 @@ const EditarInformacoes = ({
 
             {/* Sobre você */}
             <div>
-              <label style={labelS}>Sobre você</label>
-              <textarea
+              <label htmlFor="sobre-voce" style={labelS}>Sobre você</label>
+              <textarea id="sobre-voce"
                 value={sobre}
                 onChange={e => setSobre(e.target.value)}
                 placeholder="Descreva sua experiência e abordagem..."
@@ -372,7 +374,7 @@ const EditarInformacoes = ({
                 {PUBLICOS.map(p => {
                   const active = publicoSel.includes(p);
                   return (
-                    <button key={p} onClick={() => togglePublico(p)} style={{
+                    <button key={p} aria-pressed={active} onClick={() => togglePublico(p)} style={{
                       padding: '9px 18px', borderRadius: '20px', border: '1.5px solid',
                       borderColor: active ? '#1B4D3E' : '#E0DFD9',
                       background: active ? '#1B4D3E' : 'white',
@@ -394,25 +396,24 @@ const EditarInformacoes = ({
           <div style={CARD}>
             <div style={{ padding: '18px 20px 14px', borderBottom: '1px solid #F0EFE9' }}>
               <h2 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: '#1a1a1a' }}>Modalidades & valores</h2>
-              <p style={{ margin: '3px 0 0', fontSize: '12px', color: '#888' }}>Configure presencial, online e preços.</p>
+              <p style={{ margin: '3px 0 0', fontSize: '12px', color: '#666' }}>Configure presencial, online e preços.</p>
             </div>
             <div style={{ padding: '10px 0' }}>
               {Object.entries(modalidades).map(([key, mod]) => (
                 <div key={key} style={{
                   display: 'flex', alignItems: 'center', gap: '12px',
                   padding: '12px 20px', borderBottom: '1px solid #F7F7F4',
-                  opacity: mod.active ? 1 : 0.55,
                 }}>
                   <ModalIcon type={key} active={mod.active} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <p style={{ margin: 0, fontWeight: '600', fontSize: '14px', color: '#1a1a1a' }}>{MOD_LABELS[key]}</p>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px', flexWrap: 'wrap' }}>
                       {mod.valor === 'A negociar' ? (
-                        <span style={{ fontSize: '12px', color: '#888', fontStyle: 'italic' }}>A negociar</span>
+                        <span style={{ fontSize: '12px', color: '#666', fontStyle: 'italic' }}>A negociar</span>
                       ) : (
                         <>
-                          <span style={{ fontSize: '12px', color: '#888' }}>R$</span>
-                          <input
+                          <span style={{ fontSize: '12px', color: '#666' }}>R$</span>
+                          <input aria-label={`Valor em reais: ${MOD_LABELS[key]}`}
                             type="number" min="0"
                             value={mod.valor}
                             onChange={e => setModValor(key, e.target.value)}
@@ -421,7 +422,7 @@ const EditarInformacoes = ({
                           />
                         </>
                       )}
-                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '11px', color: '#888', cursor: 'pointer' }}>
+                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '11px', color: '#666', cursor: 'pointer' }}>
                         <input
                           type="checkbox"
                           checked={mod.valor === 'A negociar'}
@@ -430,10 +431,10 @@ const EditarInformacoes = ({
                         />
                         negociar
                       </label>
-                      <span style={{ fontSize: '12px', color: '#888' }}>· {mod.duracao}min</span>
+                      <span style={{ fontSize: '12px', color: '#666' }}>· {mod.duracao}min</span>
                     </div>
                   </div>
-                  <Toggle checked={mod.active} onChange={() => toggleMod(key)} />
+                  <Toggle rotulo={`Atender: ${MOD_LABELS[key]}`} checked={mod.active} onChange={() => toggleMod(key)} />
                 </div>
               ))}
 
@@ -449,10 +450,10 @@ const EditarInformacoes = ({
                   style={{ width: '15px', height: '15px', accentColor: '#E8611A', marginTop: '2px', cursor: 'pointer', flexShrink: 0 }}
                 />
                 <div>
-                  <p style={{ margin: 0, fontSize: '13px', fontWeight: '700', color: aceitarEmergentes ? '#E8611A' : '#555' }}>
+                  <p style={{ margin: 0, fontSize: '13px', fontWeight: '700', color: aceitarEmergentes ? '#B93C0A' : '#555' }}>
                     Aceitar consultas urgentes
                   </p>
-                  <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888' }}>
+                  <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666' }}>
                     Receba notificação para casos urgentes (até 1h de janela)
                   </p>
                 </div>
@@ -470,12 +471,12 @@ const EditarInformacoes = ({
                 <div key={f.id} style={{ padding: '12px 20px', borderBottom: '1px solid #F7F7F4' }}>
                   {f.editing ? (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <input type="text" placeholder="Ex: Medicina, Residência..." value={f.titulo} onChange={e => updateFormacao(f.id, 'titulo', e.target.value)} style={{ ...inputS, padding: '7px 10px', fontSize: '13px' }} />
-                      <input type="text" placeholder="Instituição" value={f.instituicao} onChange={e => updateFormacao(f.id, 'instituicao', e.target.value)} style={{ ...inputS, padding: '7px 10px', fontSize: '13px' }} />
-                      <input type="text" placeholder="Período (ex: 2008-2014)" value={f.periodo} onChange={e => updateFormacao(f.id, 'periodo', e.target.value)} style={{ ...inputS, padding: '7px 10px', fontSize: '13px' }} />
+                      <input aria-label="Formação" type="text" placeholder="Ex: Medicina, Residência..." value={f.titulo} onChange={e => updateFormacao(f.id, 'titulo', e.target.value)} style={{ ...inputS, padding: '7px 10px', fontSize: '13px' }} />
+                      <input aria-label="Instituição" type="text" placeholder="Instituição" value={f.instituicao} onChange={e => updateFormacao(f.id, 'instituicao', e.target.value)} style={{ ...inputS, padding: '7px 10px', fontSize: '13px' }} />
+                      <input aria-label="Período (ex: 2008-2014)" type="text" placeholder="Período (ex: 2008-2014)" value={f.periodo} onChange={e => updateFormacao(f.id, 'periodo', e.target.value)} style={{ ...inputS, padding: '7px 10px', fontSize: '13px' }} />
                       <div style={{ display: 'flex', gap: '8px' }}>
                         <button onClick={() => toggleEditFormacao(f.id)} style={{ padding: '6px 14px', background: '#1B4D3E', color: 'white', border: 'none', borderRadius: '6px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>Salvar</button>
-                        <button onClick={() => removeFormacao(f.id)} style={{ padding: '6px 12px', background: 'none', border: '1px solid #FECACA', color: '#EF4444', borderRadius: '6px', fontSize: '12px', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>Remover</button>
+                        <button onClick={() => removeFormacao(f.id)} style={{ padding: '6px 12px', background: 'none', border: '1px solid #FECACA', color: '#B91C1C', borderRadius: '6px', fontSize: '12px', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}>Remover</button>
                       </div>
                     </div>
                   ) : (
@@ -483,10 +484,10 @@ const EditarInformacoes = ({
                       <div style={{ width: '34px', height: '34px', borderRadius: '50%', background: '#E8F5EF', color: '#1B4D3E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', flexShrink: 0 }}>○</div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <p style={{ margin: 0, fontWeight: '600', fontSize: '14px', color: '#1a1a1a' }}>{f.titulo || 'Sem título'}</p>
-                        {f.instituicao && <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#888' }}>{f.instituicao}</p>}
-                        {f.periodo && <p style={{ margin: '1px 0 0', fontSize: '11px', color: '#aaa' }}>{f.periodo}</p>}
+                        {f.instituicao && <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#666' }}>{f.instituicao}</p>}
+                        {f.periodo && <p style={{ margin: '1px 0 0', fontSize: '11px', color: '#666' }}>{f.periodo}</p>}
                       </div>
-                      <button onClick={() => toggleEditFormacao(f.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#bbb', fontSize: '14px', padding: '2px 4px', flexShrink: 0 }}>✏</button>
+                      <button onClick={() => toggleEditFormacao(f.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#666', fontSize: '14px', padding: '2px 4px', flexShrink: 0 }}>✏</button>
                     </div>
                   )}
                 </div>
@@ -501,7 +502,7 @@ const EditarInformacoes = ({
           <div style={{ ...CARD, border: '1.5px solid #FECACA' }}>
             <div style={{ padding: '18px 20px 14px', borderBottom: '1px solid #F0EFE9' }}>
               <h2 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: '#991B1B' }}>Excluir conta</h2>
-              <p style={{ margin: '3px 0 0', fontSize: '12px', color: '#888' }}>Essa ação é permanente e não pode ser desfeita.</p>
+              <p style={{ margin: '3px 0 0', fontSize: '12px', color: '#666' }}>Essa ação é permanente e não pode ser desfeita.</p>
             </div>
             <div style={{ padding: '18px 20px' }}>
               {excluirEtapa === null && (
@@ -532,7 +533,7 @@ const EditarInformacoes = ({
                   </button>
                   <button
                     onClick={cancelarExclusao}
-                    style={{ alignSelf: 'flex-start', padding: '6px 4px', background: 'none', border: 'none', color: '#888', fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}
+                    style={{ alignSelf: 'flex-start', padding: '6px 4px', background: 'none', border: 'none', color: '#666', fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'Figtree, sans-serif' }}
                   >
                     Cancelar
                   </button>
