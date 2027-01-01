@@ -47,6 +47,14 @@ export const SAUDE_GERAL = {
       id: 'alergias', tipo: 'simNao', obrigatoria: true, rotulo: 'Tem alergia a remédio, látex, alimento ou outra coisa?', erro: 'se tem alguma alergia',
       detalhe: { id: 'alergiasDetalhe', rotulo: 'Alergia a quê?', erro: 'a que tem alergia' },
     },
+    {
+      id: 'gestacao', tipo: 'escolha', obrigatoria: true, rotulo: 'Está grávida?', erro: 'se está grávida',
+      opcoes: [
+        { valor: 'nao_se_aplica', rotulo: 'Não se aplica a mim' }, { valor: 'nao', rotulo: 'Não' },
+        { valor: 'sim', rotulo: 'Sim' }, { valor: 'talvez', rotulo: 'Talvez, ainda não sei' },
+      ],
+      detalhe: { id: 'gestacaoDetalhe', rotulo: 'De quantas semanas? (opcional)' },
+    },
   ],
 };
 

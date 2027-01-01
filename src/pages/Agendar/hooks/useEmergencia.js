@@ -4,11 +4,13 @@ import { useNotification } from '../../../contexts/NotificationContext';
 import { agendarService } from '../services/api';
 import { respostasSemSintomas } from '../../../utils/sintomasAlerta';
 import { formatarDataBrasil } from '../utils/formatters';
+import useAlertasDaUrgencia from './useAlertasDaUrgencia';
 
 export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
-  const { success, error: showError } = useNotification();
+  const { success, error: showError, warning } = useNotification();
   const navigate = useNavigate();
   const [showEmergencyModal, setShowEmergencyModal] = useState(false);
+  const alertas = useAlertasDaUrgencia(user, showEmergencyModal);
   const [sintomaMarcado, setSintomaMarcado] = useState(null);
   const [semSintomas, setSemSintomas] = useState(false);
   const [urgenciaDescricao, setUrgenciaDescricao] = useState('');
@@ -24,6 +26,7 @@ export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
   const abrirUrgencia = () => {
     setSintomaMarcado(null);
     setSemSintomas(false);
+    alertas.desmarcar();
     setShowEmergencyModal(true);
   };
 
@@ -107,7 +110,9 @@ export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
     }
 
     try {
-      await agendarService.createEmergencia(formData);
+      const { data } = await agendarService.createEmergencia(formData);
+      await alertas.enviar(data.id)
+        .catch(() => warning('A urgência foi enviada, mas suas respostas de saúde não foram. Conte ao profissional.'));
       success('Solicitação de emergência enviada com sucesso!');
       setShowEmergencyModal(false);
       setUrgenciaDescricao('');
@@ -133,6 +138,7 @@ export const useEmergencia = (user, nomeProfissional, profissionalInfo) => {
     setSintomaMarcado,
     semSintomas,
     setSemSintomas,
+    alertasDaUrgencia: alertas.opcao,
     urgenciaDescricao,
     setUrgenciaDescricao,
     urgenciaHorario,

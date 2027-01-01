@@ -61,6 +61,10 @@ export const criarCenario = (banco) => {
       usuario_id: paciente.id, arquivo: '/uploads/nao-existe.pdf', criado_em: new Date(), ...dados,
     }),
 
+    criarFormulario: (reservaId, paciente, profissional, conteudo) => inserir('formularios', {
+      reserva_id: reservaId, tipo_formulario: 'saude_geral', usuario_id: paciente.id, profissional_id: profissional.id, conteudo: JSON.stringify(conteudo),
+    }),
+
     criarConsulta: async (paciente, profissional, { dia, ...dados }) => inserir('reservas', {
       nome: paciente.nome,
       sobrenome: paciente.sobrenome,

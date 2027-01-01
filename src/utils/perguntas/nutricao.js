@@ -74,7 +74,7 @@ export const NUTRICAO = {
   tipoFormulario: 'nutricionista',
   mensagem: 'Formulário de nutrição enviado com sucesso!',
   secoes: [
-    OBJETIVO, saudeGeralCom('comorbidades', 'outraComorbidade', 'cirurgias', 'medicamentos', 'alergias'),
+    OBJETIVO, saudeGeralCom('comorbidades', 'outraComorbidade', 'cirurgias', 'medicamentos', 'alergias', 'gestacao'),
     ALIMENTACAO, ESTILO_DE_VIDA, FAMILIA_E_HABITOS, recadoPara('o nutricionista'),
   ],
 };
