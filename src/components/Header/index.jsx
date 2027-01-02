@@ -35,6 +35,7 @@ const NAV_LINKS = [
     { label: 'Profissionais', path: '/profissionais' },
     { label: 'Minhas Consultas', path: '/minhas-consultas' },
 ];
+const LINK_DO_ADMINISTRADOR = { label: 'Verificar', path: '/verificar-profissionais' };
 
 const Header = () => {
     const navigate = useNavigate();
@@ -46,6 +47,8 @@ const Header = () => {
         ? `${user.nome?.[0] || ''}${user.sobrenome?.[0] || ''}`.toUpperCase()
         : '';
     const tipoLabel = user?.tipoUsuario === 'profissional' && viewMode !== 'paciente' ? 'Profissional' : 'Paciente';
+
+    const links = user?.administrador ? [...NAV_LINKS, LINK_DO_ADMINISTRADOR] : NAV_LINKS;
 
     const go = (path) => {
         navigate(path);
@@ -66,7 +69,7 @@ const Header = () => {
                 </BrandArea>
 
                 <NavArea aria-label="Principal">
-                    {NAV_LINKS.map(link => (
+                    {links.map(link => (
                         <NavLink
                             key={link.path}
                             $active={location.pathname === link.path}
@@ -104,7 +107,7 @@ const Header = () => {
             {mobileOpen && (
                 <MobileNav>
                     <OuvirPagina style={{ alignSelf: 'flex-start', margin: '4px 12px' }} />
-                    {NAV_LINKS.map(link => (
+                    {links.map(link => (
                         <MobileNavLink key={link.path} onClick={() => go(link.path)}>
                             {link.label}
                         </MobileNavLink>

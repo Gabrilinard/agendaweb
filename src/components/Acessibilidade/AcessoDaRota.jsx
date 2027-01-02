@@ -12,6 +12,7 @@ const TITULOS = {
   '/profissionais': 'Profissionais',
   '/minhas-consultas': 'Minhas consultas',
   '/confirmar-presenca': 'Confirmar presença',
+  '/verificar-profissionais': 'Verificar profissionais',
   '/formulario': 'Formulário pré-consulta',
   '/esquecisenha': 'Redefinir senha',
   '/resetpassword': 'Nova senha',
