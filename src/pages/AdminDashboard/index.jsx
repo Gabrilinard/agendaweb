@@ -61,6 +61,7 @@ import { useNotification } from '../../contexts/NotificationContext';
 import { getAvatarColor, getInitials } from '../../utils/avatar';
 import { formatarDataCompleta as formatarDataExibicao, formatarHorarioBrasil, parseDia } from '../../utils/formatters';
 import { getNotificacoesProfissional, getUsuariosNotificadosPendentes, marcarNotificacoesProfissionalLidas, solicitarDados, updateInformacoes } from './api';
+import AvisoRegistro from './components/AvisoRegistro';
 import EditarReservaModal from './components/EditarReservaModal';
 import LocationPickerEdit from './components/LocationPickerEdit';
 import Sidebar from './components/Sidebar';
@@ -319,6 +320,7 @@ const AdminDashboard = () => {
         onSalvar={handleSalvarStatus}
       />
       <DashMain>
+        <AvisoRegistro user={user} notify={notify} />
         {renderScreen()}
         <EditarReservaModal
           show={edicao.showReservaEdit}

@@ -50,6 +50,7 @@ export const criarCenario = (banco) => {
       diasAtendimento: JSON.stringify(DIAS_SEMANA),
       horariosAtendimento: JSON.stringify(Object.fromEntries(DIAS_SEMANA.map((dia) => [dia, HORARIOS]))),
       aceitandoConsultas: 1,
+      situacaoRegistro: 'verificado',
       ...dados,
     }),
 

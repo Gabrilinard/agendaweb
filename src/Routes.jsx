@@ -13,6 +13,7 @@ import Home from "./pages/Home";
 import MinhasConsultas from "./pages/MinhasConsultas";
 import Registrar from "./pages/Registrar";
 import ResetPassword from "./pages/ResetPassword";
+import VerificarProfissionais from "./pages/VerificarProfissionais";
 
 const ProtectedRoute = ({ element }) => {
     const { user } = useAuth();
@@ -34,6 +35,7 @@ const ProtectedRoute = ({ element }) => {
           <Route path="/profissionais" element={<EmpresasProfissionais />} />
           <Route path="/minhas-consultas" element={<MinhasConsultas />} />
           <Route path="/confirmar-presenca" element={<ConfirmarPresenca />} />
+          <Route path="/verificar-profissionais" element={<ProtectedRoute element={<VerificarProfissionais />} />} />
           <Route path="/Formulario" element={<Formulario />} />
           <Route path="/EsqueciSenha" element={<ForgotPassword />} />
           <Route path="/ResetPassword" element={<ResetPassword />} />

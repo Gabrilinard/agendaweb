@@ -4,7 +4,7 @@ import { conectar, criarCenario } from './cenario.js';
 
 export { expect } from '@playwright/test';
 
-const CAMPOS_DO_LOGIN = ['id', 'nome', 'sobrenome', 'email', 'telefone', 'genero', 'tipoUsuario', 'tipoProfissional', 'aceitandoConsultas'];
+const CAMPOS_DO_LOGIN = ['id', 'nome', 'sobrenome', 'email', 'telefone', 'genero', 'tipoUsuario', 'tipoProfissional', 'aceitandoConsultas', 'administrador'];
 
 const sessaoDe = (usuario) => {
   const user = Object.fromEntries(CAMPOS_DO_LOGIN.map((campo) => [campo, usuario[campo] ?? null]));
